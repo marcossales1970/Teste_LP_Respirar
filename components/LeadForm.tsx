@@ -20,7 +20,6 @@ export function LeadForm(){
  return <form className="lead-form" onSubmit={submit}>
   <label>Nome<input name="name" autoComplete="name" placeholder="Seu nome" required minLength={2}/></label>
   <label>WhatsApp<input name="whatsapp" autoComplete="tel" inputMode="tel" placeholder="(00) 00000-0000" required minLength={10}/></label>
-  <label>E-mail<input name="email" autoComplete="email" type="email" placeholder="seuemail@exemplo.com" required/></label>
   <label className="consent"><input name="consent" type="checkbox" value="yes" required/><span>Concordo em receber contato sobre a avaliação respiratória e informações relacionadas ao atendimento.</span></label>
   <button className="button button-primary form-button" disabled={state==="sending"}>{state==="sending"?"Enviando…":"Quero receber as informações"}</button>
   {state==="error"&&<p className="form-error" role="alert">{message}</p>}
