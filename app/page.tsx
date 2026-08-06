@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { EditorialImage } from "../components/EditorialImage";
 import { LeadForm } from "../components/LeadForm";
 
@@ -66,7 +67,7 @@ function CheckList({ items }: { items: string[] }) {
 export default function Home() {
   return <main>
     <header className="site-header">
-      <a className="brand" href="#inicio" aria-label="Respirar, início"><span className="brand-mark" aria-hidden="true">R</span><span>Respirar<span>Avaliação individual</span></span></a>
+      <a className="brand brand-image-link" href="#inicio" aria-label="Método 3R — início"><Image className="brand-logo" src="/images/brand-method-3r.png" alt="Método 3R — Respirar, Reeducar, Restaurar" width={663} height={583} priority /></a>
       <nav aria-label="Navegação principal"><a href="#avaliacao">Avaliação</a><a href="#como-funciona">Como funciona</a><a href="#profissional">Profissional</a><a href="#faq">Dúvidas</a></nav>
       <a className="button button-compact" href="#contato">Solicitar informações</a>
     </header>
@@ -141,7 +142,7 @@ export default function Home() {
       <div className="final-overlay"><Eyebrow>O primeiro passo é perceber</Eyebrow><h2>Talvez seja hora de entender melhor sua respiração</h2><p>Conheça seu padrão atual e descubra quais estratégias podem fazer sentido para você.</p><CTA label="Solicitar informações" /><small>Atendimento presencial e on-line com Cássia Saito.</small></div>
     </section>
 
-    <footer><div><a className="brand footer-brand" href="#inicio"><span className="brand-mark">R</span><span>Respirar<span>Avaliação e Reeducação Respiratória</span></span></a><p>Cássia Saito · Profª de Yoga Especialista em Respiração</p></div><div className="footer-links"><Link href="/politica-de-privacidade">Política de Privacidade</Link><Link href="/termos-de-uso">Termos de Uso</Link><a href="#contato">Contato</a></div><p className="footer-notice"><strong>Aviso:</strong> Este serviço não substitui avaliação, diagnóstico ou tratamento médico.</p><p className="copyright">© {new Date().getFullYear()} Avaliação e Reeducação Respiratória.</p></footer>
+    <footer><div><a className="brand footer-brand brand-image-link" href="#inicio" aria-label="Método 3R — início"><Image className="brand-logo footer-logo" src="/images/brand-method-3r.png" alt="Método 3R — Respirar, Reeducar, Restaurar" width={663} height={583} /></a><p>Cássia Saito · Profª de Yoga Especialista em Respiração</p></div><div className="footer-links"><Link href="/politica-de-privacidade">Política de Privacidade</Link><Link href="/termos-de-uso">Termos de Uso</Link><a href="#contato">Contato</a></div><p className="footer-notice"><strong>Aviso:</strong> Este serviço não substitui avaliação, diagnóstico ou tratamento médico.</p><p className="copyright">© {new Date().getFullYear()} Avaliação e Reeducação Respiratória.</p></footer>
 
     <a className="mobile-sticky-cta" href="#contato">Solicitar informações <span aria-hidden="true">→</span></a>
   </main>;
