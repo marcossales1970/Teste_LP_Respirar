@@ -10,6 +10,7 @@ npm-debug.log*
 .claude/
 .codex/
 .gemini/
+.doc/Credenciais.txt
 public/images/breathing-lp/.raw/
 .DS_Store
 Thumbs.db
