@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { EditorialImage } from "../components/EditorialImage";
 import { LeadForm } from "../components/LeadForm";
+import { heroCopy } from "../content/landing-copy";
 
 const imageRoot = "/images/breathing-lp";
 
@@ -74,11 +75,12 @@ export default function Home() {
 
     <section className="hero" id="inicio">
       <div className="hero-copy">
-        <Eyebrow>Avaliação respiratória individual</Eyebrow>
-        <h1>Sua respiração acontece automaticamente. <em>Mas você sabe como está respirando?</em></h1>
-        <p className="lead">Conheça seu padrão respiratório, identifique hábitos que podem interferir no seu conforto e descubra estratégias individualizadas para respirar de forma mais funcional.</p>
-        <div className="hero-features"><span>Atendimento individual</span><span>Presencial e on-line</span><span>Orientação prática</span></div>
-        <CTA /><p className="microcopy">Leva menos de 1 minuto para solicitar informações.</p>
+        <Eyebrow>{heroCopy.eyebrow}</Eyebrow>
+        <h1 className="hero-title"><span>{heroCopy.headlineLine1}</span><span>{heroCopy.headlineLine2}</span></h1>
+        <p className="hero-hook">{heroCopy.hook}</p>
+        <p className="lead hero-lead">{heroCopy.subheadline}</p>
+        <p className="hero-signature" aria-label={heroCopy.signature.join(", ")}>{heroCopy.signature.map((word) => <span key={word}>{word}</span>)}</p>
+        <CTA label={heroCopy.cta} />
       </div>
       <picture className="hero-media"><source media="(max-width: 700px)" srcSet={`${imageRoot}/hero-mobile.webp`} /><EditorialImage src={`${imageRoot}/hero.webp`} alt="Pessoa em ambiente iluminado observando naturalmente sua respiração." aspectRatio="16 / 10" priority sizes="(max-width: 900px) 100vw, 48vw" /></picture>
     </section>
@@ -138,7 +140,7 @@ export default function Home() {
     </section>
 
     <section className="final-cta">
-      <EditorialImage src={`${imageRoot}/final-cta.webp`} alt="Pessoa próxima à luz natural em momento tranquilo de autoconsciência." aspectRatio="16 / 9" className="final-image" />
+      <EditorialImage src={`${imageRoot}/final-cta.webp`} alt="Pessoa próxima à luz natural em momento tranquilo de autoconsciência." aspectRatio="16 / 9" className="final-image" sizes="100vw" />
       <div className="final-overlay"><Eyebrow>O primeiro passo é perceber</Eyebrow><h2>Talvez seja hora de entender melhor sua respiração</h2><p>Conheça seu padrão atual e descubra quais estratégias podem fazer sentido para você.</p><CTA label="Solicitar informações" /><small>Atendimento presencial e on-line com Cássia Saito.</small></div>
     </section>
 
