@@ -24,6 +24,8 @@
                                         ]
                         },
     "include":  [
+                    "app/**/*.ts",
+                    "app/**/*.tsx",
                     "components/**/*.d.ts",
                     "components/**/*.tsx",
                     "content/**/*.ts",

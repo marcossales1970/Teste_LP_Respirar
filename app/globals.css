@@ -22,6 +22,7 @@
 .modality-grid h3{margin:.5rem 0}
 .modality-grid p{font-size:.84rem;margin:0}
 .mobile-sticky-cta{display:none}
+.honeypot-field{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .contact-divider{display:flex;align-items:center;gap:.8rem;margin:1.15rem 0;color:#9faea8;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
 .contact-divider:before,.contact-divider:after{content:"";height:1px;flex:1;background:rgba(255,255,255,.15)}
 .whatsapp-button{display:flex;align-items:center;justify-content:center;gap:.65rem;width:100%;min-height:50px;padding:.8rem 1.2rem;border:1px solid rgba(255,255,255,.24);border-radius:999px;color:white;font-weight:800;transition:background .2s,transform .2s,border-color .2s}

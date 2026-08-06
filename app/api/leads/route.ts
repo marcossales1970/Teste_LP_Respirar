@@ -1,14 +1,25 @@
 import { NextResponse } from "next/server";
+import { processLeadSubmission, type LeadRecord } from "../../../lib/leads/process";
+import { createSupabaseAdminClient } from "../../../lib/supabase/server";
 
-export async function POST(request:Request){
- try{
-  const body=await request.json();
-  const name=String(body.name??"").trim(),whatsapp=String(body.whatsapp??"").replace(/\D/g,"");
-  if(name.length<2||whatsapp.length<10||body.consent!=="yes")return NextResponse.json({message:"Revise os campos e confirme o consentimento."},{status:400});
-  const webhook=process.env.LEAD_WEBHOOK_URL;
-  if(!webhook)return NextResponse.json({message:"O canal de contato ainda está sendo configurado. Tente novamente em breve."},{status:503});
-  const response=await fetch(webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,whatsapp,source:"LP Respirar",createdAt:new Date().toISOString()}),signal:AbortSignal.timeout(10000)});
-  if(!response.ok)throw new Error("Webhook recusou o envio");
-  return NextResponse.json({ok:true});
- }catch(error){console.error("Lead submission failed",error instanceof Error?error.message:error);return NextResponse.json({message:"Não foi possível enviar agora. Tente novamente mais tarde."},{status:500});}
+async function insertLead(lead: LeadRecord): Promise<void> {
+  const supabase = createSupabaseAdminClient();
+  const { error } = await supabase.from("leads").insert(lead);
+  if (error) throw error;
+}
+
+export async function POST(request: Request) {
+  let payload: unknown;
+
+  try {
+    payload = await request.json();
+  } catch {
+    return NextResponse.json({ success: false }, { status: 400 });
+  }
+
+  // Extension point for a server-side rate limiter without changing the form contract.
+  const result = await processLeadSubmission(payload, insertLead);
+
+  if (result.error) console.error("Lead persistence failed", result.error);
+  return NextResponse.json(result.response, { status: result.status });
 }

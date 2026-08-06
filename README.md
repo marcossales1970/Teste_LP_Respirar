@@ -1,71 +1,103 @@
-# Teste LP Respirar
+# Método 3R — Landing Page
 
-Camada de geraÃ§Ã£o prÃ©via de imagens editoriais com Agnes AI, baseada na integraÃ§Ã£o do Nexus Wellness. A landing nunca chama a API durante uma visita: os arquivos sÃ£o gerados no servidor/build, otimizados em WebP e consumidos localmente.
+Landing page em Next.js 15 (App Router) para captação de interessados em avaliação e reeducação respiratória. Os leads são validados no servidor e persistidos em PostgreSQL pelo Supabase.
 
-## Estrutura
+## Desenvolvimento
 
-- Client Agnes: lib/agnes.ts
-- Prompts e alt texts: content/image-prompts.ts
-- Gerador: scripts/generate-lp-images.ts
-- PreparaÃ§Ã£o das referÃªncias: scripts/prepare-style-references.ts
-- ReferÃªncias fornecidas: Imagens/
-- ReferÃªncias individuais derivadas: Imagens/derived/
-- Assets finais: public/images/breathing-lp/
-- Manifesto: public/images/breathing-lp/manifest.json
-- Componente de UI: components/EditorialImage.tsx
+```bash
+npm install
+npm run dev
+```
 
-## VariÃ¡veis de ambiente
+A aplicação local fica em `http://localhost:3000` por padrão.
 
-Copie .env.example para .env.local e configure:
+Verificações disponíveis:
 
-- AGNES_API_KEY: obrigatÃ³ria e exclusivamente server-side.
-- AGNES_API_URL: opcional; padrÃ£o https://apihub.agnes-ai.com.
-- AGNES_IMAGE_MODEL: opcional; padrÃ£o agnes-image-2.1-flash.
-- AGNES_OUTPUT_DIR: opcional; padrÃ£o public/images/breathing-lp.
-- AGNES_STYLE_REFERENCE: fallback opcional quando nÃ£o existir referÃªncia por seÃ§Ã£o.
+```bash
+npm test
+npm run typecheck
+npm run build
+```
 
-Nunca versione a chave. A geraÃ§Ã£o realizada neste projeto reutilizou a credencial do Nexus somente como variÃ¡vel do processo, sem copiÃ¡-la.
+## Configurar o Supabase
 
-## Gerar novamente
+1. Crie um projeto no Supabase.
+2. No painel do projeto, abra **SQL Editor**.
+3. Copie todo o conteúdo de `supabase/migrations/001_create_leads.sql`.
+4. Execute o SQL uma vez.
+5. Confirme em **Table Editor** que a tabela `public.leads` foi criada.
+6. Em **Project Settings → API**, copie a URL do projeto e a chave `service_role`.
 
-Prepare ou atualize os recortes das referÃªncias:
+A migration cria a tabela, os índices, a restrição de status, o gatilho de `updated_at` e ativa Row Level Security. Nenhuma policy pública é criada; `anon` e `authenticated` não possuem acesso à tabela.
 
-    npm run images:references
+## Variáveis de ambiente
 
-Revise a fila sem chamar a API:
+Crie `.env.local` a partir de `.env.example` e informe:
 
-    npm run images:preview
+```dotenv
+SUPABASE_URL=https://SEU-PROJETO.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=SUA_CHAVE_SERVICE_ROLE
+```
 
-Gere todos os assets:
+Essas variáveis são exclusivamente server-side. Nunca use o prefixo `NEXT_PUBLIC_` para a chave `service_role` e nunca versione `.env.local`.
 
-    npm run images:generate
+## Configurar no Vercel
 
-Arquivos existentes nÃ£o sÃ£o substituÃ­dos. Para regenerar tudo deliberadamente:
+1. Abra o projeto no Vercel.
+2. Acesse **Settings → Environment Variables**.
+3. Cadastre `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
+4. Marque pelo menos o ambiente **Production**; adicione também **Preview** se desejar testar branches.
+5. Faça um novo deployment após salvar as variáveis.
 
-    npm run images:generate -- --overwrite
+## Testar o endpoint localmente
 
-## Gerar ou substituir uma seÃ§Ã£o
+Com o servidor e `.env.local` configurados:
 
-Use o id definido em content/image-prompts.ts:
+```bash
+curl -X POST http://localhost:3000/api/leads \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Teste Método 3R","email":"teste@example.com","whatsapp":"5511984390516","consent":true,"honeypot":"","utm_source":"manual","utm_medium":null,"utm_campaign":"teste","utm_content":null,"utm_term":null,"landing_page":"http://localhost:3000/"}'
+```
 
-    npm run images:generate -- --only faq
-    npm run images:generate -- --only hero-desktop --overwrite
+Resposta esperada:
 
-Para indicar uma referÃªncia especÃ­fica:
+```json
+{"success":true}
+```
 
-    npm run images:generate -- --only contrast-after --reference public/images/breathing-lp/contrast-before.webp --overwrite
+Payload inválido retorna HTTP 400. Falha de configuração ou persistência retorna HTTP 500 sem detalhes internos do banco.
 
-## Alterar o estilo mantendo consistÃªncia
+## Testar o formulário
 
-1. Ajuste visualStyle em content/image-prompts.ts para regras globais de luz, paleta, textura e casting.
-2. Preserve os constraints especÃ­ficos de cada cena.
-3. Atualize as duas imagens em Imagens/ e rode npm run images:references.
-4. Use uma referÃªncia individual por seÃ§Ã£o; evite passar o contact sheet inteiro, pois modelos podem reproduzir grids e texto.
-5. FaÃ§a dry-run, gere apenas uma seÃ§Ã£o piloto e revise visualmente antes do lote.
-6. Use a mesma referÃªncia para pares que precisam preservar casting, como Antes/Depois.
+1. Abra a landing page com UTMs, por exemplo: `/?utm_source=google&utm_medium=cpc&utm_campaign=teste`.
+2. Role até o formulário.
+3. Preencha nome, WhatsApp, e-mail e aceite o consentimento.
+4. Envie e confirme a mensagem de sucesso.
+5. No Supabase, abra **Table Editor → leads** e localize o registro mais recente.
+6. Confirme a normalização do nome, e-mail em minúsculas, WhatsApp apenas numérico, `consent_at`, UTMs e `landing_page`.
 
-## Uso na interface
+Para consultar via SQL Editor:
 
-EditorialImage usa Next/Image, dimensÃµes responsivas, lazy loading por padrÃ£o, crop consistente e animaÃ§Ã£o respeitando prefers-reduced-motion. Defina priority somente no Hero. Imagens decorativas usam alt vazio; as demais tÃªm alt natural no manifesto.
+```sql
+select * from public.leads order by created_at desc limit 20;
+```
 
-Este repositÃ³rio ainda nÃ£o possui app/page.tsx, pages/index.tsx ou outra pÃ¡gina inicial. Portanto, os assets e o componente estÃ£o prontos, mas nÃ£o hÃ¡ uma landing executÃ¡vel para abrir no navegador.
+## Segurança e privacidade
+
+- O frontend chama somente `POST /api/leads`; ele não acessa o Supabase diretamente.
+- A chave `SUPABASE_SERVICE_ROLE_KEY` é importada apenas por código server-side.
+- A tabela usa RLS e não possui policies públicas.
+- O formulário não coleta histórico médico, sintomas, CPF, endereço, data de nascimento ou IP completo.
+- O consentimento e seu horário são armazenados.
+- Um honeypot invisível rejeita bots silenciosamente.
+- Analytics recebe apenas nomes de eventos, nunca nome, e-mail ou WhatsApp.
+
+## Imagens editoriais
+
+As imagens são geradas previamente e consumidas como arquivos locais. Com as variáveis Agnes configuradas, os comandos disponíveis são:
+
+```bash
+npm run images:references
+npm run images:preview
+npm run images:generate
+```
