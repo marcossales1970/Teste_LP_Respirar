@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "project": "piloto-metodo3r",
+  "brand": "Metodo 3R",
+  "presenter": "Cassia Saito",
+  "language": "pt-BR",
+  "humanGate": "required_before_publish",
+  "sourceFiles": {
+    "scripts": "../roteiros.md",
+    "prompts": "../prompts-agnes.txt"
+  },
+  "queues": {
+    "draft": "fila",
+    "approved": "aprovados",
+    "rejected": "reprovados"
+  },
+  "items": [
+    {
+      "id": "metodo3r-alc",
+      "type": "alc",
+      "title": "Respirar fundo nem sempre resolve",
+      "scriptSource": "../roteiros.md#metodo3r-alc",
+      "promptSource": "../prompts-agnes.txt#metodo3r-alc",
+      "video": "../../../metodo3r-video1.mp4",
+      "selectedImage": "../imagens/metodo3r-alc-v2.png",
+      "alternateImages": [
+        "../imagens/metodo3r-alc-02.png"
+      ],
+      "status": "approved_for_packaging",
+      "qaNotes": [
+        "metodo3r-alc-01.png rejected because it contains generated text."
+      ]
+    },
+    {
+      "id": "metodo3r-aut",
+      "type": "aut",
+      "title": "Sua respiracao tem quatro dimensoes",
+      "scriptSource": "../roteiros.md#metodo3r-aut",
+      "promptSource": "../prompts-agnes.txt#metodo3r-aut",
+      "video": null,
+      "selectedImage": "../imagens/metodo3r-aut-v3.png",
+      "alternateImages": [
+        "../imagens/metodo3r-aut-01.png",
+        "../imagens/metodo3r-aut-02.png",
+        "../imagens/metodo3r-aut-v2.png"
+      ],
+      "status": "draft",
+      "qaNotes": []
+    },
+    {
+      "id": "metodo3r-pro",
+      "type": "pro",
+      "title": "Avaliacao e acompanhamento respiratorio individual",
+      "scriptSource": "../roteiros.md#metodo3r-pro",
+      "promptSource": "../prompts-agnes.txt#metodo3r-pro",
+      "video": null,
+      "selectedImage": "../imagens/metodo3r-pro-v2.png",
+      "alternateImages": [
+        "../imagens/metodo3r-pro-01.png",
+        "../imagens/metodo3r-pro-02.png"
+      ],
+      "status": "draft",
+      "qaNotes": []
+    }
+  ]
+}
