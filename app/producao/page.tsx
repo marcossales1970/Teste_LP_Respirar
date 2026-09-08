@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
 import { approveContextPack, type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
-import { writeScriptPack } from "../../lib/production/script-pack";
+import { approveScriptPack, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 
 type Calendar = {
   campaign: string;
@@ -71,7 +71,15 @@ function nextGate(item: CalendarItem) {
 function readScriptStatus(itemId: string) {
   const scriptPath = path.join(scriptRoot, `${itemId}.json`);
   if (!existsSync(scriptPath)) return null;
-  return readJson<{ status: string; nextGate: string }>(scriptPath, { status: "", nextGate: "" });
+  return readJson<ScriptPack>(scriptPath, {} as ScriptPack);
+}
+
+function workflowStage(selected: CalendarItem | undefined, hasContextPack: boolean, script: ScriptPack | null) {
+  if (!selected) return 0;
+  if (script?.status === "approved") return 4;
+  if (script) return 3;
+  if (hasContextPack) return 2;
+  return 1;
 }
 
 async function generateContextPack(formData: FormData) {
@@ -106,6 +114,18 @@ async function approveAndGenerateScript(formData: FormData) {
   redirect(`/producao?item=${itemId}&script=generated`);
 }
 
+async function approveScript(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
+
+  await approveScriptPack(scriptPath);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&script=approved`);
+}
+
 export default async function ProductionDashboard({
   searchParams,
 }: {
@@ -127,6 +147,14 @@ export default async function ProductionDashboard({
   const selectedContextPackPath = selected ? path.join(contextPackRoot, `${selected.id}.json`) : "";
   const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
+  const currentStage = workflowStage(selected, hasContextPack, selectedScript);
+  const workflowStages = [
+    { label: "Pauta", anchor: "fila" },
+    { label: "Context Pack", anchor: "context-pack" },
+    { label: "Roteiro", anchor: "roteiro" },
+    { label: "HeyGen", anchor: "heygen" },
+    { label: "Pacote final", anchor: "publicacao" },
+  ];
 
   return (
     <main className="ops-shell">
@@ -178,6 +206,26 @@ export default async function ProductionDashboard({
 
         {selected ? (
           <section className="ops-workspace">
+            <section className="ops-card ops-progress" aria-label="Progresso do item">
+              <div className="ops-section-head">
+                <h2>Progresso do item</h2>
+                <span>etapa {currentStage} de {workflowStages.length}</span>
+              </div>
+              <ol className="ops-steps">
+                {workflowStages.map((stage, index) => {
+                  const stepNumber = index + 1;
+                  const state = stepNumber < currentStage ? "is-done" : stepNumber === currentStage ? "is-current" : "";
+                  return (
+                    <li key={stage.label} className={state}>
+                      <a href={`#${stage.anchor}`}>
+                        <span>{stepNumber}</span>
+                        <strong>{stage.label}</strong>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
             <div className="ops-card ops-selected">
               <div>
                 <p className="ops-kicker">{selected.target}</p>
@@ -248,6 +296,46 @@ export default async function ProductionDashboard({
               </section>
             </div>
 
+            {selectedScript ? (
+              <div className="ops-card" id="roteiro">
+                <div className="ops-section-head">
+                  <div>
+                    <h2>Revisao do roteiro</h2>
+                    <p className="ops-card-intro">Leia o texto completo e confira cada cena antes de liberar o HeyGen.</p>
+                  </div>
+                  <span>{selectedScript.status === "approved" ? "aprovado" : "aguardando revisao"}</span>
+                </div>
+                <div className="ops-script-fulltext">
+                  <h3>Texto completo</h3>
+                  <p>{selectedScript.fullText}</p>
+                </div>
+                <div className="ops-scenes">
+                  {selectedScript.scenes.map((scene) => (
+                    <article key={scene.order} className="ops-scene">
+                      <div className="ops-scene-index">Cena {scene.order}</div>
+                      <div>
+                        <strong>{scene.purpose}</strong>
+                        <p>{scene.text}</p>
+                        <small>{scene.direction}</small>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                {selectedScript.status === "approved" ? (
+                  <div className="ops-action-bar ops-action-success">
+                    <strong>Roteiro aprovado. O próximo gate é preparar a renderização no HeyGen.</strong>
+                    <code>heygen_render_preparation</code>
+                  </div>
+                ) : (
+                  <form action={approveScript} className="ops-action-bar">
+                    <input type="hidden" name="itemId" value={selected.id} />
+                    <button className="ops-button" type="submit">Aprovar roteiro e preparar HeyGen</button>
+                    <code>producao/roteiros/{selected.id}.json</code>
+                  </form>
+                )}
+              </div>
+            ) : null}
+
             <div className="ops-card" id="publicacao">
               <div className="ops-section-head">
                 <h2>Contrato para Social Content AI</h2>
@@ -271,7 +359,7 @@ export default async function ProductionDashboard({
               )}
             </div>
 
-            <div className="ops-card">
+            <div className="ops-card" id="heygen">
               <div className="ops-section-head">
                 <h2>HeyGen</h2>
                 <span>{missingHeyGen.length ? "config incompleta" : "configurado"}</span>

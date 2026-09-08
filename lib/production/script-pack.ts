@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ContextPack } from "./context-pack";
 
@@ -6,7 +6,7 @@ export type ScriptPack = {
   id: string;
   generatedAt: string;
   sourceContextPack: string;
-  status: "awaiting_human_review";
+  status: "awaiting_human_review" | "approved";
   type: ContextPack["type"];
   target: string;
   durationSeconds: { min: number; max: number };
@@ -15,7 +15,12 @@ export type ScriptPack = {
   cta: string;
   deliveryNotes: string[];
   prohibited: string[];
-  nextGate: "human_script_review";
+  nextGate: "human_script_review" | "heygen_render_preparation";
+  approval?: {
+    status: "approved";
+    approvedAt: string;
+    approvedBy: "human";
+  };
 };
 
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "roteiros");
@@ -70,4 +75,21 @@ export async function writeScriptPack(pack: ContextPack): Promise<string> {
   const destination = path.join(outputRoot, `${pack.id}.json`);
   await writeFile(destination, JSON.stringify(script, null, 2) + "\n", "utf8");
   return destination;
+}
+
+export async function approveScriptPack(filePath: string): Promise<ScriptPack> {
+  const script = JSON.parse(await readFile(filePath, "utf8")) as ScriptPack;
+  const approvedScript: ScriptPack = {
+    ...script,
+    status: "approved",
+    nextGate: "heygen_render_preparation",
+    approval: {
+      status: "approved",
+      approvedAt: new Date().toISOString(),
+      approvedBy: "human",
+    },
+  };
+
+  await writeFile(filePath, JSON.stringify(approvedScript, null, 2) + "\n", "utf8");
+  return approvedScript;
 }
