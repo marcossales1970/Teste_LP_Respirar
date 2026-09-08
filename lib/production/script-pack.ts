@@ -6,7 +6,7 @@ export type ScriptPack = {
   id: string;
   generatedAt: string;
   sourceContextPack: string;
-  status: "awaiting_human_review" | "approved";
+  status: "awaiting_human_review" | "changes_requested" | "approved";
   type: ContextPack["type"];
   target: string;
   durationSeconds: { min: number; max: number };
@@ -21,6 +21,7 @@ export type ScriptPack = {
     approvedAt: string;
     approvedBy: "human";
   };
+  reviewNotes?: string[];
 };
 
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "roteiros");
@@ -29,18 +30,24 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
   const scenes = [
     {
       order: 1,
+      purpose: "apresentacao",
+      text: "Eu sou Cassia Saito, profissional da saude e do movimento, especialista em Yoga e Breathwork. No Metodo 3R, eu comeco pela observacao.",
+      direction: "Cassia em plano medio, olhar para a camera, apresentacao natural e segura, sem tom de anuncio.",
+    },
+    {
+      order: 2,
       purpose: "identificacao",
       text: `${pack.pauta}`,
       direction: "Cassia em plano medio, olhar para a camera, tom calmo e curioso.",
     },
     {
-      order: 2,
+      order: 3,
       purpose: "observacao",
       text: "Antes de tentar corrigir, experimente apenas perceber como ela esta agora.",
       direction: "Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica.",
     },
     {
-      order: 3,
+      order: 4,
       purpose: "fechamento",
       text: "Um sinal isolado nao conta a historia inteira. O contexto tambem importa.",
       direction: "Encerrar com presenca e naturalidade, sem promessa ou urgencia.",
@@ -92,4 +99,18 @@ export async function approveScriptPack(filePath: string): Promise<ScriptPack> {
 
   await writeFile(filePath, JSON.stringify(approvedScript, null, 2) + "\n", "utf8");
   return approvedScript;
+}
+
+export async function requestScriptChanges(filePath: string, note: string): Promise<ScriptPack> {
+  const script = JSON.parse(await readFile(filePath, "utf8")) as ScriptPack;
+  const reviewNotes = [...(script.reviewNotes ?? []), note];
+  const revisedScript: ScriptPack = {
+    ...script,
+    status: "changes_requested",
+    reviewNotes,
+    approval: undefined,
+  };
+
+  await writeFile(filePath, JSON.stringify(revisedScript, null, 2) + "\n", "utf8");
+  return revisedScript;
 }

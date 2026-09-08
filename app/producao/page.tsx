@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
 import { approveContextPack, type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
-import { approveScriptPack, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
+import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 
 type Calendar = {
   campaign: string;
@@ -59,7 +59,9 @@ function typeName(type: CalendarItem["type"]) {
 }
 
 function nextGate(item: CalendarItem) {
-  if (existsSync(path.join(scriptRoot, `${item.id}.json`))) return "Revisao humana do roteiro";
+  const script = item ? readScriptStatus(item.id) : null;
+  if (script?.status === "approved") return "Preparar renderizacao HeyGen";
+  if (script) return "Revisao humana do roteiro";
   if (existsSync(path.join(contextPackRoot, `${item.id}.json`))) return "Aprovar Context Pack e gerar roteiro";
   if (item.status === "planned") return "Gerar Context Pack";
   if (item.status === "context_ready") return "Enviar para promoavatar3";
@@ -124,6 +126,20 @@ async function approveScript(formData: FormData) {
   await approveScriptPack(scriptPath);
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&script=approved`);
+}
+
+async function requestChanges(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const note = String(formData.get("note") ?? "").trim();
+  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
+  if (!note) throw new Error("Descreva o ajuste necessario antes de solicitar revisao.");
+
+  await requestScriptChanges(scriptPath, note);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&script=changes-requested`);
 }
 
 export default async function ProductionDashboard({
@@ -303,7 +319,7 @@ export default async function ProductionDashboard({
                     <h2>Revisao do roteiro</h2>
                     <p className="ops-card-intro">Leia o texto completo e confira cada cena antes de liberar o HeyGen.</p>
                   </div>
-                  <span>{selectedScript.status === "approved" ? "aprovado" : "aguardando revisao"}</span>
+                  <span>{selectedScript.status === "approved" ? "aprovado" : selectedScript.status === "changes_requested" ? "ajustes solicitados" : "aguardando revisao"}</span>
                 </div>
                 <div className="ops-script-fulltext">
                   <h3>Texto completo</h3>
@@ -327,11 +343,19 @@ export default async function ProductionDashboard({
                     <code>heygen_render_preparation</code>
                   </div>
                 ) : (
-                  <form action={approveScript} className="ops-action-bar">
-                    <input type="hidden" name="itemId" value={selected.id} />
-                    <button className="ops-button" type="submit">Aprovar roteiro e preparar HeyGen</button>
-                    <code>producao/roteiros/{selected.id}.json</code>
-                  </form>
+                  <>
+                    <form action={approveScript} className="ops-action-bar">
+                      <input type="hidden" name="itemId" value={selected.id} />
+                      <button className="ops-button" type="submit">Aprovar roteiro e preparar HeyGen</button>
+                      <code>producao/roteiros/{selected.id}.json</code>
+                    </form>
+                    <form action={requestChanges} className="ops-review-form">
+                      <input type="hidden" name="itemId" value={selected.id} />
+                      <label htmlFor="script-note">Solicitar ajustes</label>
+                      <textarea id="script-note" name="note" rows={3} placeholder="Ex.: incluir melhor a apresentacao profissional e explicar por que essa observacao importa para quem chegou ao perfil." required />
+                      <button className="ops-button ops-button-secondary" type="submit">Enviar ajustes para nova versao</button>
+                    </form>
+                  </>
                 )}
               </div>
             ) : null}
