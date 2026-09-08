@@ -1,0 +1,225 @@
+import Link from "next/link";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+type CalendarItem = {
+  id: string;
+  day: number;
+  slot: number;
+  phase: string;
+  target: string;
+  type: "alc" | "aut" | "pro";
+  publico: string;
+  pauta: string;
+  objetivo: string;
+  cta: string;
+  cta_policy: string;
+  source_base_files: string[];
+  restricoes: string[];
+  status: string;
+  priority: string;
+};
+
+type Calendar = {
+  campaign: string;
+  batch_size: number;
+  distribution: Record<string, number>;
+  items: CalendarItem[];
+};
+
+type ApprovedManifest = {
+  items?: Array<{
+    id: string;
+    title: string;
+    selectedImage?: string;
+    video?: string;
+    qaNotes?: string[];
+  }>;
+};
+
+const contentRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia");
+const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
+
+function readJson<T>(filePath: string, fallback: T): T {
+  if (!existsSync(filePath)) return fallback;
+  return JSON.parse(readFileSync(filePath, "utf8")) as T;
+}
+
+function excerptBaseFile(fileName: string) {
+  const filePath = path.join(contentRoot, fileName);
+  if (!existsSync(filePath)) return "Arquivo de base nao encontrado.";
+
+  return readFileSync(filePath, "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line.trim() && !line.startsWith("#"))
+    .slice(0, 4)
+    .join(" ");
+}
+
+function statusLabel(item: CalendarItem, approved: ApprovedManifest) {
+  if (approved.items?.some((approvedItem) => approvedItem.id === "metodo3r-alc")) {
+    if (item.target === "autopercepcao-alc") return "piloto empacotado";
+  }
+
+  return item.status;
+}
+
+function typeName(type: CalendarItem["type"]) {
+  const names = { alc: "Alcance", aut: "Autoridade", pro: "Promocional" };
+  return names[type];
+}
+
+function nextGate(item: CalendarItem) {
+  if (item.status === "planned") return "Gerar Context Pack";
+  if (item.status === "context_ready") return "Enviar para promoavatar3";
+  if (item.status === "script_ready") return "Revisao humana";
+  if (item.status === "approved") return "HeyGen + Agnes";
+  return "Revisar status";
+}
+
+export default async function ProductionDashboard({
+  searchParams,
+}: {
+  searchParams?: Promise<{ item?: string }>;
+}) {
+  const params = await searchParams;
+  const calendar = readJson<Calendar>(path.join(contentRoot, "13-calendario-lancamento-30-dias.json"), {
+    campaign: "lancamento-metodo3r-30-dias",
+    batch_size: 14,
+    distribution: { alc: 0, aut: 0, pro: 0, total: 0 },
+    items: [],
+  });
+  const approved = readJson<ApprovedManifest>(path.join(productionRoot, "aprovados", "manifest.json"), {});
+  const selected = calendar.items.find((item) => item.id === params?.item) ?? calendar.items[0];
+  const firstBatch = calendar.items.slice(0, calendar.batch_size);
+  const approvedPilot = approved.items?.[0];
+
+  return (
+    <main className="ops-shell">
+      <header className="ops-topbar">
+        <Link href="/" className="ops-brand">Método 3R</Link>
+        <nav aria-label="Fluxo de producao">
+          <a href="#fila">Fila</a>
+          <a href="#context-pack">Context Pack</a>
+          <a href="#publicacao">Publicacao</a>
+        </nav>
+      </header>
+
+      <section className="ops-hero">
+        <div>
+          <p className="ops-kicker">Dashboard de producao</p>
+          <h1>Comece pela pauta. Avance por gates.</h1>
+          <p>
+            Esta tela organiza o piloto do Método 3R do jeito que o manual descreve:
+            calendário, base, Context Pack, promoavatar3, revisão, render, pacote aprovado e publicacao.
+          </p>
+        </div>
+        <div className="ops-status-panel" aria-label="Resumo do fluxo">
+          <div><span>{calendar.items.length}</span><small>itens no calendario</small></div>
+          <div><span>{calendar.batch_size}</span><small>itens no primeiro lote</small></div>
+          <div><span>{approved.items?.length ?? 0}</span><small>pacotes aprovados</small></div>
+        </div>
+      </section>
+
+      <section className="ops-grid" id="fila">
+        <aside className="ops-queue" aria-label="Fila editorial">
+          <div className="ops-section-head">
+            <h2>Fila editorial</h2>
+            <span>{calendar.campaign}</span>
+          </div>
+          <div className="ops-list">
+            {firstBatch.map((item) => (
+              <Link
+                key={item.id}
+                href={`/producao?item=${item.id}`}
+                className={`ops-row${selected?.id === item.id ? " is-active" : ""}`}
+              >
+                <span>D{item.day} / V{item.slot}</span>
+                <strong>{item.pauta}</strong>
+                <small>{typeName(item.type)} · {statusLabel(item, approved)}</small>
+              </Link>
+            ))}
+          </div>
+        </aside>
+
+        {selected ? (
+          <section className="ops-workspace">
+            <div className="ops-card ops-selected">
+              <div>
+                <p className="ops-kicker">{selected.target}</p>
+                <h2>{selected.pauta}</h2>
+                <p>{selected.objetivo}</p>
+              </div>
+              <dl className="ops-meta">
+                <div><dt>Tipo</dt><dd>{typeName(selected.type)}</dd></div>
+                <div><dt>CTA</dt><dd>{selected.cta}</dd></div>
+                <div><dt>Gate</dt><dd>{nextGate(selected)}</dd></div>
+              </dl>
+            </div>
+
+            <div className="ops-card" id="context-pack">
+              <div className="ops-section-head">
+                <h2>Context Pack</h2>
+                <span>pre-producao</span>
+              </div>
+              <div className="ops-context-grid">
+                <section>
+                  <h3>Entrada editorial</h3>
+                  <dl className="ops-definition">
+                    <div><dt>Target</dt><dd>{selected.target}</dd></div>
+                    <div><dt>Publico</dt><dd>{selected.publico}</dd></div>
+                    <div><dt>Fase</dt><dd>{selected.phase}</dd></div>
+                    <div><dt>Politica de CTA</dt><dd>{selected.cta_policy}</dd></div>
+                  </dl>
+                </section>
+                <section>
+                  <h3>Limites</h3>
+                  <ul className="ops-tags">
+                    {selected.restricoes.map((rule) => <li key={rule}>{rule}</li>)}
+                  </ul>
+                </section>
+              </div>
+              <section className="ops-sources">
+                <h3>Fontes recuperadas</h3>
+                {selected.source_base_files.map((fileName) => (
+                  <details key={fileName}>
+                    <summary>{fileName}</summary>
+                    <p>{excerptBaseFile(fileName)}</p>
+                  </details>
+                ))}
+              </section>
+            </div>
+
+            <div className="ops-card" id="publicacao">
+              <div className="ops-section-head">
+                <h2>Contrato para Social Content AI</h2>
+                <span>somente apos aprovacao final</span>
+              </div>
+              {approvedPilot ? (
+                <div className="ops-export">
+                  <p>
+                    O pacote piloto atual pode ser transportado automaticamente por manifesto,
+                    mas ainda nao deve ser publicado sem substituir ou completar o video.
+                  </p>
+                  <code>Avatar_videos/piloto-metodo3r/producao/aprovados/manifest.json</code>
+                  <ul>
+                    <li>Item: {approvedPilot.title}</li>
+                    <li>Imagem: {approvedPilot.selectedImage}</li>
+                    <li>Video: {approvedPilot.video}</li>
+                  </ul>
+                </div>
+              ) : (
+                <p>Nenhum pacote aprovado encontrado para exportacao.</p>
+              )}
+            </div>
+          </section>
+        ) : (
+          <section className="ops-card">
+            <h2>Nenhum item de calendario encontrado</h2>
+            <p>Confira o arquivo JSON do calendario editorial.</p>
+          </section>
+        )}
+      </section>
+    </main>
+  );
+}
