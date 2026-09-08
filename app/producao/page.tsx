@@ -3,9 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
+import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
 import { approveContextPack, type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
+import { readRenderJob, writeRenderJob } from "../../lib/production/render-job";
 
 type Calendar = {
   campaign: string;
@@ -123,9 +124,14 @@ async function approveScript(formData: FormData) {
   const scriptPath = path.join(scriptRoot, `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
-  await approveScriptPack(scriptPath);
+  const approvedScript = await approveScriptPack(scriptPath);
+  const render = await createHeyGenVideo({
+    title: `Metodo 3R - ${approvedScript.id} - v${approvedScript.revision}`,
+    script: approvedScript.fullText,
+  });
+  await writeRenderJob(approvedScript, render.videoId);
   revalidatePath("/producao");
-  redirect(`/producao?item=${itemId}&script=approved`);
+  redirect(`/producao?item=${itemId}&render=submitted`);
 }
 
 async function requestChanges(formData: FormData) {
@@ -163,6 +169,7 @@ export default async function ProductionDashboard({
   const selectedContextPackPath = selected ? path.join(contextPackRoot, `${selected.id}.json`) : "";
   const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
+  const renderJob = selected ? await readRenderJob(selected.id) : null;
   const currentStage = workflowStage(selected, hasContextPack, selectedScript);
   const workflowStages = [
     { label: "Pauta", anchor: "fila" },
@@ -345,8 +352,8 @@ export default async function ProductionDashboard({
                 </div>
                 {selectedScript.status === "approved" ? (
                   <div className="ops-action-bar ops-action-success">
-                    <strong>Roteiro aprovado. O próximo gate é preparar a renderização no HeyGen.</strong>
-                    <code>heygen_render_preparation</code>
+                    <strong>{renderJob ? `Renderizacao HeyGen: ${renderJob.status}.` : "Roteiro aprovado. A renderizacao sera enviada ao HeyGen."}</strong>
+                    <code>{renderJob ? `video_id: ${renderJob.heygenVideoId}` : "heygen_render_preparation"}</code>
                   </div>
                 ) : (
                   <>
