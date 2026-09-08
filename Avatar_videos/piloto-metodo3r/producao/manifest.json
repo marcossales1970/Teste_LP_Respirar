@@ -23,12 +23,13 @@
       "promptSource": "../prompts-agnes.txt#metodo3r-alc",
       "video": "../../../metodo3r-video1.mp4",
       "selectedImage": "../imagens/metodo3r-alc-v2.png",
-      "alternateImages": [
-        "../imagens/metodo3r-alc-02.png"
-      ],
+      "alternateImages": [],
       "status": "approved_for_packaging",
       "qaNotes": [
-        "metodo3r-alc-01.png rejected because it contains generated text."
+        "metodo3r-alc-v2.png approved in human QA.",
+        "metodo3r-alc-01.png rejected because it contains generated text.",
+        "metodo3r-alc-02.png rejected in human QA.",
+        "metodo3r-video1.mp4 approved with caveat: appears to contain only the closing segment and does not include the full roteiro timing."
       ]
     },
     {
