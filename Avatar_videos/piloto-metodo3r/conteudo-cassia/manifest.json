@@ -1,0 +1,19 @@
+{
+  "base_name": "Base de Conteudo Metodo 3R",
+  "version": "1.0",
+  "source_document": "../referencias/Base_de_Conteudo_Metodo_3R_v1.docx",
+  "calendar_source_document": "../referencias/Calendario_Editorial_Lancamento_Metodo_3R_30_Dias.docx",
+  "language": "pt-BR",
+  "brand": "Metodo 3R",
+  "presenter": "Cassia Saito",
+  "content_types": [
+    "alc",
+    "aut",
+    "pro"
+  ],
+  "cta_promocional": "link-na-bio-lp-formulario",
+  "runtime_integration": "CONFIG_REQUIRED",
+  "human_gate": "required_before_paid_render",
+  "retrieval": "deterministic_markdown_files",
+  "status": "operational_reference"
+}
