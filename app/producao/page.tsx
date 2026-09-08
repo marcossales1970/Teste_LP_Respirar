@@ -1,24 +1,10 @@
 import Link from "next/link";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-
-type CalendarItem = {
-  id: string;
-  day: number;
-  slot: number;
-  phase: string;
-  target: string;
-  type: "alc" | "aut" | "pro";
-  publico: string;
-  pauta: string;
-  objetivo: string;
-  cta: string;
-  cta_policy: string;
-  source_base_files: string[];
-  restricoes: string[];
-  status: string;
-  priority: string;
-};
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
+import { type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
 
 type Calendar = {
   campaign: string;
@@ -39,6 +25,7 @@ type ApprovedManifest = {
 
 const contentRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia");
 const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
+const contextPackRoot = path.join(productionRoot, "context-packs");
 
 function readJson<T>(filePath: string, fallback: T): T {
   if (!existsSync(filePath)) return fallback;
@@ -70,11 +57,31 @@ function typeName(type: CalendarItem["type"]) {
 }
 
 function nextGate(item: CalendarItem) {
+  if (existsSync(path.join(contextPackRoot, `${item.id}.json`))) return "Enviar para promoavatar3";
   if (item.status === "planned") return "Gerar Context Pack";
   if (item.status === "context_ready") return "Enviar para promoavatar3";
   if (item.status === "script_ready") return "Revisao humana";
   if (item.status === "approved") return "HeyGen + Agnes";
   return "Revisar status";
+}
+
+async function generateContextPack(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const calendar = readJson<Calendar>(path.join(contentRoot, "13-calendario-lancamento-30-dias.json"), {
+    campaign: "lancamento-metodo3r-30-dias",
+    batch_size: 14,
+    distribution: { alc: 0, aut: 0, pro: 0, total: 0 },
+    items: [],
+  });
+  const item = calendar.items.find((entry) => entry.id === itemId);
+
+  if (!item) throw new Error(`Item de calendario nao encontrado: ${itemId}`);
+
+  await writeContextPack(item);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${item.id}&context=generated`);
 }
 
 export default async function ProductionDashboard({
@@ -93,6 +100,10 @@ export default async function ProductionDashboard({
   const selected = calendar.items.find((item) => item.id === params?.item) ?? calendar.items[0];
   const firstBatch = calendar.items.slice(0, calendar.batch_size);
   const approvedPilot = approved.items?.[0];
+  const heygenConfig = getHeyGenConfig();
+  const missingHeyGen = missingHeyGenConfig(heygenConfig);
+  const selectedContextPackPath = selected ? path.join(contextPackRoot, `${selected.id}.json`) : "";
+  const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
 
   return (
     <main className="ops-shell">
@@ -160,8 +171,15 @@ export default async function ProductionDashboard({
             <div className="ops-card" id="context-pack">
               <div className="ops-section-head">
                 <h2>Context Pack</h2>
-                <span>pre-producao</span>
+                <span>{hasContextPack ? "gerado" : "pre-producao"}</span>
               </div>
+              <form action={generateContextPack} className="ops-action-bar">
+                <input type="hidden" name="itemId" value={selected.id} />
+                <button className="ops-button" type="submit">
+                  {hasContextPack ? "Regenerar Context Pack" : "Gerar Context Pack"}
+                </button>
+                <code>{hasContextPack ? `producao/context-packs/${selected.id}.json` : "aguardando arquivo"}</code>
+              </form>
               <div className="ops-context-grid">
                 <section>
                   <h3>Entrada editorial</h3>
@@ -211,6 +229,19 @@ export default async function ProductionDashboard({
               ) : (
                 <p>Nenhum pacote aprovado encontrado para exportacao.</p>
               )}
+            </div>
+
+            <div className="ops-card">
+              <div className="ops-section-head">
+                <h2>HeyGen</h2>
+                <span>{missingHeyGen.length ? "config incompleta" : "configurado"}</span>
+              </div>
+              <dl className="ops-definition">
+                <div><dt>Avatar</dt><dd>{maskIdentifier(heygenConfig.avatarId)}</dd></div>
+                <div><dt>Voz</dt><dd>{maskIdentifier(heygenConfig.voiceId)}</dd></div>
+                <div><dt>Template</dt><dd>{maskIdentifier(heygenConfig.templateId)}</dd></div>
+                <div><dt>API</dt><dd>{missingHeyGen.length ? missingHeyGen.join(", ") : "pronta para teste"}</dd></div>
+              </dl>
             </div>
           </section>
         ) : (

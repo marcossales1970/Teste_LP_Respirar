@@ -6,6 +6,7 @@
         "images:preview": "tsx scripts/generate-lp-images.ts --dry-run",
         "images:generate": "tsx scripts/generate-lp-images.ts",
         "images:references": "tsx scripts/prepare-style-references.ts",
+        "heygen:check": "tsx scripts/check-heygen-config.ts",
         "video:package": "tsx scripts/package-video-production.ts",
         "dev": "next dev",
         "build": "next build",

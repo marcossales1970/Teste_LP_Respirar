@@ -1,0 +1,84 @@
+import { existsSync, readFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+export type CalendarItem = {
+  id: string;
+  day: number;
+  slot: number;
+  phase: string;
+  target: string;
+  type: "alc" | "aut" | "pro";
+  publico: string;
+  pauta: string;
+  objetivo: string;
+  cta: string;
+  cta_policy: string;
+  source_base_files: string[];
+  restricoes: string[];
+  status: string;
+  priority: string;
+};
+
+export type ContextPack = {
+  id: string;
+  generatedAt: string;
+  target: string;
+  type: CalendarItem["type"];
+  phase: string;
+  publico: string;
+  pauta: string;
+  tese: string;
+  cta: string;
+  ctaPolicy: string;
+  fatosAutorizados: Array<{ source: string; excerpt: string }>;
+  proibido: string[];
+  fontesRecuperadas: string[];
+  nextGate: "promoavatar3_text_generation";
+};
+
+const contentRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia");
+const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "context-packs");
+
+export function readBaseExcerpt(fileName: string, maxLines = 6): string {
+  const filePath = path.join(contentRoot, fileName);
+  if (!existsSync(filePath)) return "MATERIAL_INSUFICIENTE: arquivo nao encontrado.";
+
+  return readFileSync(filePath, "utf8")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"))
+    .slice(0, maxLines)
+    .join(" ");
+}
+
+export function buildContextPack(item: CalendarItem): ContextPack {
+  return {
+    id: item.id,
+    generatedAt: new Date().toISOString(),
+    target: item.target,
+    type: item.type,
+    phase: item.phase,
+    publico: item.publico,
+    pauta: item.pauta,
+    tese: item.objetivo,
+    cta: item.cta,
+    ctaPolicy: item.cta_policy,
+    fatosAutorizados: item.source_base_files.map((source) => ({
+      source,
+      excerpt: readBaseExcerpt(source),
+    })),
+    proibido: item.restricoes,
+    fontesRecuperadas: item.source_base_files,
+    nextGate: "promoavatar3_text_generation",
+  };
+}
+
+export async function writeContextPack(item: CalendarItem): Promise<string> {
+  const pack = buildContextPack(item);
+  await mkdir(outputRoot, { recursive: true });
+
+  const destination = path.join(outputRoot, `${item.id}.json`);
+  await writeFile(destination, JSON.stringify(pack, null, 2) + "\n", "utf8");
+  return destination;
+}
