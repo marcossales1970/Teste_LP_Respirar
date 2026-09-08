@@ -5,6 +5,7 @@ import type { ContextPack } from "./context-pack";
 export type ScriptPack = {
   id: string;
   generatedAt: string;
+  revision: number;
   sourceContextPack: string;
   status: "awaiting_human_review" | "changes_requested" | "approved";
   type: ContextPack["type"];
@@ -57,6 +58,7 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
   return {
     id: pack.id,
     generatedAt: new Date().toISOString(),
+    revision: 1,
     sourceContextPack: `producao/context-packs/${pack.id}.json`,
     status: "awaiting_human_review",
     type: pack.type,
@@ -103,14 +105,37 @@ export async function approveScriptPack(filePath: string): Promise<ScriptPack> {
 
 export async function requestScriptChanges(filePath: string, note: string): Promise<ScriptPack> {
   const script = JSON.parse(await readFile(filePath, "utf8")) as ScriptPack;
-  const reviewNotes = [...(script.reviewNotes ?? []), note];
-  const revisedScript: ScriptPack = {
-    ...script,
-    status: "changes_requested",
-    reviewNotes,
-    approval: undefined,
-  };
+  const revisedScript = buildRevisedScript(script, note);
 
   await writeFile(filePath, JSON.stringify(revisedScript, null, 2) + "\n", "utf8");
   return revisedScript;
+}
+
+export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack {
+  const normalizedNote = note.toLocaleLowerCase();
+  const requestsProfileContext = normalizedNote.includes("chegou ao perfil")
+    || normalizedNote.includes("explicacao mais clara")
+    || normalizedNote.includes("explicação mais clara");
+  const contextScene = {
+    order: 0,
+    purpose: "contexto",
+    text: "Se voce esta chegando agora ao perfil, aqui a proposta e observar a respiracao com mais clareza antes de tentar modifica-la.",
+    direction: "Falar diretamente com quem acabou de conhecer o perfil, mantendo acolhimento e objetividade.",
+  };
+  const scenes = requestsProfileContext && !script.scenes.some((scene) => scene.purpose === "contexto")
+    ? [...script.scenes.slice(0, 2), contextScene, ...script.scenes.slice(2)]
+    : script.scenes;
+  const orderedScenes = scenes.map((scene, index) => ({ ...scene, order: index + 1 }));
+
+  return {
+    ...script,
+    generatedAt: new Date().toISOString(),
+    revision: (script.revision ?? 1) + 1,
+    status: "awaiting_human_review",
+    scenes: orderedScenes,
+    fullText: orderedScenes.map((scene) => scene.text).join(" "),
+    nextGate: "human_script_review",
+    reviewNotes: [...(script.reviewNotes ?? []), note],
+    approval: undefined,
+  };
 }

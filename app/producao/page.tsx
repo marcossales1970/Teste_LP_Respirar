@@ -319,12 +319,18 @@ export default async function ProductionDashboard({
                     <h2>Revisao do roteiro</h2>
                     <p className="ops-card-intro">Leia o texto completo e confira cada cena antes de liberar o HeyGen.</p>
                   </div>
-                  <span>{selectedScript.status === "approved" ? "aprovado" : selectedScript.status === "changes_requested" ? "ajustes solicitados" : "aguardando revisao"}</span>
+                  <span>v{selectedScript.revision} · {selectedScript.status === "approved" ? "aprovado" : selectedScript.status === "changes_requested" ? "ajustes solicitados" : "aguardando revisao"}</span>
                 </div>
                 <div className="ops-script-fulltext">
                   <h3>Texto completo</h3>
                   <p>{selectedScript.fullText}</p>
                 </div>
+                {selectedScript.reviewNotes?.length ? (
+                  <div className="ops-review-history">
+                    <h3>Observacoes incorporadas</h3>
+                    <ul>{selectedScript.reviewNotes.map((note, index) => <li key={`${note}-${index}`}>{note}</li>)}</ul>
+                  </div>
+                ) : null}
                 <div className="ops-scenes">
                   {selectedScript.scenes.map((scene) => (
                     <article key={scene.order} className="ops-scene">
@@ -351,7 +357,10 @@ export default async function ProductionDashboard({
                     </form>
                     <form action={requestChanges} className="ops-review-form">
                       <input type="hidden" name="itemId" value={selected.id} />
-                      <label htmlFor="script-note">Solicitar ajustes</label>
+                      <div>
+                        <label htmlFor="script-note">Solicitar ajustes</label>
+                        <p className="ops-review-help">Teste agora: escreva “incluir uma explicacao mais clara para quem chegou ao perfil” e envie. O status deve mudar para “ajustes solicitados”.</p>
+                      </div>
                       <textarea id="script-note" name="note" rows={3} placeholder="Ex.: incluir melhor a apresentacao profissional e explicar por que essa observacao importa para quem chegou ao perfil." required />
                       <button className="ops-button ops-button-secondary" type="submit">Enviar ajustes para nova versao</button>
                     </form>

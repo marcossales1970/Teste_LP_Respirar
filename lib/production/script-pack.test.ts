@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { buildRevisedScript, type ScriptPack } from "./script-pack";
+
+const baseScript: ScriptPack = {
+  id: "launch-d01-v01",
+  generatedAt: "2026-01-01T00:00:00.000Z",
+  revision: 1,
+  sourceContextPack: "producao/context-packs/launch-d01-v01.json",
+  status: "changes_requested",
+  type: "alc",
+  target: "autopercepcao-alc",
+  durationSeconds: { min: 25, max: 40 },
+  scenes: [
+    { order: 1, purpose: "apresentacao", text: "Eu sou Cassia Saito.", direction: "Plano medio." },
+    { order: 2, purpose: "identificacao", text: "Voce ja observou sua respiracao?", direction: "Tom curioso." },
+    { order: 3, purpose: "fechamento", text: "O contexto importa.", direction: "Encerrar com calma." },
+  ],
+  fullText: "Eu sou Cassia Saito. Voce ja observou sua respiracao? O contexto importa.",
+  cta: "Observe",
+  deliveryNotes: [],
+  prohibited: [],
+  nextGate: "human_script_review",
+  reviewNotes: [],
+};
+
+test("applies profile-context feedback to a new script revision", () => {
+  const revised = buildRevisedScript(baseScript, "incluir uma explicacao mais clara para quem chegou ao perfil");
+
+  assert.equal(revised.revision, 2);
+  assert.equal(revised.status, "awaiting_human_review");
+  assert.match(revised.fullText, /Se voce esta chegando agora ao perfil/);
+  assert.equal(revised.scenes[2]?.purpose, "contexto");
+  assert.deepEqual(revised.reviewNotes, ["incluir uma explicacao mais clara para quem chegou ao perfil"]);
+});
