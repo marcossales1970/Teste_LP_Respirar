@@ -35,6 +35,11 @@ export type ContextPack = {
   proibido: string[];
   fontesRecuperadas: string[];
   nextGate: "promoavatar3_text_generation";
+  approval?: {
+    status: "approved";
+    approvedAt: string;
+    approvedBy: "human";
+  };
 };
 
 const contentRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia");
@@ -81,4 +86,19 @@ export async function writeContextPack(item: CalendarItem): Promise<string> {
   const destination = path.join(outputRoot, `${item.id}.json`);
   await writeFile(destination, JSON.stringify(pack, null, 2) + "\n", "utf8");
   return destination;
+}
+
+export async function approveContextPack(filePath: string): Promise<ContextPack> {
+  const pack = JSON.parse(readFileSync(filePath, "utf8")) as ContextPack;
+  const approvedPack: ContextPack = {
+    ...pack,
+    approval: {
+      status: "approved",
+      approvedAt: new Date().toISOString(),
+      approvedBy: "human",
+    },
+  };
+
+  await writeFile(filePath, JSON.stringify(approvedPack, null, 2) + "\n", "utf8");
+  return approvedPack;
 }

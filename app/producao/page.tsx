@@ -4,7 +4,8 @@ import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
-import { type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
+import { approveContextPack, type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
+import { writeScriptPack } from "../../lib/production/script-pack";
 
 type Calendar = {
   campaign: string;
@@ -26,6 +27,7 @@ type ApprovedManifest = {
 const contentRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia");
 const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
 const contextPackRoot = path.join(productionRoot, "context-packs");
+const scriptRoot = path.join(productionRoot, "roteiros");
 
 function readJson<T>(filePath: string, fallback: T): T {
   if (!existsSync(filePath)) return fallback;
@@ -57,12 +59,19 @@ function typeName(type: CalendarItem["type"]) {
 }
 
 function nextGate(item: CalendarItem) {
-  if (existsSync(path.join(contextPackRoot, `${item.id}.json`))) return "Enviar para promoavatar3";
+  if (existsSync(path.join(scriptRoot, `${item.id}.json`))) return "Revisao humana do roteiro";
+  if (existsSync(path.join(contextPackRoot, `${item.id}.json`))) return "Aprovar Context Pack e gerar roteiro";
   if (item.status === "planned") return "Gerar Context Pack";
   if (item.status === "context_ready") return "Enviar para promoavatar3";
   if (item.status === "script_ready") return "Revisao humana";
   if (item.status === "approved") return "HeyGen + Agnes";
   return "Revisar status";
+}
+
+function readScriptStatus(itemId: string) {
+  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  if (!existsSync(scriptPath)) return null;
+  return readJson<{ status: string; nextGate: string }>(scriptPath, { status: "", nextGate: "" });
 }
 
 async function generateContextPack(formData: FormData) {
@@ -82,6 +91,19 @@ async function generateContextPack(formData: FormData) {
   await writeContextPack(item);
   revalidatePath("/producao");
   redirect(`/producao?item=${item.id}&context=generated`);
+}
+
+async function approveAndGenerateScript(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const contextPackPath = path.join(contextPackRoot, `${itemId}.json`);
+  if (!existsSync(contextPackPath)) throw new Error(`Context Pack nao encontrado: ${itemId}`);
+
+  const approvedPack = await approveContextPack(contextPackPath);
+  await writeScriptPack(approvedPack);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&script=generated`);
 }
 
 export default async function ProductionDashboard({
@@ -104,6 +126,7 @@ export default async function ProductionDashboard({
   const missingHeyGen = missingHeyGenConfig(heygenConfig);
   const selectedContextPackPath = selected ? path.join(contextPackRoot, `${selected.id}.json`) : "";
   const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
+  const selectedScript = selected ? readScriptStatus(selected.id) : null;
 
   return (
     <main className="ops-shell">
@@ -171,15 +194,32 @@ export default async function ProductionDashboard({
             <div className="ops-card" id="context-pack">
               <div className="ops-section-head">
                 <h2>Context Pack</h2>
-                <span>{hasContextPack ? "gerado" : "pre-producao"}</span>
+                <span>{selectedScript ? "aprovado · roteiro gerado" : hasContextPack ? "gerado" : "pre-producao"}</span>
               </div>
-              <form action={generateContextPack} className="ops-action-bar">
-                <input type="hidden" name="itemId" value={selected.id} />
-                <button className="ops-button" type="submit">
-                  {hasContextPack ? "Regenerar Context Pack" : "Gerar Context Pack"}
-                </button>
-                <code>{hasContextPack ? `producao/context-packs/${selected.id}.json` : "aguardando arquivo"}</code>
-              </form>
+              {selectedScript ? (
+                <div className="ops-action-bar ops-action-success">
+                  <strong>Roteiro gerado e aguardando sua revisao.</strong>
+                  <code>producao/roteiros/{selected.id}.json</code>
+                </div>
+              ) : hasContextPack ? (
+                <>
+                  <form action={approveAndGenerateScript} className="ops-action-bar">
+                    <input type="hidden" name="itemId" value={selected.id} />
+                    <button className="ops-button" type="submit">Aprovar Context Pack e gerar roteiro</button>
+                    <code>producao/context-packs/{selected.id}.json</code>
+                  </form>
+                  <form action={generateContextPack} className="ops-action-bar ops-action-secondary">
+                    <input type="hidden" name="itemId" value={selected.id} />
+                    <button className="ops-button ops-button-secondary" type="submit">Regenerar Context Pack</button>
+                  </form>
+                </>
+              ) : (
+                <form action={generateContextPack} className="ops-action-bar">
+                  <input type="hidden" name="itemId" value={selected.id} />
+                  <button className="ops-button" type="submit">Gerar Context Pack</button>
+                  <code>aguardando arquivo</code>
+                </form>
+              )}
               <div className="ops-context-grid">
                 <section>
                   <h3>Entrada editorial</h3>

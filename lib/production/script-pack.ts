@@ -1,0 +1,73 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import type { ContextPack } from "./context-pack";
+
+export type ScriptPack = {
+  id: string;
+  generatedAt: string;
+  sourceContextPack: string;
+  status: "awaiting_human_review";
+  type: ContextPack["type"];
+  target: string;
+  durationSeconds: { min: number; max: number };
+  scenes: Array<{ order: number; purpose: string; text: string; direction: string }>;
+  fullText: string;
+  cta: string;
+  deliveryNotes: string[];
+  prohibited: string[];
+  nextGate: "human_script_review";
+};
+
+const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "roteiros");
+
+export function buildScriptPack(pack: ContextPack): ScriptPack {
+  const scenes = [
+    {
+      order: 1,
+      purpose: "identificacao",
+      text: `${pack.pauta}`,
+      direction: "Cassia em plano medio, olhar para a camera, tom calmo e curioso.",
+    },
+    {
+      order: 2,
+      purpose: "observacao",
+      text: "Antes de tentar corrigir, experimente apenas perceber como ela esta agora.",
+      direction: "Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica.",
+    },
+    {
+      order: 3,
+      purpose: "fechamento",
+      text: "Um sinal isolado nao conta a historia inteira. O contexto tambem importa.",
+      direction: "Encerrar com presenca e naturalidade, sem promessa ou urgencia.",
+    },
+  ];
+
+  return {
+    id: pack.id,
+    generatedAt: new Date().toISOString(),
+    sourceContextPack: `producao/context-packs/${pack.id}.json`,
+    status: "awaiting_human_review",
+    type: pack.type,
+    target: pack.target,
+    durationSeconds: { min: 25, max: 40 },
+    scenes,
+    fullText: scenes.map((scene) => scene.text).join(" "),
+    cta: pack.cta,
+    deliveryNotes: [
+      "Falar em primeira pessoa quando fizer sentido.",
+      "Manter ritmo sereno, proximo, profissional e educativo.",
+      "Nao transformar a observacao em diagnostico ou prescricao.",
+    ],
+    prohibited: pack.proibido,
+    nextGate: "human_script_review",
+  };
+}
+
+export async function writeScriptPack(pack: ContextPack): Promise<string> {
+  const script = buildScriptPack(pack);
+  await mkdir(outputRoot, { recursive: true });
+
+  const destination = path.join(outputRoot, `${pack.id}.json`);
+  await writeFile(destination, JSON.stringify(script, null, 2) + "\n", "utf8");
+  return destination;
+}

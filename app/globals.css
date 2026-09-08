@@ -53,6 +53,8 @@
  .hero-title span{white-space:normal}
 }
 
+.ops-button:focus-visible{outline:3px solid #bdd0c2;outline-offset:2px}.ops-button-secondary{background:#68736b}.ops-button-secondary:hover{background:#566159}.ops-action-secondary{margin-top:-.8rem;background:transparent;padding:.35rem 0}.ops-action-success{border:1px solid #bdd0c2;background:#eef2e9;color:#263633}.ops-action-success strong{font-size:.9rem}
+
 @media(max-width:700px){
  html,body{max-width:100%;overflow-x:clip}
  body{padding-bottom:78px}
