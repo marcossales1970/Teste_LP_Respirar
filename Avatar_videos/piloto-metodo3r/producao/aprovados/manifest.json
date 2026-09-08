@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "project": "piloto-metodo3r",
+  "brand": "Metodo 3R",
+  "presenter": "Cassia Saito",
+  "language": "pt-BR",
+  "generatedAt": "2026-09-08T17:36:24.676Z",
+  "humanGate": "required_before_publish",
+  "items": [
+    {
+      "id": "metodo3r-alc",
+      "type": "alc",
+      "title": "Respirar fundo nem sempre resolve",
+      "status": "approved_for_packaging",
+      "selectedImage": "aprovados/metodo3r-alc/metodo3r-alc-v2.png",
+      "alternateImages": [
+        "aprovados/metodo3r-alc/metodo3r-alc-02.png"
+      ],
+      "video": "aprovados/metodo3r-alc/metodo3r-video1.mp4",
+      "qaNotes": [
+        "metodo3r-alc-01.png rejected because it contains generated text."
+      ]
+    }
+  ]
+}
