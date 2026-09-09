@@ -27,30 +27,57 @@ export type ScriptPack = {
 
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "roteiros");
 
+const portugueseCorrections: Array<[RegExp, string]> = [
+  [/\bCassia\b/g, "Cássia"],
+  [/\bsaude\b/g, "saúde"],
+  [/\bMetodo\b/g, "Método"],
+  [/\bcomeco\b/g, "começo"],
+  [/\bobservacao\b/g, "observação"],
+  [/\bVoce\b/g, "Você"],
+  [/\bvoce\b/g, "você"],
+  [/\bja\b/g, "já"],
+  [/\brespiracao\b/g, "respiração"],
+  [/\bmuda-la\b/g, "mudá-la"],
+  [/\besta\b/g, "está"],
+  [/\bmodifica-la\b/g, "modificá-la"],
+  [/\bnao\b/g, "não"],
+  [/\btambem\b/g, "também"],
+  [/\bhistoria\b/g, "história"],
+  [/\bpresenca\b/g, "presença"],
+  [/\burgencia\b/g, "urgência"],
+  [/\bdiagnostico\b/g, "diagnóstico"],
+  [/\bprescricao\b/g, "prescrição"],
+  [/\bexplicacao\b/g, "explicação"],
+];
+
+export function restorePortugueseAccents(text: string): string {
+  return portugueseCorrections.reduce((corrected, [pattern, replacement]) => corrected.replace(pattern, replacement), text);
+}
+
 export function buildScriptPack(pack: ContextPack): ScriptPack {
   const scenes = [
     {
       order: 1,
       purpose: "apresentacao",
-      text: "Eu sou Cassia Saito, profissional da saude e do movimento, especialista em Yoga e Breathwork. No Metodo 3R, eu comeco pela observacao.",
+      text: "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
       direction: "Cassia em plano medio, olhar para a camera, apresentacao natural e segura, sem tom de anuncio.",
     },
     {
       order: 2,
       purpose: "identificacao",
-      text: `${pack.pauta}`,
+      text: restorePortugueseAccents(pack.pauta),
       direction: "Cassia em plano medio, olhar para a camera, tom calmo e curioso.",
     },
     {
       order: 3,
       purpose: "observacao",
-      text: "Antes de tentar corrigir, experimente apenas perceber como ela esta agora.",
+      text: "Antes de tentar corrigir, experimente apenas perceber como ela está agora.",
       direction: "Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica.",
     },
     {
       order: 4,
       purpose: "fechamento",
-      text: "Um sinal isolado nao conta a historia inteira. O contexto tambem importa.",
+      text: "Um sinal isolado não conta a história inteira. O contexto também importa.",
       direction: "Encerrar com presenca e naturalidade, sem promessa ou urgencia.",
     },
   ];
@@ -119,7 +146,7 @@ export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack
   const contextScene = {
     order: 0,
     purpose: "contexto",
-    text: "Se voce esta chegando agora ao perfil, aqui a proposta e observar a respiracao com mais clareza antes de tentar modifica-la.",
+    text: "Se você está chegando agora ao perfil, aqui a proposta é observar a respiração com mais clareza antes de tentar modificá-la.",
     direction: "Falar diretamente com quem acabou de conhecer o perfil, mantendo acolhimento e objetividade.",
   };
   const scenes = requestsProfileContext && !script.scenes.some((scene) => scene.purpose === "contexto")

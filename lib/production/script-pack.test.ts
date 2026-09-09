@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildRevisedScript, type ScriptPack } from "./script-pack";
+import { buildRevisedScript, buildScriptPack, restorePortugueseAccents, type ScriptPack } from "./script-pack";
 
 const baseScript: ScriptPack = {
   id: "launch-d01-v01",
@@ -29,7 +29,22 @@ test("applies profile-context feedback to a new script revision", () => {
 
   assert.equal(revised.revision, 2);
   assert.equal(revised.status, "awaiting_human_review");
-  assert.match(revised.fullText, /Se voce esta chegando agora ao perfil/);
+  assert.match(revised.fullText, /Se você está chegando agora ao perfil/);
   assert.equal(revised.scenes[2]?.purpose, "contexto");
   assert.deepEqual(revised.reviewNotes, ["incluir uma explicacao mais clara para quem chegou ao perfil"]);
+});
+
+test("preserves Portuguese accents in generated scripts", () => {
+  const pack = {
+    id: "accent-test",
+    type: "alc",
+    target: "autopercepcao-alc",
+    pauta: "Voce ja observou sua respiracao?",
+    cta: "Observe",
+    proibido: [],
+  } as never;
+  const script = buildScriptPack(pack);
+
+  assert.match(script.fullText, /Você já observou sua respiração/);
+  assert.equal(restorePortugueseAccents("saude, comeco, observacao, tambem"), "saúde, começo, observação, também");
 });

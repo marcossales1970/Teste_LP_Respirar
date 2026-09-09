@@ -1,0 +1,70 @@
+{
+  "id": "launch-d01-v01",
+  "generatedAt": "2026-09-08T23:10:35.172Z",
+  "sourceContextPack": "producao/context-packs/launch-d01-v01.json",
+  "status": "approved",
+  "type": "alc",
+  "target": "autopercepcao-alc",
+  "durationSeconds": {
+    "min": 25,
+    "max": 40
+  },
+  "scenes": [
+    {
+      "order": 1,
+      "purpose": "apresentacao",
+      "text": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
+      "direction": "Cassia em plano medio, olhar para a camera, apresentacao natural e segura, sem tom de anuncio."
+    },
+    {
+      "order": 2,
+      "purpose": "identificacao",
+      "text": "Você já observou sua respiração sem tentar mudá-la?",
+      "direction": "Cassia em plano medio, olhar para a camera, tom calmo e curioso."
+    },
+    {
+      "order": 3,
+      "purpose": "contexto",
+      "text": "Se você está chegando agora ao perfil, aqui a proposta é observar a respiração com mais clareza antes de tentar modificá-la.",
+      "direction": "Falar diretamente com quem acabou de conhecer o perfil, mantendo acolhimento e objetividade."
+    },
+    {
+      "order": 4,
+      "purpose": "observacao",
+      "text": "Antes de tentar corrigir, experimente apenas perceber como ela está agora.",
+      "direction": "Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica."
+    },
+    {
+      "order": 5,
+      "purpose": "fechamento",
+      "text": "Um sinal isolado não conta a história inteira. O contexto também importa.",
+      "direction": "Encerrar com presenca e naturalidade, sem promessa ou urgencia."
+    }
+  ],
+  "fullText": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Você já observou sua respiração sem tentar mudá-la? Se você está chegando agora ao perfil, aqui a proposta é observar a respiração com mais clareza antes de tentar modificá-la. Antes de tentar corrigir, experimente apenas perceber como ela está agora. Um sinal isolado não conta a história inteira. O contexto também importa.",
+  "cta": "Observe",
+  "deliveryNotes": [
+    "Falar em primeira pessoa quando fizer sentido.",
+    "Manter ritmo sereno, proximo, profissional e educativo.",
+    "Nao transformar a observacao em diagnostico ou prescricao."
+  ],
+  "prohibited": [
+    "nao diagnosticar",
+    "nao prometer resultado",
+    "nao usar causa unica",
+    "nao prescrever tecnica universal",
+    "revisao humana antes de render"
+  ],
+  "nextGate": "heygen_render_preparation",
+  "reviewNotes": [
+    "Inclua porque importa isso para quem está chegando agora no perfil.",
+    "incluir uma explicacao mais clara para quem chegou ao perfil",
+    "incluir uma explicacao mais clara para quem chegou ao perfil"
+  ],
+  "revision": 2,
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-09-08T23:21:29.444Z",
+    "approvedBy": "human"
+  }
+}
