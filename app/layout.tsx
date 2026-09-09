@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-
-const inter=Inter({subsets:["latin"],variable:"--font-body",display:"swap"});
-const manrope=Manrope({subsets:["latin"],variable:"--font-display",display:"swap"});
 
 export const metadata:Metadata={
  title:"Avaliação Respiratória Individual | Entenda sua respiração",
@@ -12,5 +8,5 @@ export const metadata:Metadata={
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}){
- return <html lang="pt-BR"><body className={`${inter.variable} ${manrope.variable}`}>{children}</body></html>;
+ return <html lang="pt-BR"><body>{children}</body></html>;
 }
