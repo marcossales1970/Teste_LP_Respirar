@@ -35,7 +35,7 @@ Fonte editorial do Metodo 3R: identidade, tom de voz, limites, referencias e reg
 
 ### Dashboard Metodo 3R
 
-Projeto `Teste_LP_Respirar`, rota `/producao`.
+Projeto `Metodo3r`, rota `/producao`.
 
 Responsabilidades atuais:
 

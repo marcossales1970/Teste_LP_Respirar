@@ -24,7 +24,7 @@ Não misture o repositório da landing page com o pipeline de vídeo sem antes l
 
 O repositório atualmente analisado está em:
 
-`C:\projetos\Teste_LP_Respirar`
+`C:\projetos\Metodo3r`
 
 Dentro dele há:
 
@@ -96,7 +96,7 @@ Se encontrar o repositório/pasta real do gerador:
 
 Se não encontrar:
 
-1. NÃO criar um pipeline fictício dentro de `Teste_LP_Respirar`;
+1. NÃO criar um pipeline fictício dentro de `Metodo3r`;
 2. criar a Base operacional;
 3. criar contratos de integração;
 4. criar exemplos de entrada/saída;
