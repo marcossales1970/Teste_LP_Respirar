@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { getProductionTarget, type EditorialFunction } from "./target-catalog";
 
 export type CalendarItem = {
   id: string;
@@ -8,7 +9,7 @@ export type CalendarItem = {
   slot: number;
   phase: string;
   target: string;
-  type: "alc" | "aut" | "pro";
+  type: EditorialFunction;
   publico: string;
   pauta: string;
   objetivo: string;
@@ -31,10 +32,14 @@ export type ContextPack = {
   tese: string;
   cta: string;
   ctaPolicy: string;
+  gatilho: string;
+  fecho: string;
+  canalTecnico: "CONFIG_REQUIRED";
+  avatarId: string;
   fatosAutorizados: Array<{ source: string; excerpt: string }>;
   proibido: string[];
   fontesRecuperadas: string[];
-  nextGate: "promoavatar3_text_generation";
+  nextGate: "dashboard_script_generation";
   approval?: {
     status: "approved";
     approvedAt: string;
@@ -58,6 +63,8 @@ export function readBaseExcerpt(fileName: string, maxLines = 6): string {
 }
 
 export function buildContextPack(item: CalendarItem): ContextPack {
+  const target = getProductionTarget(item.target);
+
   return {
     id: item.id,
     generatedAt: new Date().toISOString(),
@@ -69,13 +76,17 @@ export function buildContextPack(item: CalendarItem): ContextPack {
     tese: item.objetivo,
     cta: item.cta,
     ctaPolicy: item.cta_policy,
+    gatilho: target?.gatilho ?? item.objetivo,
+    fecho: target?.fecho ?? item.cta,
+    canalTecnico: target?.canal ?? "CONFIG_REQUIRED",
+    avatarId: target?.avatarId ?? "CONFIG_REQUIRED",
     fatosAutorizados: item.source_base_files.map((source) => ({
       source,
       excerpt: readBaseExcerpt(source),
     })),
     proibido: item.restricoes,
     fontesRecuperadas: item.source_base_files,
-    nextGate: "promoavatar3_text_generation",
+    nextGate: "dashboard_script_generation",
   };
 }
 

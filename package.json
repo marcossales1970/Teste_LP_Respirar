@@ -13,7 +13,7 @@
         "start": "next start",
         "lint": "eslint app components content lib",
         "typecheck": "tsc --noEmit --incremental false",
-        "test": "tsx --test lib/leads/process.test.ts"
+        "test": "tsx --test lib/**/*.test.ts"
     },
     "devDependencies": {
         "@types/node": "^24.0.0",

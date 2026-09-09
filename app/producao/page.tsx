@@ -7,6 +7,7 @@ import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig
 import { approveContextPack, type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, writeRenderJob } from "../../lib/production/render-job";
+import { getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 
 type Calendar = {
   campaign: string;
@@ -65,7 +66,7 @@ function nextGate(item: CalendarItem) {
   if (script) return "Revisao humana do roteiro";
   if (existsSync(path.join(contextPackRoot, `${item.id}.json`))) return "Aprovar Context Pack e gerar roteiro";
   if (item.status === "planned") return "Gerar Context Pack";
-  if (item.status === "context_ready") return "Enviar para promoavatar3";
+  if (item.status === "context_ready") return "Gerar roteiro no dashboard";
   if (item.status === "script_ready") return "Revisao humana";
   if (item.status === "approved") return "HeyGen + Agnes";
   return "Revisar status";
@@ -170,6 +171,7 @@ export default async function ProductionDashboard({
   const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
   const renderJob = selected ? await readRenderJob(selected.id) : null;
+  const selectedTarget = selected ? getProductionTarget(selected.target) : null;
   const currentStage = workflowStage(selected, hasContextPack, selectedScript);
   const workflowStages = [
     { label: "Pauta", anchor: "fila" },
@@ -202,7 +204,7 @@ export default async function ProductionDashboard({
         <div className="ops-status-panel" aria-label="Resumo do fluxo">
           <div><span>{calendar.items.length}</span><small>itens no calendario</small></div>
           <div><span>{calendar.batch_size}</span><small>itens no primeiro lote</small></div>
-          <div><span>{approved.items?.length ?? 0}</span><small>pacotes aprovados</small></div>
+          <div><span>{productionTargets.length}</span><small>alvos no catalogo</small></div>
         </div>
       </section>
 
@@ -259,6 +261,7 @@ export default async function ProductionDashboard({
                 <div><dt>Tipo</dt><dd>{typeName(selected.type)}</dd></div>
                 <div><dt>CTA</dt><dd>{selected.cta}</dd></div>
                 <div><dt>Gate</dt><dd>{nextGate(selected)}</dd></div>
+                <div><dt>Rotacao</dt><dd>{rotationOrder.join(" -> ")}</dd></div>
               </dl>
             </div>
 
@@ -299,6 +302,8 @@ export default async function ProductionDashboard({
                     <div><dt>Publico</dt><dd>{selected.publico}</dd></div>
                     <div><dt>Fase</dt><dd>{selected.phase}</dd></div>
                     <div><dt>Politica de CTA</dt><dd>{selected.cta_policy}</dd></div>
+                    <div><dt>Gatilho</dt><dd>{selectedTarget?.gatilho ?? "Nao cadastrado no catalogo"}</dd></div>
+                    <div><dt>Fecho</dt><dd>{selectedTarget?.fecho ?? "Nao cadastrado no catalogo"}</dd></div>
                   </dl>
                 </section>
                 <section>
