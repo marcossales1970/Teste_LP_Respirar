@@ -1,0 +1,60 @@
+{
+  "id": "launch-d02-v01",
+  "generatedAt": "2026-09-09T20:35:22.722Z",
+  "revision": 1,
+  "sourceContextPack": "producao/context-packs/launch-d02-v01.json",
+  "status": "approved",
+  "type": "alc",
+  "target": "trabalho-foco-alc",
+  "avatarId": "4903c0d9f19e4683a74d91630e8c9123",
+  "durationSeconds": {
+    "min": 25,
+    "max": 40
+  },
+  "scenes": [
+    {
+      "order": 1,
+      "purpose": "apresentacao",
+      "text": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
+      "direction": "Cassia em plano medio, olhar para a camera, apresentacao natural e segura, sem tom de anuncio."
+    },
+    {
+      "order": 2,
+      "purpose": "identificacao",
+      "text": "Você prende a respiração quando se concentra?",
+      "direction": "Cassia em plano medio, olhar para a camera, tom calmo e curioso."
+    },
+    {
+      "order": 3,
+      "purpose": "observacao",
+      "text": "Antes de tentar corrigir, experimente apenas perceber como ela está agora.",
+      "direction": "Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica."
+    },
+    {
+      "order": 4,
+      "purpose": "fechamento",
+      "text": "Um sinal isolado não conta a história inteira. O contexto também importa.",
+      "direction": "Encerrar com presenca e naturalidade, sem promessa ou urgencia."
+    }
+  ],
+  "fullText": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Você prende a respiração quando se concentra? Antes de tentar corrigir, experimente apenas perceber como ela está agora. Um sinal isolado não conta a história inteira. O contexto também importa.",
+  "cta": "Observe",
+  "deliveryNotes": [
+    "Falar em primeira pessoa quando fizer sentido.",
+    "Manter ritmo sereno, proximo, profissional e educativo.",
+    "Nao transformar a observacao em diagnostico ou prescricao."
+  ],
+  "prohibited": [
+    "nao diagnosticar",
+    "nao prometer resultado",
+    "nao usar causa unica",
+    "nao prescrever tecnica universal",
+    "revisao humana antes de render"
+  ],
+  "nextGate": "heygen_render_preparation",
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-09-09T20:35:22.728Z",
+    "approvedBy": "human"
+  }
+}
