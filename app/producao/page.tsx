@@ -87,6 +87,15 @@ function workflowStage(selected: CalendarItem | undefined, hasContextPack: boole
   return 1;
 }
 
+function hasCompletedAgnesAssets(script: ScriptPack | null, agnesJob: Awaited<ReturnType<typeof readAgnesAssetJob>>) {
+  return Boolean(
+    script
+      && agnesJob?.status === "completed"
+      && agnesJob.revision === script.revision
+      && agnesJob.assets.length >= script.scenes.length,
+  );
+}
+
 async function generateContextPack(formData: FormData) {
   "use server";
 
@@ -143,6 +152,13 @@ async function generateAgnesAssets(formData: FormData) {
   const scriptPath = path.join(scriptRoot, `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
+  const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
+  const existingJob = await readAgnesAssetJob(itemId);
+  if (hasCompletedAgnesAssets(script, existingJob)) {
+    revalidatePath("/producao");
+    redirect(`/producao?item=${itemId}&agnes=already-generated`);
+  }
+
   await generateAgnesAssetsForScript(scriptPath);
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&agnes=generated`);
@@ -187,6 +203,7 @@ export default async function ProductionDashboard({
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
   const renderJob = selected ? await readRenderJob(selected.id) : null;
   const agnesJob = selected ? await readAgnesAssetJob(selected.id) : null;
+  const completedAgnesAssets = hasCompletedAgnesAssets(selectedScript, agnesJob);
   const selectedTarget = selected ? getProductionTarget(selected.target) : null;
   const currentStage = workflowStage(selected, hasContextPack, selectedScript);
   const workflowStages = [
@@ -440,16 +457,22 @@ export default async function ProductionDashboard({
               </div>
               <dl className="ops-definition">
                 <div><dt>Modelo</dt><dd>{agnesConfig.model}</dd></div>
-                <div><dt>API</dt><dd>{missingAgnes.length ? missingAgnes.join(", ") : "pronta para gerar assets"}</dd></div>
+                <div><dt>API</dt><dd>{missingAgnes.length ? missingAgnes.join(", ") : completedAgnesAssets ? "assets ja gerados" : "pronta para gerar assets"}</dd></div>
                 <div><dt>Manifesto</dt><dd>{agnesJob ? `producao/assets/${selected.id}.json` : "aguardando geracao"}</dd></div>
               </dl>
               {selectedScript?.status === "approved" ? (
                 <form action={generateAgnesAssets} className="ops-action-bar">
                   <input type="hidden" name="itemId" value={selected.id} />
-                  <button className="ops-button" type="submit" disabled={Boolean(missingAgnes.length)}>
-                    Gerar assets Agnes
+                  <button className="ops-button" type="submit" disabled={Boolean(missingAgnes.length) || completedAgnesAssets}>
+                    {completedAgnesAssets ? "Assets Agnes gerados" : "Gerar assets Agnes"}
                   </button>
-                  <code>{missingAgnes.length ? "configure AGNES_API_KEY" : `cenas: ${selectedScript.scenes.length}`}</code>
+                  <code>
+                    {missingAgnes.length
+                      ? "configure AGNES_API_KEY"
+                      : completedAgnesAssets
+                        ? `concluido: ${agnesJob?.assets.length ?? 0} assets`
+                        : `cenas: ${selectedScript.scenes.length}`}
+                  </code>
                 </form>
               ) : (
                 <p>Agnes so deve ser chamada depois que o roteiro estiver aprovado.</p>
