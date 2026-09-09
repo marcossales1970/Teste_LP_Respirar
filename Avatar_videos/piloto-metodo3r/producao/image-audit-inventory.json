@@ -1,0 +1,551 @@
+[
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-alc-02.png",
+    "bytes": 2443718,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-alc-v2.png",
+    "bytes": 1889828,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-01.png",
+    "bytes": 2217691,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-02.png",
+    "bytes": 2441241,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-v2.png",
+    "bytes": 2203120,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-v3.png",
+    "bytes": 1868931,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-pro-01.png",
+    "bytes": 2223491,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-pro-02.png",
+    "bytes": 2178506,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/imagens/metodo3r-pro-v2.png",
+    "bytes": 2110000,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/referencias-aprovadas/launch-d01-v01/scene-01-referencia-aprovada.png",
+    "bytes": 1041963,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/referencias-aprovadas/launch-d01-v01/scene-02-referencia-aprovada.png",
+    "bytes": 1073375,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-01-nova-ruim.png",
+    "bytes": 1113325,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-03-nova-ruim.png",
+    "bytes": 1047693,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-03-ruim.png",
+    "bytes": 1035665,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-04-ruim.png",
+    "bytes": 1001406,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-05-ruim.png",
+    "bytes": 1157886,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/metodo3r-alc-01.png",
+    "bytes": 2018314,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/metodo3r-alc-02.png",
+    "bytes": 2443718,
+    "width": 1088,
+    "height": 1920,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/metodo3r-production/launch-d01-v01/scene-01.png",
+    "bytes": 1105978,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/metodo3r-production/launch-d01-v01/scene-02.png",
+    "bytes": 977843,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/metodo3r-production/launch-d01-v01/scene-03.png",
+    "bytes": 1049026,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/metodo3r-production/launch-d01-v01/scene-04.png",
+    "bytes": 917964,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/metodo3r-production/launch-d01-v01/scene-05.png",
+    "bytes": 872009,
+    "width": 1312,
+    "height": 736,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/assessment.webp",
+    "bytes": 44712,
+    "width": 1312,
+    "height": 736,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/benefits.webp",
+    "bytes": 118888,
+    "width": 1248,
+    "height": 832,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/contrast-after.webp",
+    "bytes": 45400,
+    "width": 864,
+    "height": 1152,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/contrast-before.webp",
+    "bytes": 39282,
+    "width": 864,
+    "height": 1152,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/faq.webp",
+    "bytes": 15284,
+    "width": 1312,
+    "height": 736,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/final-cta.webp",
+    "bytes": 39292,
+    "width": 1312,
+    "height": 736,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/hero-mobile.webp",
+    "bytes": 26860,
+    "width": 864,
+    "height": 1152,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/hero.webp",
+    "bytes": 29172,
+    "width": 1248,
+    "height": 832,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/identification.webp",
+    "bytes": 39454,
+    "width": 1248,
+    "height": 832,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/journey.webp",
+    "bytes": 31922,
+    "width": 1312,
+    "height": 736,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/lead-form.webp",
+    "bytes": 21844,
+    "width": 864,
+    "height": 1152,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/observation.webp",
+    "bytes": 30332,
+    "width": 1152,
+    "height": 864,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/pillars/behavior.webp",
+    "bytes": 39598,
+    "width": 1024,
+    "height": 1024,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/pillars/biochemistry.webp",
+    "bytes": 24992,
+    "width": 1024,
+    "height": 1024,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/pillars/biomechanics.webp",
+    "bytes": 20652,
+    "width": 1024,
+    "height": 1024,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/pillars/psychophysiology.webp",
+    "bytes": 28552,
+    "width": 1024,
+    "height": 1024,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/safety.webp",
+    "bytes": 49314,
+    "width": 1248,
+    "height": 832,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "public/images/breathing-lp/self-observation.webp",
+    "bytes": 43446,
+    "width": 1152,
+    "height": 864,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/ChatGPT Image 5 de ago. de 2026, 15_59_17.png",
+    "bytes": 2213716,
+    "width": 1536,
+    "height": 1024,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/ChatGPT Image 5 de ago. de 2026, 16_01_41.png",
+    "bytes": 2341861,
+    "width": 1536,
+    "height": 1024,
+    "format": "png",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/assessment.webp",
+    "bytes": 12078,
+    "width": 362,
+    "height": 241,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/benefits.webp",
+    "bytes": 12358,
+    "width": 322,
+    "height": 213,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/contrast-after.webp",
+    "bytes": 12256,
+    "width": 222,
+    "height": 238,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/contrast-before.webp",
+    "bytes": 11910,
+    "width": 220,
+    "height": 238,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/faq.webp",
+    "bytes": 6154,
+    "width": 384,
+    "height": 199,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/final-cta.webp",
+    "bytes": 18886,
+    "width": 740,
+    "height": 199,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/hero-desktop.webp",
+    "bytes": 17470,
+    "width": 413,
+    "height": 270,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/hero-mobile.webp",
+    "bytes": 10724,
+    "width": 212,
+    "height": 308,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/identification.webp",
+    "bytes": 15826,
+    "width": 475,
+    "height": 240,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/journey.webp",
+    "bytes": 7106,
+    "width": 365,
+    "height": 241,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/lead-form.webp",
+    "bytes": 6498,
+    "width": 410,
+    "height": 199,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/observation-exercise.webp",
+    "bytes": 6990,
+    "width": 336,
+    "height": 213,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/pillar-behavior.webp",
+    "bytes": 7086,
+    "width": 179,
+    "height": 224,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/pillar-biochemistry.webp",
+    "bytes": 4682,
+    "width": 183,
+    "height": 224,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/pillar-biomechanics.webp",
+    "bytes": 7860,
+    "width": 203,
+    "height": 224,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/pillar-psychophysiology.webp",
+    "bytes": 6878,
+    "width": 187,
+    "height": 224,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/safety.webp",
+    "bytes": 11884,
+    "width": 359,
+    "height": 213,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  },
+  {
+    "file": "Imagens/derived/self-observation.webp",
+    "bytes": 13234,
+    "width": 467,
+    "height": 235,
+    "format": "webp",
+    "space": "srgb",
+    "channels": 3
+  }
+]

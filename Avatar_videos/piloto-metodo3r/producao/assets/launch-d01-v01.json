@@ -3,7 +3,7 @@
   "revision": 2,
   "scriptPath": "producao/roteiros/launch-d01-v01.json",
   "status": "completed",
-  "generatedAt": "2026-09-09T13:23:00.190Z",
+  "generatedAt": "2026-09-09T17:35:04.104Z",
   "assets": [
     {
       "sceneOrder": 1,
@@ -26,13 +26,11 @@
     {
       "sceneOrder": 3,
       "purpose": "contexto",
-      "prompt": "Editorial documentary wellness photograph for Metodo 3R. Scene context: a person who has just arrived at a breathing education profile, calmly reading a phone or simple notebook with quiet curiosity. Expression must be neutral, attentive, safe and grounded, not sad, not anxious, not worried, not distressed. Hands relaxed on lap, table, phone, or notebook; no hand near mouth or nose; no breathing exercise or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette, horizontal 16:9 composition, negative space for later overlays. Avoid: anguish, fear, sadness, dramatic facial expression, hands covering mouth or nose, text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, clinical claims.",
+      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: contexto. Show a person newly arriving to a wellness profile, looking at a phone or notebook with quiet curiosity, not performing a breathing technique. Scene direction for tone only: Falar diretamente com quem acabou de conhecer o perfil, mantendo acolhimento e objetividade. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
       "imagePath": "../../../public/images/metodo3r-production/launch-d01-v01/scene-03.png",
       "publicPath": "/images/metodo3r-production/launch-d01-v01/scene-03.png",
       "model": "agnes-image-2.1-flash",
-      "aspectRatio": "16:9",
-      "qaStatus": "regenerated_for_review",
-      "qaNote": "Regenerada para remover expressao de angustia; aguarda validacao humana."
+      "aspectRatio": "16:9"
     },
     {
       "sceneOrder": 4,
@@ -52,63 +50,5 @@
       "model": "agnes-image-2.1-flash",
       "aspectRatio": "16:9"
     }
-  ],
-  "qa": {
-    "referenceApproved": [
-      {
-        "source": "scene-01 anterior",
-        "path": "producao/referencias-aprovadas/launch-d01-v01/scene-01-referencia-aprovada.png",
-        "note": "Referencia visual aprovada para modelagem de novas cenas."
-      },
-      {
-        "source": "scene-02 anterior",
-        "path": "producao/referencias-aprovadas/launch-d01-v01/scene-02-referencia-aprovada.png",
-        "note": "Referencia visual aprovada para modelagem de novas cenas."
-      }
-    ],
-    "activeKept": [
-      {
-        "sceneOrder": 2,
-        "path": "../../../public/images/metodo3r-production/launch-d01-v01/scene-02.png",
-        "note": "Scene-02 nova mantida."
-      },
-      {
-        "sceneOrder": 4,
-        "path": "../../../public/images/metodo3r-production/launch-d01-v01/scene-04.png",
-        "note": "Scene-04 nova mantida."
-      },
-      {
-        "sceneOrder": 5,
-        "path": "../../../public/images/metodo3r-production/launch-d01-v01/scene-05.png",
-        "note": "Scene-05 nova mantida."
-      }
-    ],
-    "rejected": [
-      {
-        "source": "scene-01 nova",
-        "path": "producao/reprovados/assets/launch-d01-v01-scene-01-nova-ruim.png",
-        "reason": "Reprovada por direcao visual inadequada para o contexto aprovado."
-      },
-      {
-        "source": "scene-03 nova",
-        "path": "producao/reprovados/assets/launch-d01-v01-scene-03-nova-ruim.png",
-        "reason": "Reprovada por direcao visual inadequada para o contexto aprovado."
-      },
-      {
-        "source": "scene-03 anterior",
-        "path": "producao/reprovados/assets/launch-d01-v01-scene-03-ruim.png",
-        "reason": "Reprovada anteriormente por parecer tecnica respiratoria em vez de observacao contextual."
-      },
-      {
-        "source": "scene-04 anterior",
-        "path": "producao/reprovados/assets/launch-d01-v01-scene-04-ruim.png",
-        "reason": "Reprovada anteriormente por parecer tecnica respiratoria em vez de observacao contextual."
-      },
-      {
-        "source": "scene-05 anterior",
-        "path": "producao/reprovados/assets/launch-d01-v01-scene-05-ruim.png",
-        "reason": "Reprovada anteriormente por parecer tecnica respiratoria em vez de observacao contextual."
-      }
-    ]
-  }
+  ]
 }
