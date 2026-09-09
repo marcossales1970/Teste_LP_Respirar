@@ -8,6 +8,7 @@ import { approveContextPack, type CalendarItem, writeContextPack } from "../../l
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, writeRenderJob } from "../../lib/production/render-job";
 import { getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
+import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
 
 type Calendar = {
   campaign: string;
@@ -135,6 +136,18 @@ async function approveScript(formData: FormData) {
   redirect(`/producao?item=${itemId}&render=submitted`);
 }
 
+async function generateAgnesAssets(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
+
+  await generateAgnesAssetsForScript(scriptPath);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&agnes=generated`);
+}
+
 async function requestChanges(formData: FormData) {
   "use server";
 
@@ -167,10 +180,13 @@ export default async function ProductionDashboard({
   const approvedPilot = approved.items?.[0];
   const heygenConfig = getHeyGenConfig();
   const missingHeyGen = missingHeyGenConfig(heygenConfig);
+  const agnesConfig = getAgnesConfig();
+  const missingAgnes = missingAgnesConfig(agnesConfig);
   const selectedContextPackPath = selected ? path.join(contextPackRoot, `${selected.id}.json`) : "";
   const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
   const renderJob = selected ? await readRenderJob(selected.id) : null;
+  const agnesJob = selected ? await readAgnesAssetJob(selected.id) : null;
   const selectedTarget = selected ? getProductionTarget(selected.target) : null;
   const currentStage = workflowStage(selected, hasContextPack, selectedScript);
   const workflowStages = [
@@ -415,6 +431,36 @@ export default async function ProductionDashboard({
                 <div><dt>Template</dt><dd>{maskIdentifier(heygenConfig.templateId)}</dd></div>
                 <div><dt>API</dt><dd>{missingHeyGen.length ? missingHeyGen.join(", ") : "pronta para teste"}</dd></div>
               </dl>
+            </div>
+
+            <div className="ops-card" id="agnes">
+              <div className="ops-section-head">
+                <h2>Agnes AI</h2>
+                <span>{missingAgnes.length ? "config incompleta" : agnesJob?.status ?? "pronta"}</span>
+              </div>
+              <dl className="ops-definition">
+                <div><dt>Modelo</dt><dd>{agnesConfig.model}</dd></div>
+                <div><dt>API</dt><dd>{missingAgnes.length ? missingAgnes.join(", ") : "pronta para gerar assets"}</dd></div>
+                <div><dt>Manifesto</dt><dd>{agnesJob ? `producao/assets/${selected.id}.json` : "aguardando geracao"}</dd></div>
+              </dl>
+              {selectedScript?.status === "approved" ? (
+                <form action={generateAgnesAssets} className="ops-action-bar">
+                  <input type="hidden" name="itemId" value={selected.id} />
+                  <button className="ops-button" type="submit" disabled={Boolean(missingAgnes.length)}>
+                    Gerar assets Agnes
+                  </button>
+                  <code>{missingAgnes.length ? "configure AGNES_API_KEY" : `cenas: ${selectedScript.scenes.length}`}</code>
+                </form>
+              ) : (
+                <p>Agnes so deve ser chamada depois que o roteiro estiver aprovado.</p>
+              )}
+              {agnesJob?.assets.length ? (
+                <ul className="ops-tags">
+                  {agnesJob.assets.map((asset) => (
+                    <li key={asset.sceneOrder}>Cena {asset.sceneOrder}: {asset.imagePath}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           </section>
         ) : (

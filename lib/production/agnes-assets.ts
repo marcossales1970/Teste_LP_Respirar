@@ -1,0 +1,128 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { generateAgnesImage } from "../agnes";
+import type { ScriptPack } from "./script-pack";
+
+export type AgnesConfig = {
+  apiKey?: string;
+  apiUrl: string;
+  model: string;
+};
+
+export type AgnesAsset = {
+  sceneOrder: number;
+  purpose: string;
+  prompt: string;
+  imagePath: string;
+  publicPath: string;
+  model: string;
+  aspectRatio: "16:9";
+};
+
+export type AgnesAssetJob = {
+  itemId: string;
+  revision: number;
+  scriptPath: string;
+  status: "completed" | "failed";
+  generatedAt: string;
+  assets: AgnesAsset[];
+  error?: string;
+};
+
+const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
+const outputRoot = path.join(productionRoot, "assets");
+const imagesRoot = path.join(process.cwd(), "public", "images", "metodo3r-production");
+
+export function getAgnesConfig(): AgnesConfig {
+  return {
+    apiKey: process.env.AGNES_API_KEY?.trim(),
+    apiUrl: process.env.AGNES_API_URL?.trim() || "https://apihub.agnes-ai.com",
+    model: process.env.AGNES_IMAGE_MODEL?.trim() || "agnes-image-2.1-flash",
+  };
+}
+
+export function missingAgnesConfig(config = getAgnesConfig()): string[] {
+  return config.apiKey ? [] : ["AGNES_API_KEY"];
+}
+
+export function buildSceneVisualPrompt(script: ScriptPack, scene: ScriptPack["scenes"][number]): string {
+  return [
+    `Editorial documentary health photograph for Metodo 3R, scene purpose: ${scene.purpose}.`,
+    `Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context related to: ${scene.text}`,
+    "Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette.",
+    "Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays.",
+    "Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims.",
+    `Target: ${script.target}. Video type: ${script.type}.`,
+  ].join(" ");
+}
+
+export async function generateAgnesAssetsForScript(scriptPath: string): Promise<AgnesAssetJob> {
+  const script = JSON.parse(await readFile(scriptPath, "utf8")) as ScriptPack;
+  if (script.status !== "approved") {
+    throw new Error("Agnes exige roteiro aprovado antes de gerar assets.");
+  }
+
+  await mkdir(imagesRoot, { recursive: true });
+  const assets: AgnesAsset[] = [];
+
+  try {
+    for (const scene of script.scenes) {
+      const prompt = buildSceneVisualPrompt(script, scene);
+      const image = await generateAgnesImage({
+        prompt,
+        aspectRatio: "16:9",
+        outputName: `${script.id}/scene-${String(scene.order).padStart(2, "0")}`,
+        outputDirectory: imagesRoot,
+        overwrite: true,
+      });
+
+      assets.push({
+        sceneOrder: scene.order,
+        purpose: scene.purpose,
+        prompt,
+        imagePath: path.relative(productionRoot, image.absolutePath).split(path.sep).join("/"),
+        publicPath: image.publicPath,
+        model: image.model,
+        aspectRatio: "16:9",
+      });
+    }
+
+    const job: AgnesAssetJob = {
+      itemId: script.id,
+      revision: script.revision,
+      scriptPath: `producao/roteiros/${script.id}.json`,
+      status: "completed",
+      generatedAt: new Date().toISOString(),
+      assets,
+    };
+    await writeAgnesAssetJob(job);
+    return job;
+  } catch (error) {
+    const job: AgnesAssetJob = {
+      itemId: script.id,
+      revision: script.revision,
+      scriptPath: `producao/roteiros/${script.id}.json`,
+      status: "failed",
+      generatedAt: new Date().toISOString(),
+      assets,
+      error: error instanceof Error ? error.message : String(error),
+    };
+    await writeAgnesAssetJob(job);
+    throw error;
+  }
+}
+
+export async function readAgnesAssetJob(itemId: string): Promise<AgnesAssetJob | null> {
+  try {
+    return JSON.parse(await readFile(path.join(outputRoot, `${itemId}.json`), "utf8")) as AgnesAssetJob;
+  } catch {
+    return null;
+  }
+}
+
+async function writeAgnesAssetJob(job: AgnesAssetJob): Promise<string> {
+  await mkdir(outputRoot, { recursive: true });
+  const destination = path.join(outputRoot, `${job.itemId}.json`);
+  await writeFile(destination, JSON.stringify(job, null, 2) + "\n", "utf8");
+  return destination;
+}

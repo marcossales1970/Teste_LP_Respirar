@@ -72,7 +72,7 @@ Estado registrado: `processing`.
 
 Deve gerar imagens, fundos, cenas e outros assets visuais para acompanhar o avatar e a montagem.
 
-Estado atual: ainda nao integrada automaticamente. Existem prompts e assets do piloto, mas o dashboard nao chama a Agnes.
+Estado atual: integrada ao dashboard como etapa server-side apos aprovacao do roteiro. A execucao real exige `AGNES_API_KEY` em `.env.local`. Os manifestos da etapa ficam em `producao/assets/<item>.json` e as imagens geradas ficam em `public/images/metodo3r-production/`.
 
 ### Pacote de producao
 
@@ -89,7 +89,7 @@ Deve reunir:
 - manifesto com caminhos dos arquivos;
 - status final de aprovacao.
 
-Estado atual: parcialmente operacional. A estrutura existe e o job HeyGen foi registrado, mas ainda faltam video final, assets da Agnes, montagem, QA e manifesto final do novo item.
+Estado atual: parcialmente operacional. A estrutura existe, o job HeyGen foi registrado e o dashboard ja possui chamada controlada para Agnes. Ainda faltam video final, execucao real dos assets da Agnes com chave configurada, montagem, QA e manifesto final do novo item.
 
 ### Social Content AI
 
@@ -129,7 +129,7 @@ Pauta D1/V1                 concluida
 Context Pack                aprovado
 Roteiro v2                  aprovado
 HeyGen                      processing
-Agnes AI                    pendente
+Agnes AI                    integrada; aguardando AGNES_API_KEY para execucao real
 Montagem final              pendente
 QA final                    pendente
 Social Content AI           pendente
