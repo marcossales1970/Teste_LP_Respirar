@@ -3,10 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
+import { getHeyGenConfig, maskIdentifier, missingHeyGenConfig, runHeyGenRenderPreflight } from "../../lib/heygen";
 import { approveContextPack, type CalendarItem, type ContextPack, writeContextPack } from "../../lib/production/context-pack";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
-import { readRenderJob, writeRenderJob } from "../../lib/production/render-job";
+import { readRenderJob, readRenderPreflight, writeRenderPreflight } from "../../lib/production/render-job";
 import { getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
 
@@ -129,6 +129,14 @@ async function approveAndGenerateScript(formData: FormData) {
   redirect(`/producao?item=${itemId}&script=generated`);
 }
 
+async function runRenderPreflightForScript(script: ScriptPack) {
+  const config = getHeyGenConfig();
+  const avatarId = script.avatarId ?? config.avatarId;
+  const preflight = await runHeyGenRenderPreflight({ avatarId, config });
+  await writeRenderPreflight(script, preflight);
+  return preflight;
+}
+
 async function approveScript(formData: FormData) {
   "use server";
 
@@ -137,16 +145,25 @@ async function approveScript(formData: FormData) {
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
   const approvedScript = await approveScriptPack(scriptPath);
-  const render = await createHeyGenVideo({
-    title: `Metodo 3R - ${approvedScript.id} - v${approvedScript.revision}`,
-    script: approvedScript.fullText,
-    config: { ...getHeyGenConfig(), avatarId: approvedScript.avatarId ?? getHeyGenConfig().avatarId },
-  });
-  await writeRenderJob(approvedScript, render.videoId);
+  const preflight = await runRenderPreflightForScript(approvedScript);
   revalidatePath("/producao");
-  redirect(`/producao?item=${itemId}&render=submitted`);
+  redirect(`/producao?item=${itemId}&render=${preflight.ok ? "preflight-passed" : "preflight-blocked"}`);
 }
 
+async function runHeyGenPreflight(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
+
+  const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
+  if (script.status !== "approved") throw new Error(`Roteiro ainda nao aprovado: ${itemId}`);
+
+  const preflight = await runRenderPreflightForScript(script);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&render=${preflight.ok ? "preflight-passed" : "preflight-blocked"}`);
+}
 async function generateAgnesAssets(formData: FormData) {
   "use server";
 
@@ -205,6 +222,7 @@ export default async function ProductionDashboard({
   const selectedContextPack = hasContextPack ? readJson<ContextPack>(selectedContextPackPath, {} as ContextPack) : null;
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
   const renderJob = selected ? await readRenderJob(selected.id) : null;
+  const renderPreflight = selected ? await readRenderPreflight(selected.id) : null;
   const agnesJob = selected ? await readAgnesAssetJob(selected.id) : null;
   const completedAgnesAssets = hasCompletedAgnesAssets(selectedScript, agnesJob);
   const selectedTarget = selected ? getProductionTarget(selected.target) : null;
@@ -393,14 +411,35 @@ export default async function ProductionDashboard({
                 </div>
                 {selectedScript.status === "approved" ? (
                   <div className="ops-action-bar ops-action-success">
-                    <strong>{renderJob ? `Renderizacao HeyGen: ${renderJob.status}.` : "Roteiro aprovado. A renderizacao sera enviada ao HeyGen."}</strong>
-                    <code>{renderJob ? `video_id: ${renderJob.heygenVideoId}` : "heygen_render_preparation"}</code>
+                    <strong>
+                      {renderJob
+                        ? `Renderizacao HeyGen: ${renderJob.status}.`
+                        : renderPreflight
+                          ? renderPreflight.status === "passed"
+                            ? "Preflight HeyGen aprovado. Render real pausado ate novo comando."
+                            : "Preflight HeyGen bloqueou o render real."
+                          : "Roteiro aprovado. Execute o preflight antes de qualquer render real."}
+                    </strong>
+                    <code>
+                      {renderJob
+                        ? `video_id: ${renderJob.heygenVideoId}`
+                        : renderPreflight
+                          ? `wallet: ${renderPreflight.walletRemainingUsd ?? "?"} USD / minimo: ${renderPreflight.minimumWalletUsd} USD`
+                          : "render real pausado"}
+                    </code>
+                    {renderPreflight?.reason ? <small>{renderPreflight.reason}</small> : null}
+                    {!renderJob ? (
+                      <form action={runHeyGenPreflight}>
+                        <input type="hidden" name="itemId" value={selected.id} />
+                        <button className="ops-button ops-button-secondary" type="submit">Executar preflight HeyGen</button>
+                      </form>
+                    ) : null}
                   </div>
                 ) : (
                   <>
                     <form action={approveScript} className="ops-action-bar">
                       <input type="hidden" name="itemId" value={selected.id} />
-                      <button className="ops-button" type="submit">Aprovar roteiro e preparar HeyGen</button>
+                      <button className="ops-button" type="submit">Aprovar roteiro e executar preflight HeyGen</button>
                       <code>producao/roteiros/{selected.id}.json</code>
                     </form>
                     <form action={requestChanges} className="ops-review-form">
@@ -443,13 +482,14 @@ export default async function ProductionDashboard({
             <div className="ops-card" id="heygen">
               <div className="ops-section-head">
                 <h2>HeyGen</h2>
-                <span>{missingHeyGen.length ? "config incompleta" : "configurado"}</span>
+                <span>{missingHeyGen.length ? "config incompleta" : renderPreflight?.status ?? "preflight pendente"}</span>
               </div>
               <dl className="ops-definition">
                 <div><dt>Avatar</dt><dd>{maskIdentifier(selectedScript?.avatarId ?? selectedContextPack?.avatarId ?? heygenConfig.avatarId)}</dd></div>
                 <div><dt>Voz</dt><dd>{maskIdentifier(heygenConfig.voiceId)}</dd></div>
                 <div><dt>Template</dt><dd>{maskIdentifier(heygenConfig.templateId)}</dd></div>
-                <div><dt>API</dt><dd>{missingHeyGen.length ? missingHeyGen.join(", ") : "pronta para teste"}</dd></div>
+                <div><dt>API</dt><dd>{missingHeyGen.length ? missingHeyGen.join(", ") : "preflight sem render pago"}</dd></div>
+                <div><dt>Wallet API</dt><dd>{renderPreflight ? `${renderPreflight.walletRemainingUsd ?? "?"} USD` : "nao consultada"}</dd></div>
               </dl>
             </div>
 

@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { HeyGenRenderPreflight } from "../heygen";
 import type { ScriptPack } from "./script-pack";
 
 export type RenderJob = {
@@ -11,7 +12,15 @@ export type RenderJob = {
   submittedAt: string;
 };
 
+export type RenderPreflightJob = HeyGenRenderPreflight & {
+  itemId: string;
+  revision: number;
+  scriptPath: string;
+  status: "passed" | "blocked";
+};
+
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "renders");
+const preflightRoot = path.join(outputRoot, "preflight");
 
 export async function writeRenderJob(script: ScriptPack, heygenVideoId: string): Promise<string> {
   const job: RenderJob = {
@@ -28,10 +37,33 @@ export async function writeRenderJob(script: ScriptPack, heygenVideoId: string):
   return destination;
 }
 
+export async function writeRenderPreflight(script: ScriptPack, preflight: HeyGenRenderPreflight): Promise<string> {
+  const job: RenderPreflightJob = {
+    ...preflight,
+    itemId: script.id,
+    revision: script.revision,
+    scriptPath: `producao/roteiros/${script.id}.json`,
+    status: preflight.ok ? "passed" : "blocked",
+  };
+  await mkdir(preflightRoot, { recursive: true });
+  const destination = path.join(preflightRoot, `${script.id}.json`);
+  await writeFile(destination, JSON.stringify(job, null, 2) + "\n", "utf8");
+  return destination;
+}
+
 export async function readRenderJob(itemId: string): Promise<RenderJob | null> {
   const filePath = path.join(outputRoot, `${itemId}.json`);
   try {
     return JSON.parse(await readFile(filePath, "utf8")) as RenderJob;
+  } catch {
+    return null;
+  }
+}
+
+export async function readRenderPreflight(itemId: string): Promise<RenderPreflightJob | null> {
+  const filePath = path.join(preflightRoot, `${itemId}.json`);
+  try {
+    return JSON.parse(await readFile(filePath, "utf8")) as RenderPreflightJob;
   } catch {
     return null;
   }

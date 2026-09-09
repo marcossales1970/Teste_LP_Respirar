@@ -8,6 +8,15 @@ export type HeyGenConfig = {
   apiUrl: string;
 };
 
+export type HeyGenRenderPreflight = {
+  ok: boolean;
+  avatarId: string;
+  walletRemainingUsd: number | null;
+  minimumWalletUsd: number;
+  checkedAt: string;
+  reason?: string;
+};
+
 export function getHeyGenConfig(): HeyGenConfig {
   const apiKey = process.env.HEYGEN_API_KEY ?? "";
   const avatarId = process.env.HEYGEN_DEFAULT_AVATAR_ID ?? "";
@@ -27,6 +36,16 @@ export function missingHeyGenConfig(config = getHeyGenConfig()): string[] {
   ]
     .filter(([, value]) => !value)
     .map(([name]) => name);
+}
+
+export function getMinimumHeyGenWalletUsd() {
+  const raw = process.env.HEYGEN_MIN_WALLET_BALANCE_USD ?? "1";
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0 ? value : 1;
+}
+
+export function canSubmitPaidHeyGenRender(walletRemainingUsd: number | null, minimumWalletUsd = getMinimumHeyGenWalletUsd()) {
+  return typeof walletRemainingUsd === "number" && walletRemainingUsd >= minimumWalletUsd;
 }
 
 export function maskIdentifier(value: string): string {
@@ -54,6 +73,59 @@ export async function getHeyGenAvatarLook(config = getHeyGenConfig()) {
   }
 
   return response.json() as Promise<unknown>;
+}
+
+export async function getHeyGenApiWalletBalance(config = getHeyGenConfig()): Promise<number | null> {
+  if (!config.apiKey) throw new Error("HeyGen config incompleta: HEYGEN_API_KEY");
+
+  const response = await fetch(`${config.apiUrl}/v3/users/me`, {
+    headers: { "x-api-key": config.apiKey, accept: "application/json" },
+  });
+  const body = await response.json() as { data?: { wallet?: { remaining_balance?: unknown } }; error?: { message?: string } | string };
+  if (!response.ok) {
+    const error = typeof body.error === "string" ? body.error : body.error?.message;
+    throw new Error(`HeyGen user check failed: ${response.status} ${error ?? "erro desconhecido"}`);
+  }
+
+  const balance = body.data?.wallet?.remaining_balance;
+  return typeof balance === "number" ? balance : null;
+}
+
+export async function runHeyGenRenderPreflight(input: { avatarId: string; config?: HeyGenConfig }): Promise<HeyGenRenderPreflight> {
+  const baseConfig = input.config ?? getHeyGenConfig();
+  const config = { ...baseConfig, avatarId: input.avatarId };
+  const minimumWalletUsd = getMinimumHeyGenWalletUsd();
+  const checkedAt = new Date().toISOString();
+  const missing = missingHeyGenConfig(config);
+  if (missing.length) {
+    return { ok: false, avatarId: input.avatarId, walletRemainingUsd: null, minimumWalletUsd, checkedAt, reason: `Config incompleta: ${missing.join(", ")}` };
+  }
+
+  try {
+    await getHeyGenAvatarLook(config);
+    const walletRemainingUsd = await getHeyGenApiWalletBalance(config);
+    if (!canSubmitPaidHeyGenRender(walletRemainingUsd, minimumWalletUsd)) {
+      return {
+        ok: false,
+        avatarId: input.avatarId,
+        walletRemainingUsd,
+        minimumWalletUsd,
+        checkedAt,
+        reason: `Saldo API insuficiente: ${walletRemainingUsd ?? "desconhecido"} USD; minimo operacional ${minimumWalletUsd} USD`,
+      };
+    }
+
+    return { ok: true, avatarId: input.avatarId, walletRemainingUsd, minimumWalletUsd, checkedAt };
+  } catch (error) {
+    return {
+      ok: false,
+      avatarId: input.avatarId,
+      walletRemainingUsd: null,
+      minimumWalletUsd,
+      checkedAt,
+      reason: error instanceof Error ? error.message : "Falha desconhecida no preflight HeyGen",
+    };
+  }
 }
 
 export async function createHeyGenVideo(input: {
