@@ -10,6 +10,7 @@ export type ScriptPack = {
   status: "awaiting_human_review" | "changes_requested" | "approved";
   type: ContextPack["type"];
   target: string;
+  avatarId?: string;
   durationSeconds: { min: number; max: number };
   scenes: Array<{ order: number; purpose: string; text: string; direction: string }>;
   fullText: string;
@@ -90,6 +91,7 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
     status: "awaiting_human_review",
     type: pack.type,
     target: pack.target,
+    avatarId: pack.avatarId,
     durationSeconds: { min: 25, max: 40 },
     scenes,
     fullText: scenes.map((scene) => scene.text).join(" "),
@@ -166,3 +168,4 @@ export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack
     approval: undefined,
   };
 }
+

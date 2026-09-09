@@ -4,7 +4,7 @@ import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig } from "../../lib/heygen";
-import { approveContextPack, type CalendarItem, writeContextPack } from "../../lib/production/context-pack";
+import { approveContextPack, type CalendarItem, type ContextPack, writeContextPack } from "../../lib/production/context-pack";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, writeRenderJob } from "../../lib/production/render-job";
 import { getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
@@ -106,11 +106,12 @@ async function generateContextPack(formData: FormData) {
     distribution: { alc: 0, aut: 0, pro: 0, total: 0 },
     items: [],
   });
-  const item = calendar.items.find((entry) => entry.id === itemId);
+  const itemIndex = calendar.items.findIndex((entry) => entry.id === itemId);
+  const item = calendar.items[itemIndex];
 
   if (!item) throw new Error(`Item de calendario nao encontrado: ${itemId}`);
 
-  await writeContextPack(item);
+  await writeContextPack(item, itemIndex);
   revalidatePath("/producao");
   redirect(`/producao?item=${item.id}&context=generated`);
 }
@@ -139,6 +140,7 @@ async function approveScript(formData: FormData) {
   const render = await createHeyGenVideo({
     title: `Metodo 3R - ${approvedScript.id} - v${approvedScript.revision}`,
     script: approvedScript.fullText,
+    config: { ...getHeyGenConfig(), avatarId: approvedScript.avatarId ?? getHeyGenConfig().avatarId },
   });
   await writeRenderJob(approvedScript, render.videoId);
   revalidatePath("/producao");
@@ -200,6 +202,7 @@ export default async function ProductionDashboard({
   const missingAgnes = missingAgnesConfig(agnesConfig);
   const selectedContextPackPath = selected ? path.join(contextPackRoot, `${selected.id}.json`) : "";
   const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
+  const selectedContextPack = hasContextPack ? readJson<ContextPack>(selectedContextPackPath, {} as ContextPack) : null;
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
   const renderJob = selected ? await readRenderJob(selected.id) : null;
   const agnesJob = selected ? await readAgnesAssetJob(selected.id) : null;
@@ -443,7 +446,7 @@ export default async function ProductionDashboard({
                 <span>{missingHeyGen.length ? "config incompleta" : "configurado"}</span>
               </div>
               <dl className="ops-definition">
-                <div><dt>Avatar</dt><dd>{maskIdentifier(heygenConfig.avatarId)}</dd></div>
+                <div><dt>Avatar</dt><dd>{maskIdentifier(selectedScript?.avatarId ?? selectedContextPack?.avatarId ?? heygenConfig.avatarId)}</dd></div>
                 <div><dt>Voz</dt><dd>{maskIdentifier(heygenConfig.voiceId)}</dd></div>
                 <div><dt>Template</dt><dd>{maskIdentifier(heygenConfig.templateId)}</dd></div>
                 <div><dt>API</dt><dd>{missingHeyGen.length ? missingHeyGen.join(", ") : "pronta para teste"}</dd></div>
@@ -496,3 +499,4 @@ export default async function ProductionDashboard({
     </main>
   );
 }
+

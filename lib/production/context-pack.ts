@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { getProductionTarget, type EditorialFunction } from "./target-catalog";
+import { getProductionTarget, selectRotatedAvatar, type EditorialFunction } from "./target-catalog";
 
 export type CalendarItem = {
   id: string;
@@ -62,7 +62,7 @@ export function readBaseExcerpt(fileName: string, maxLines = 6): string {
     .join(" ");
 }
 
-export function buildContextPack(item: CalendarItem): ContextPack {
+export function buildContextPack(item: CalendarItem, itemIndex = 0): ContextPack {
   const target = getProductionTarget(item.target);
 
   return {
@@ -79,7 +79,7 @@ export function buildContextPack(item: CalendarItem): ContextPack {
     gatilho: target?.gatilho ?? item.objetivo,
     fecho: target?.fecho ?? item.cta,
     canalTecnico: target?.canal ?? "CONFIG_REQUIRED",
-    avatarId: target?.avatarId ?? "CONFIG_REQUIRED",
+    avatarId: selectRotatedAvatar(itemIndex),
     fatosAutorizados: item.source_base_files.map((source) => ({
       source,
       excerpt: readBaseExcerpt(source),
@@ -90,8 +90,8 @@ export function buildContextPack(item: CalendarItem): ContextPack {
   };
 }
 
-export async function writeContextPack(item: CalendarItem): Promise<string> {
-  const pack = buildContextPack(item);
+export async function writeContextPack(item: CalendarItem, itemIndex = 0): Promise<string> {
+  const pack = buildContextPack(item, itemIndex);
   await mkdir(outputRoot, { recursive: true });
 
   const destination = path.join(outputRoot, `${item.id}.json`);
@@ -113,3 +113,4 @@ export async function approveContextPack(filePath: string): Promise<ContextPack>
   await writeFile(filePath, JSON.stringify(approvedPack, null, 2) + "\n", "utf8");
   return approvedPack;
 }
+

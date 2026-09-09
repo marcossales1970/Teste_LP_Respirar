@@ -10,6 +10,7 @@ const baseScript: ScriptPack = {
   status: "changes_requested",
   type: "alc",
   target: "autopercepcao-alc",
+  avatarId: "avatar-1",
   durationSeconds: { min: 25, max: 40 },
   scenes: [
     { order: 1, purpose: "apresentacao", text: "Eu sou Cassia Saito.", direction: "Plano medio." },
@@ -39,6 +40,7 @@ test("preserves Portuguese accents in generated scripts", () => {
     id: "accent-test",
     type: "alc",
     target: "autopercepcao-alc",
+    avatarId: "avatar-1",
     pauta: "Voce ja observou sua respiracao?",
     cta: "Observe",
     proibido: [],
@@ -48,3 +50,4 @@ test("preserves Portuguese accents in generated scripts", () => {
   assert.match(script.fullText, /Você já observou sua respiração/);
   assert.equal(restorePortugueseAccents("saude, comeco, observacao, tambem"), "saúde, começo, observação, também");
 });
+

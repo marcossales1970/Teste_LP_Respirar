@@ -13,6 +13,15 @@ export type ProductionTarget = {
 export const rotationOrder: EditorialFunction[] = ["alc", "aut", "pro"];
 
 const defaultAvatarId = "5689347f2f7d4c1cb313ea37aae2b98c";
+export const avatarRotation = [
+  defaultAvatarId,
+  "11d8e4a4a373471c89fa911e69de13b5",
+  "4903c0d9f19e4683a74d91630e8c9123",
+] as const;
+
+export function selectRotatedAvatar(itemIndex: number): string {
+  return avatarRotation[itemIndex % avatarRotation.length] ?? defaultAvatarId;
+}
 
 const targetThemes: Array<{ slug: string; gatilhos: Record<EditorialFunction, string> }> = [
   { slug: "trabalho-foco", gatilhos: { alc: "Observe se a respiracao muda quando voce tenta manter o foco no trabalho.", aut: "Explique como foco, tensao e padrao respiratorio podem ser observados sem concluir uma causa.", pro: "Mostre por que uma avaliacao individual ajuda a compreender mudancas respiratorias durante o trabalho." } },
@@ -55,3 +64,4 @@ export function selectRotatedTarget(themeSlug: string, itemIndex: number): Produ
   const type = rotationOrder[itemIndex % rotationOrder.length];
   return getProductionTarget(`${themeSlug}-${type}`);
 }
+
