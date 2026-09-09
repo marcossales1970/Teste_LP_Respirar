@@ -3,12 +3,12 @@
   "revision": 2,
   "scriptPath": "producao/roteiros/launch-d01-v01.json",
   "status": "completed",
-  "generatedAt": "2026-09-09T12:42:55.194Z",
+  "generatedAt": "2026-09-09T13:23:00.190Z",
   "assets": [
     {
       "sceneOrder": 1,
       "purpose": "apresentacao",
-      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: apresentacao. Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context inspired by the scene direction: Cassia em plano medio, olhar para a camera, apresentacao natural e segura, sem tom de anuncio. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
+      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: apresentacao. Show a calm Brazilian health and movement professional in a medium portrait, present and approachable, hands relaxed away from face. Scene direction for tone only: Cassia em plano medio, olhar para a camera, apresentacao natural e segura, sem tom de anuncio. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
       "imagePath": "../../../public/images/metodo3r-production/launch-d01-v01/scene-01.png",
       "publicPath": "/images/metodo3r-production/launch-d01-v01/scene-01.png",
       "model": "agnes-image-2.1-flash",
@@ -17,7 +17,7 @@
     {
       "sceneOrder": 2,
       "purpose": "identificacao",
-      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: identificacao. Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context inspired by the scene direction: Cassia em plano medio, olhar para a camera, tom calmo e curioso. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
+      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: identificacao. Show an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose. Scene direction for tone only: Cassia em plano medio, olhar para a camera, tom calmo e curioso. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
       "imagePath": "../../../public/images/metodo3r-production/launch-d01-v01/scene-02.png",
       "publicPath": "/images/metodo3r-production/launch-d01-v01/scene-02.png",
       "model": "agnes-image-2.1-flash",
@@ -26,16 +26,18 @@
     {
       "sceneOrder": 3,
       "purpose": "contexto",
-      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: contexto. Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context inspired by the scene direction: Falar diretamente com quem acabou de conhecer o perfil, mantendo acolhimento e objetividade. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
+      "prompt": "Editorial documentary wellness photograph for Metodo 3R. Scene context: a person who has just arrived at a breathing education profile, calmly reading a phone or simple notebook with quiet curiosity. Expression must be neutral, attentive, safe and grounded, not sad, not anxious, not worried, not distressed. Hands relaxed on lap, table, phone, or notebook; no hand near mouth or nose; no breathing exercise or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette, horizontal 16:9 composition, negative space for later overlays. Avoid: anguish, fear, sadness, dramatic facial expression, hands covering mouth or nose, text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, clinical claims.",
       "imagePath": "../../../public/images/metodo3r-production/launch-d01-v01/scene-03.png",
       "publicPath": "/images/metodo3r-production/launch-d01-v01/scene-03.png",
       "model": "agnes-image-2.1-flash",
-      "aspectRatio": "16:9"
+      "aspectRatio": "16:9",
+      "qaStatus": "regenerated_for_review",
+      "qaNote": "Regenerada para remover expressao de angustia; aguarda validacao humana."
     },
     {
       "sceneOrder": 4,
       "purpose": "observacao",
-      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: observacao. Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context inspired by the scene direction: Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
+      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: observacao. Show a close but natural observation moment: one hand resting on upper chest or abdomen, noticing rhythm without changing it. Scene direction for tone only: Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
       "imagePath": "../../../public/images/metodo3r-production/launch-d01-v01/scene-04.png",
       "publicPath": "/images/metodo3r-production/launch-d01-v01/scene-04.png",
       "model": "agnes-image-2.1-flash",
@@ -44,11 +46,69 @@
     {
       "sceneOrder": 5,
       "purpose": "fechamento",
-      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: fechamento. Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context inspired by the scene direction: Encerrar com presenca e naturalidade, sem promessa ou urgencia. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
+      "prompt": "Editorial documentary health photograph for Metodo 3R, scene purpose: fechamento. Show a calm reflective portrait with open negative space, person grounded and relaxed, suggesting context and perspective. Scene direction for tone only: Encerrar com presenca e naturalidade, sem promessa ou urgencia. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: autopercepcao-alc. Video type: alc.",
       "imagePath": "../../../public/images/metodo3r-production/launch-d01-v01/scene-05.png",
       "publicPath": "/images/metodo3r-production/launch-d01-v01/scene-05.png",
       "model": "agnes-image-2.1-flash",
       "aspectRatio": "16:9"
     }
-  ]
+  ],
+  "qa": {
+    "referenceApproved": [
+      {
+        "source": "scene-01 anterior",
+        "path": "producao/referencias-aprovadas/launch-d01-v01/scene-01-referencia-aprovada.png",
+        "note": "Referencia visual aprovada para modelagem de novas cenas."
+      },
+      {
+        "source": "scene-02 anterior",
+        "path": "producao/referencias-aprovadas/launch-d01-v01/scene-02-referencia-aprovada.png",
+        "note": "Referencia visual aprovada para modelagem de novas cenas."
+      }
+    ],
+    "activeKept": [
+      {
+        "sceneOrder": 2,
+        "path": "../../../public/images/metodo3r-production/launch-d01-v01/scene-02.png",
+        "note": "Scene-02 nova mantida."
+      },
+      {
+        "sceneOrder": 4,
+        "path": "../../../public/images/metodo3r-production/launch-d01-v01/scene-04.png",
+        "note": "Scene-04 nova mantida."
+      },
+      {
+        "sceneOrder": 5,
+        "path": "../../../public/images/metodo3r-production/launch-d01-v01/scene-05.png",
+        "note": "Scene-05 nova mantida."
+      }
+    ],
+    "rejected": [
+      {
+        "source": "scene-01 nova",
+        "path": "producao/reprovados/assets/launch-d01-v01-scene-01-nova-ruim.png",
+        "reason": "Reprovada por direcao visual inadequada para o contexto aprovado."
+      },
+      {
+        "source": "scene-03 nova",
+        "path": "producao/reprovados/assets/launch-d01-v01-scene-03-nova-ruim.png",
+        "reason": "Reprovada por direcao visual inadequada para o contexto aprovado."
+      },
+      {
+        "source": "scene-03 anterior",
+        "path": "producao/reprovados/assets/launch-d01-v01-scene-03-ruim.png",
+        "reason": "Reprovada anteriormente por parecer tecnica respiratoria em vez de observacao contextual."
+      },
+      {
+        "source": "scene-04 anterior",
+        "path": "producao/reprovados/assets/launch-d01-v01-scene-04-ruim.png",
+        "reason": "Reprovada anteriormente por parecer tecnica respiratoria em vez de observacao contextual."
+      },
+      {
+        "source": "scene-05 anterior",
+        "path": "producao/reprovados/assets/launch-d01-v01-scene-05-ruim.png",
+        "reason": "Reprovada anteriormente por parecer tecnica respiratoria em vez de observacao contextual."
+      }
+    ]
+  }
 }

@@ -41,6 +41,7 @@ test("builds safe Agnes prompt from an approved script scene", () => {
   assert.match(prompt, /Plano medio/);
   assert.doesNotMatch(prompt, /Observe sua respiracao/);
   assert.match(prompt, /Do not render any spoken words/);
+  assert.match(prompt, /Do not show hands covering the mouth or nose/);
   assert.match(prompt, /Avoid: text, letters, logos/);
   assert.match(prompt, /Target: autopercepcao-alc/);
 });
