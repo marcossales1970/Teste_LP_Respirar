@@ -1,0 +1,15 @@
+{
+  "itemId": "launch-d01-v01",
+  "revision": 2,
+  "scriptPath": "producao/roteiros/launch-d01-v01.json",
+  "heygenVideoId": "8dece4bf19eb4065b3955a6e12634618",
+  "status": "completed",
+  "submittedAt": "2026-09-08T23:32:03.465Z",
+  "completedAt": "2026-09-09T13:31:11.781Z",
+  "duration": 34.1682,
+  "outputs": {
+    "captionVideo": "producao/renders/launch-d01-v01/launch-d01-v01-heygen-caption.mp4",
+    "cleanVideo": "producao/renders/launch-d01-v01/launch-d01-v01-heygen-clean.mp4",
+    "captions": "producao/renders/launch-d01-v01/launch-d01-v01-heygen.srt"
+  }
+}
