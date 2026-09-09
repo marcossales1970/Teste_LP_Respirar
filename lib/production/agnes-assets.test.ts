@@ -38,7 +38,9 @@ test("builds safe Agnes prompt from an approved script scene", () => {
   const prompt = buildSceneVisualPrompt(script, script.scenes[0]);
 
   assert.match(prompt, /Metodo 3R/);
-  assert.match(prompt, /Observe sua respiracao/);
+  assert.match(prompt, /Plano medio/);
+  assert.doesNotMatch(prompt, /Observe sua respiracao/);
+  assert.match(prompt, /Do not render any spoken words/);
   assert.match(prompt, /Avoid: text, letters, logos/);
   assert.match(prompt, /Target: autopercepcao-alc/);
 });

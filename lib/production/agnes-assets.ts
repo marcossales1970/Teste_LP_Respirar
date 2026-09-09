@@ -48,7 +48,8 @@ export function missingAgnesConfig(config = getAgnesConfig()): string[] {
 export function buildSceneVisualPrompt(script: ScriptPack, scene: ScriptPack["scenes"][number]): string {
   return [
     `Editorial documentary health photograph for Metodo 3R, scene purpose: ${scene.purpose}.`,
-    `Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context related to: ${scene.text}`,
+    `Show an adult Brazilian person or Cassia Saito in a concrete, observable breathing context inspired by the scene direction: ${scene.direction}`,
+    "Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image.",
     "Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette.",
     "Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays.",
     "Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims.",
