@@ -29,3 +29,4 @@ O calendario editorial e a fonte central. O dashboard gera o Context Pack e o ro
 - `npm run video:package-editorial -- --only launch-d01-v02 --qa-note "Revisado apos assistir ao video completo."`: cria o pacote final depois da revisao humana.
 
 O manifesto antigo `metodo3r-alc` nao e mais fonte de producao. Um arquivo de video existente nao e considerado publicavel apenas por existir: o contrato exige avatar, render HeyGen, dimensoes, duracao e revisao humana.
+Modo atual de operacao: somente o avatar `5689347f2f7d4c1cb313ea37aae2b98c` esta ativo. Os demais IDs permanecem suspensos ate nova aprovacao visual.

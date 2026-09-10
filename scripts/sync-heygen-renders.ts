@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import { getHeyGenConfig, getHeyGenVideoStatus } from "../lib/heygen";
 import { downloadRemoteAsset, normalizeHeyGenStatus } from "../lib/production/heygen-render-sync";
 import { updateEditorialStatus } from "../lib/production/editorial-queue";
+import { isActiveAvatarId } from "../lib/production/target-catalog";
 import { assertRenderArtifact, type RenderArtifact } from "../lib/production/render-artifact";
 import { readRenderJob, updateRenderJob } from "../lib/production/render-job";
 import type { ScriptPack } from "../lib/production/script-pack";
@@ -56,6 +57,13 @@ for (const itemId of itemIds) {
   const job = await readRenderJob(itemId);
   if (!job) {
     console.log(`skip ${itemId}: no HeyGen render job`);
+    continue;
+  }
+
+  if (!isActiveAvatarId(job.avatarId)) {
+    await updateRenderJob(itemId, { status: "failed", failureReason: "Avatar suspenso; job nao sera sincronizado." });
+    await updateEditorialStatus(itemId, "blocked");
+    console.log(`blocked ${itemId}: suspended avatar`);
     continue;
   }
 

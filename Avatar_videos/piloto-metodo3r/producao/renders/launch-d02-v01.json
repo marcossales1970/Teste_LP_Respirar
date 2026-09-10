@@ -4,8 +4,9 @@
   "scriptPath": "producao/roteiros/launch-d02-v01.json",
   "heygenVideoId": "66945f138c994c2e80e2519ef01248f3",
   "avatarId": "4903c0d9f19e4683a74d91630e8c9123",
-  "status": "submitted",
+  "status": "failed",
   "submittedAt": "2026-09-10T13:02:49.661Z",
   "idempotencyKey": "launch-d02-v01:rev-1:4903c0d9f19e4683a74d91630e8c9123",
-  "costGate": "paid_render_after_preflight"
+  "costGate": "paid_render_after_preflight",
+  "failureReason": "Avatar suspenso; job aguardando novo render com o avatar ativo."
 }

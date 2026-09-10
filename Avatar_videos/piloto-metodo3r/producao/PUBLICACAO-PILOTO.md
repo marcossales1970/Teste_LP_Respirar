@@ -1,6 +1,6 @@
 # Publicacao piloto
 
-O calendario editorial e o nucleo central do fluxo. O piloto usa os itens `launch-d01-v01`, `launch-d01-v02` e `launch-d02-v01`, cada um com roteiro, avatar e render HeyGen proprios.
+O calendario editorial e o nucleo central do fluxo. O piloto usa os itens `launch-d01-v01`, `launch-d01-v02` e `launch-d02-v01`, todos usando o avatar operacional `5689347f2f7d4c1cb313ea37aae2b98c` durante este ciclo.
 
 ## Sequencia
 

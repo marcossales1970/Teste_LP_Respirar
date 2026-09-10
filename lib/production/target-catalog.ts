@@ -13,11 +13,15 @@ export type ProductionTarget = {
 export const rotationOrder: EditorialFunction[] = ["alc", "aut", "pro"];
 
 const defaultAvatarId = "5689347f2f7d4c1cb313ea37aae2b98c";
-export const avatarRotation = [
-  defaultAvatarId,
-  "11d8e4a4a373471c89fa911e69de13b5",
-  "4903c0d9f19e4683a74d91630e8c9123",
-] as const;
+export const avatarRotation = [defaultAvatarId] as const;
+
+export function isActiveAvatarId(avatarId: string): boolean {
+  return avatarId === defaultAvatarId;
+}
+
+export function assertActiveAvatarId(avatarId: string): void {
+  if (!isActiveAvatarId(avatarId)) throw new Error(`Avatar suspenso: ${avatarId}`);
+}
 
 export function selectRotatedAvatar(itemIndex: number): string {
   return avatarRotation[itemIndex % avatarRotation.length] ?? defaultAvatarId;

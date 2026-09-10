@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHeyGenVideo, getHeyGenConfig, runHeyGenRenderPreflight } from "../lib/heygen";
+import { assertActiveAvatarId } from "../lib/production/target-catalog";
 import { lintScriptHealth } from "../lib/production/health-lint";
 import { updateEditorialStatus } from "../lib/production/editorial-queue";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../lib/production/render-job";
@@ -88,14 +89,15 @@ for (const script of scripts) {
   }
 
   const avatarId = script.avatarId ?? config.avatarId;
+  assertActiveAvatarId(avatarId);
   let preflight = await readRenderPreflight(script.id);
-  if (!preflight || preflight.revision !== script.revision || preflight.status !== "passed") {
+  if (!preflight || preflight.revision !== script.revision || preflight.status !== "passed" || preflight.avatarId !== avatarId) {
     const freshPreflight = await runHeyGenRenderPreflight({ avatarId, config });
     await writeRenderPreflight(script, freshPreflight);
     preflight = await readRenderPreflight(script.id);
   }
 
-  if (!preflight || preflight.status !== "passed") {
+  if (!preflight || preflight.status !== "passed" || preflight.avatarId !== avatarId) {
     throw new Error(`Preflight HeyGen bloqueado para ${script.id}: ${preflight?.reason ?? "sem detalhe"}`);
   }
 

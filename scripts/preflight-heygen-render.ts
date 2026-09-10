@@ -1,3 +1,4 @@
+import { assertActiveAvatarId } from "../lib/production/target-catalog";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { getHeyGenConfig, runHeyGenRenderPreflight } from "../lib/heygen";
@@ -81,6 +82,7 @@ for (const script of scripts) {
   }
 
   const avatarId = script.avatarId ?? config.avatarId;
+  assertActiveAvatarId(avatarId);
   const preflight = await runHeyGenRenderPreflight({ avatarId, config });
   await writeRenderPreflight(script, preflight);
   console.log(`${preflight.ok ? "ok" : "blocked"} ${script.id}: wallet ${preflight.walletRemainingUsd ?? "?"} USD`);

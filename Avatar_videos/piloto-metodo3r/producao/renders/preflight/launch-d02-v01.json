@@ -1,5 +1,5 @@
 {
-  "ok": true,
+  "ok": false,
   "avatarId": "4903c0d9f19e4683a74d91630e8c9123",
   "walletRemainingUsd": 15.02,
   "minimumWalletUsd": 1,
@@ -7,5 +7,6 @@
   "itemId": "launch-d02-v01",
   "revision": 1,
   "scriptPath": "producao/roteiros/launch-d02-v01.json",
-  "status": "passed"
+  "status": "blocked",
+  "reason": "Avatar suspenso; execute novo preflight com o avatar ativo."
 }

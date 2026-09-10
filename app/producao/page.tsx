@@ -9,7 +9,7 @@ import { lintScriptHealth } from "../../lib/production/health-lint";
 import { updateEditorialStatus } from "../../lib/production/editorial-queue";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
-import { getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
+import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
 
 type Calendar = {
@@ -132,6 +132,7 @@ async function approveAndGenerateScript(formData: FormData) {
 async function runRenderPreflightForScript(script: ScriptPack) {
   const config = getHeyGenConfig();
   const avatarId = script.avatarId ?? config.avatarId;
+  assertActiveAvatarId(avatarId);
   const preflight = await runHeyGenRenderPreflight({ avatarId, config });
   await writeRenderPreflight(script, preflight);
   return preflight;
@@ -180,8 +181,9 @@ async function submitHeyGenForScript(formData: FormData) {
   if (!health.ok) throw new Error(`Health lint bloqueou ${itemId}: ${health.findings.map((finding) => finding.message).join("; ")}`);
   const config = getHeyGenConfig();
   const avatarId = script.avatarId ?? config.avatarId;
+  assertActiveAvatarId(avatarId);
   const preflight = await readRenderPreflight(itemId);
-  if (!preflight || preflight.status !== "passed" || preflight.revision !== script.revision) throw new Error(`Preflight HeyGen ainda nao aprovado: ${itemId}`);
+  if (!preflight || preflight.status !== "passed" || preflight.revision !== script.revision || preflight.avatarId !== avatarId) throw new Error(`Preflight HeyGen ainda nao aprovado: ${itemId}`);
   const render = await createHeyGenVideo({ title: `Metodo 3R - ${script.id} - v${script.revision}`, script: script.fullText, config: { ...config, avatarId } });
   await writeRenderJob(script, render.videoId, renderIdempotencyKey(script));
   await updateEditorialStatus(itemId, "render_submitted");
