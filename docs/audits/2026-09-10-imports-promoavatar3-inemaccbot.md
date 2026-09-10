@@ -16,7 +16,7 @@ Projeto receptor: Metodo 3R
    - Mantem a regra: chamada paga apenas depois de roteiro aprovado, lint aprovado e preflight.
 
 3. Contrato de manifesto aprovado inspirado no fluxo de manifesto do inemaccbot.
-   - scripts/package-video-production.ts valida que arquivos de publicacao fiquem dentro de provados/.
+   - scripts/package-video-production.ts valida que arquivos de publicacao fiquem dentro de aprovados/.
    - O pacote exige qaNotes, preservando o gate humano antes de publicacao.
 
 ## Mudancas recomendadas no promoavatar3
@@ -31,7 +31,7 @@ Projeto receptor: Metodo 3R
 
 - Documentar que o Metodo 3R importou apenas padroes de fila/idempotencia/manifesto, nao o gateway Telegram como interface principal.
 - Atualizar docs/plugar-por-manifesto.md e docs de fluxo para deixar claro que o manifesto consumivel deve vir de producao/aprovados/manifest.json.
-- Adicionar regra para integracoes Metodo 3R: nunca ler ila, oteiros, context-packs, conteudo-cassia ou assets brutos para publicacao.
+- Adicionar regra para integracoes Metodo 3R: nunca ler fila, roteiros, context-packs, conteudo-cassia ou assets brutos para publicacao.
 - Registrar que Telegram/notificacoes sao camada opcional de comando remoto, sempre subordinada ao dashboard e aos gates humanos.
 - Incluir compatibilidade com idempotencyKey e costGate ao plugar tarefas pagas como HeyGen, Agnes ou publicacao.
 
