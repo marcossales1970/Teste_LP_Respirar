@@ -131,6 +131,18 @@ await mkdir(approvedRoot, { recursive: true });
 
 const packagedItems = [];
 
+function assertPublicationContract(item: { id: string; selectedImage: string | null; video: string | null; qaNotes: string[] }) {
+  const paths = [item.selectedImage, item.video].filter((value): value is string => Boolean(value));
+  for (const filePath of paths) {
+    if (!filePath.startsWith("aprovados/") || filePath.includes("..")) {
+      throw new Error(item.id + " package contract violation: publication files must stay inside aprovados/.");
+    }
+  }
+  if (!item.qaNotes.length) {
+    throw new Error(item.id + " package contract violation: qaNotes must record human review.");
+  }
+}
+
 for (const item of items) {
   const itemRoot = path.join(approvedRoot, item.id);
   await mkdir(itemRoot, { recursive: true });
@@ -144,7 +156,7 @@ for (const item of items) {
     if (copied) alternateImages.push(copied);
   }
 
-  packagedItems.push({
+  const packagedItem = {
     id: item.id,
     type: item.type,
     title: item.title,
@@ -153,7 +165,9 @@ for (const item of items) {
     alternateImages,
     video,
     qaNotes: item.qaNotes,
-  });
+  };
+  assertPublicationContract(packagedItem);
+  packagedItems.push(packagedItem);
 
   console.log(`packaged ${item.id}`);
 }
@@ -176,3 +190,4 @@ await writeFile(
   ) + "\n",
   "utf8",
 );
+

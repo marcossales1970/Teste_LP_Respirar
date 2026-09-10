@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHeyGenVideo, getHeyGenConfig, runHeyGenRenderPreflight } from "../lib/heygen";
-import { readRenderJob, readRenderPreflight, writeRenderJob, writeRenderPreflight } from "../lib/production/render-job";
+import { lintScriptHealth } from "../lib/production/health-lint";
+import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../lib/production/render-job";
 import type { ScriptPack } from "../lib/production/script-pack";
 
 type Options = {
@@ -79,6 +80,12 @@ for (const script of scripts) {
     continue;
   }
 
+  const healthLint = lintScriptHealth(script);
+  if (!healthLint.ok) {
+    const details = healthLint.findings.map((finding) => `${finding.code}: ${finding.message}`).join("; ");
+    throw new Error(`Health lint bloqueado para ${script.id}: ${details}`);
+  }
+
   const avatarId = script.avatarId ?? config.avatarId;
   let preflight = await readRenderPreflight(script.id);
   if (!preflight || preflight.revision !== script.revision || preflight.status !== "passed") {
@@ -96,6 +103,6 @@ for (const script of scripts) {
     script: script.fullText,
     config: { ...config, avatarId },
   });
-  await writeRenderJob(script, render.videoId);
+  await writeRenderJob(script, render.videoId, renderIdempotencyKey(script));
   console.log(`submitted ${script.id}: ${render.videoId}`);
 }

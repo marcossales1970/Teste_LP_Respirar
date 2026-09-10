@@ -10,6 +10,8 @@ export type RenderJob = {
   heygenVideoId: string;
   status: "submitted" | "processing" | "completed" | "failed";
   submittedAt: string;
+  idempotencyKey: string;
+  costGate: "paid_render_after_preflight";
 };
 
 export type RenderPreflightJob = HeyGenRenderPreflight & {
@@ -22,7 +24,11 @@ export type RenderPreflightJob = HeyGenRenderPreflight & {
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "renders");
 const preflightRoot = path.join(outputRoot, "preflight");
 
-export async function writeRenderJob(script: ScriptPack, heygenVideoId: string): Promise<string> {
+export function renderIdempotencyKey(script: Pick<ScriptPack, "id" | "revision" | "avatarId">): string {
+  return [script.id, `rev-${script.revision}`, script.avatarId ?? "default-avatar"].join(":");
+}
+
+export async function writeRenderJob(script: ScriptPack, heygenVideoId: string, idempotencyKey = renderIdempotencyKey(script)): Promise<string> {
   const job: RenderJob = {
     itemId: script.id,
     revision: script.revision,
@@ -30,6 +36,8 @@ export async function writeRenderJob(script: ScriptPack, heygenVideoId: string):
     heygenVideoId,
     status: "submitted",
     submittedAt: new Date().toISOString(),
+    idempotencyKey,
+    costGate: "paid_render_after_preflight",
   };
   await mkdir(outputRoot, { recursive: true });
   const destination = path.join(outputRoot, `${script.id}.json`);
