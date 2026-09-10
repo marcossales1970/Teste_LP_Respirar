@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { createHeyGenVideo, getHeyGenConfig, runHeyGenRenderPreflight } from "../lib/heygen";
 import { lintScriptHealth } from "../lib/production/health-lint";
+import { updateEditorialStatus } from "../lib/production/editorial-queue";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../lib/production/render-job";
 import type { ScriptPack } from "../lib/production/script-pack";
 
@@ -75,7 +76,7 @@ for (const script of scripts) {
   }
 
   const existingRender = await readRenderJob(script.id);
-  if (existingRender) {
+  if (existingRender && existingRender.status !== "failed") {
     console.log(`skip ${script.id}: render ${existingRender.status} (${existingRender.heygenVideoId})`);
     continue;
   }
@@ -104,5 +105,6 @@ for (const script of scripts) {
     config: { ...config, avatarId },
   });
   await writeRenderJob(script, render.videoId, renderIdempotencyKey(script));
+  await updateEditorialStatus(script.id, "render_submitted");
   console.log(`submitted ${script.id}: ${render.videoId}`);
 }

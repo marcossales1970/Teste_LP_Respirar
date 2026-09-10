@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
+import path from "path";
 import type { HeyGenRenderPreflight } from "../heygen";
+import type { RenderArtifact } from "./render-artifact";
 import type { ScriptPack } from "./script-pack";
 
 export type RenderJob = {
@@ -8,10 +9,14 @@ export type RenderJob = {
   revision: number;
   scriptPath: string;
   heygenVideoId: string;
+  avatarId: string;
   status: "submitted" | "processing" | "completed" | "failed";
   submittedAt: string;
   idempotencyKey: string;
   costGate: "paid_render_after_preflight";
+  artifact?: RenderArtifact;
+  completedAt?: string;
+  failureReason?: string;
 };
 
 export type RenderPreflightJob = HeyGenRenderPreflight & {
@@ -28,7 +33,6 @@ export function renderIdempotencyKey(script: Pick<ScriptPack, "id" | "revision" 
   return [script.id, `rev-${script.revision}`, script.avatarId ?? "default-avatar"].join(":");
 }
 
-
 export function validateRenderCostContract(job: RenderJob): string[] {
   const errors: string[] = [];
   const keyPrefix = `${job.itemId}:rev-${job.revision}:`;
@@ -38,6 +42,7 @@ export function validateRenderCostContract(job: RenderJob): string[] {
   if (job.costGate !== "paid_render_after_preflight") {
     errors.push(`${job.itemId}: costGate must be paid_render_after_preflight.`);
   }
+  if (!job.avatarId) errors.push(`${job.itemId}: avatarId must be recorded on the render job.`);
   return errors;
 }
 
@@ -47,6 +52,7 @@ export async function writeRenderJob(script: ScriptPack, heygenVideoId: string, 
     revision: script.revision,
     scriptPath: `producao/roteiros/${script.id}.json`,
     heygenVideoId,
+    avatarId: script.avatarId ?? "",
     status: "submitted",
     submittedAt: new Date().toISOString(),
     idempotencyKey,
@@ -91,9 +97,13 @@ export async function readRenderPreflight(itemId: string): Promise<RenderPreflig
 }
 
 export async function updateRenderJobStatus(itemId: string, status: RenderJob["status"]): Promise<RenderJob | null> {
+  return updateRenderJob(itemId, { status });
+}
+
+export async function updateRenderJob(itemId: string, update: Partial<RenderJob>): Promise<RenderJob | null> {
   const job = await readRenderJob(itemId);
   if (!job) return null;
-  const updatedJob = { ...job, status };
+  const updatedJob = { ...job, ...update };
   await writeFile(path.join(outputRoot, `${itemId}.json`), JSON.stringify(updatedJob, null, 2) + "\n", "utf8");
   return updatedJob;
 }

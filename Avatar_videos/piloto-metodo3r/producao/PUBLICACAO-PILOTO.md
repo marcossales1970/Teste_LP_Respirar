@@ -1,25 +1,17 @@
 # Publicacao piloto
 
-Fluxo inicial: apenas `metodo3r-alc`.
-
-## Entrada
-
-O fluxo de publicacao deve consumir somente:
-
-- `aprovados/manifest.json`
-- arquivos dentro de `aprovados/metodo3r-alc/`
-
-## Regra de seguranca
-
-Nenhuma publicacao automatica deve ler diretamente `../imagens`, `../roteiros.md`, `../prompts-agnes.txt` ou arquivos em `fila`. Esses arquivos sao fontes de trabalho, nao pacote final.
+O calendario editorial e o nucleo central do fluxo. O piloto usa os itens `launch-d01-v01`, `launch-d01-v02` e `launch-d02-v01`, cada um com roteiro, avatar e render HeyGen proprios.
 
 ## Sequencia
 
-1. Rodar `npm run video:package -- --only metodo3r-alc --clean`.
-2. Rodar `npm run video:validate-publication`.
-3. Revisar os arquivos em `aprovados/metodo3r-alc/` e o `aprovados/manifest.json`.
-4. Usar somente `aprovados/manifest.json` como contrato da integracao.
-5. Publicar manualmente no primeiro teste.
-6. Registrar resultado antes de habilitar publicacao automatica.
+1. Gerar ou revisar o Context Pack no dashboard.
+2. Gerar e aprovar o roteiro no dashboard.
+3. Rodar `npm run heygen:preflight -- --only <itemId>`.
+4. Rodar `npm run heygen:submit -- --only <itemId>`.
+5. Repetir `npm run heygen:sync -- --only <itemId>` ate o render ser concluido.
+6. Assistir ao MP4 completo. O video deve ter entre 25 e 40 segundos, usar o avatar correto e conter o roteiro inteiro.
+7. Rodar `npm run video:package-editorial -- --only <itemId> --qa-note "<registro da revisao humana>"`.
+8. Rodar `npm run video:validate-publication`.
+9. Publicar manualmente usando somente `producao/aprovados/manifest.json`.
 
-Se a validacao falhar, interromper o fluxo, corrigir o pacote e repetir desde o empacotamento. A publicacao manual e o primeiro teste de integracao; ela nao autoriza a publicacao automatica.
+O pacote legado `metodo3r-alc` foi retirado do manifesto publicavel porque continha somente um encerramento de 5 segundos. Arquivos antigos sem referencia no manifesto nao entram na publicacao.

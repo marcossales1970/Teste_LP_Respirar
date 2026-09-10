@@ -3,10 +3,12 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getHeyGenConfig, maskIdentifier, missingHeyGenConfig, runHeyGenRenderPreflight } from "../../lib/heygen";
+import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig, runHeyGenRenderPreflight } from "../../lib/heygen";
 import { approveContextPack, type CalendarItem, type ContextPack, writeContextPack } from "../../lib/production/context-pack";
+import { lintScriptHealth } from "../../lib/production/health-lint";
+import { updateEditorialStatus } from "../../lib/production/editorial-queue";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
-import { readRenderJob, readRenderPreflight, writeRenderPreflight } from "../../lib/production/render-job";
+import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
 
@@ -48,11 +50,7 @@ function excerptBaseFile(fileName: string) {
     .join(" ");
 }
 
-function statusLabel(item: CalendarItem, approved: ApprovedManifest) {
-  if (approved.items?.some((approvedItem) => approvedItem.id === "metodo3r-alc")) {
-    if (item.target === "autopercepcao-alc") return "piloto empacotado";
-  }
-
+function statusLabel(item: CalendarItem) {
   return item.status;
 }
 
@@ -112,6 +110,7 @@ async function generateContextPack(formData: FormData) {
   if (!item) throw new Error(`Item de calendario nao encontrado: ${itemId}`);
 
   await writeContextPack(item, itemIndex);
+  await updateEditorialStatus(itemId, "context_ready");
   revalidatePath("/producao");
   redirect(`/producao?item=${item.id}&context=generated`);
 }
@@ -125,6 +124,7 @@ async function approveAndGenerateScript(formData: FormData) {
 
   const approvedPack = await approveContextPack(contextPackPath);
   await writeScriptPack(approvedPack);
+  await updateEditorialStatus(itemId, "script_ready");
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&script=generated`);
 }
@@ -146,6 +146,7 @@ async function approveScript(formData: FormData) {
 
   const approvedScript = await approveScriptPack(scriptPath);
   const preflight = await runRenderPreflightForScript(approvedScript);
+  if (preflight.ok) await updateEditorialStatus(itemId, "render_preflight_passed");
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&render=${preflight.ok ? "preflight-passed" : "preflight-blocked"}`);
 }
@@ -161,8 +162,31 @@ async function runHeyGenPreflight(formData: FormData) {
   if (script.status !== "approved") throw new Error(`Roteiro ainda nao aprovado: ${itemId}`);
 
   const preflight = await runRenderPreflightForScript(script);
+  if (preflight.ok) await updateEditorialStatus(itemId, "render_preflight_passed");
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&render=${preflight.ok ? "preflight-passed" : "preflight-blocked"}`);
+}
+async function submitHeyGenForScript(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
+  const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
+  if (script.status !== "approved") throw new Error(`Roteiro ainda nao aprovado: ${itemId}`);
+  const existingRender = await readRenderJob(itemId);
+  if (existingRender && existingRender.status !== "failed") throw new Error(`Render ja enviado: ${itemId}`);
+  const health = lintScriptHealth(script);
+  if (!health.ok) throw new Error(`Health lint bloqueou ${itemId}: ${health.findings.map((finding) => finding.message).join("; ")}`);
+  const config = getHeyGenConfig();
+  const avatarId = script.avatarId ?? config.avatarId;
+  const preflight = await readRenderPreflight(itemId);
+  if (!preflight || preflight.status !== "passed" || preflight.revision !== script.revision) throw new Error(`Preflight HeyGen ainda nao aprovado: ${itemId}`);
+  const render = await createHeyGenVideo({ title: `Metodo 3R - ${script.id} - v${script.revision}`, script: script.fullText, config: { ...config, avatarId } });
+  await writeRenderJob(script, render.videoId, renderIdempotencyKey(script));
+  await updateEditorialStatus(itemId, "render_submitted");
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&render=submitted`);
 }
 async function generateAgnesAssets(formData: FormData) {
   "use server";
@@ -212,7 +236,7 @@ export default async function ProductionDashboard({
   const approved = readJson<ApprovedManifest>(path.join(productionRoot, "aprovados", "manifest.json"), {});
   const selected = calendar.items.find((item) => item.id === params?.item) ?? calendar.items[0];
   const firstBatch = calendar.items.slice(0, calendar.batch_size);
-  const approvedPilot = approved.items?.[0];
+  const approvedPilot = approved.items?.find((entry) => entry.id === selected?.id);
   const heygenConfig = getHeyGenConfig();
   const missingHeyGen = missingHeyGenConfig(heygenConfig);
   const agnesConfig = getAgnesConfig();
@@ -277,7 +301,7 @@ export default async function ProductionDashboard({
               >
                 <span>D{item.day} / V{item.slot}</span>
                 <strong>{item.pauta}</strong>
-                <small>{typeName(item.type)} · {statusLabel(item, approved)}</small>
+                <small>{typeName(item.type)} · {statusLabel(item)}</small>
               </Link>
             ))}
           </div>
@@ -429,10 +453,17 @@ export default async function ProductionDashboard({
                     </code>
                     {renderPreflight?.reason ? <small>{renderPreflight.reason}</small> : null}
                     {!renderJob ? (
-                      <form action={runHeyGenPreflight}>
-                        <input type="hidden" name="itemId" value={selected.id} />
-                        <button className="ops-button ops-button-secondary" type="submit">Executar preflight HeyGen</button>
-                      </form>
+                      renderPreflight?.status === "passed" ? (
+                        <form action={submitHeyGenForScript}>
+                          <input type="hidden" name="itemId" value={selected.id} />
+                          <button className="ops-button" type="submit">Enviar roteiro para HeyGen</button>
+                        </form>
+                      ) : (
+                        <form action={runHeyGenPreflight}>
+                          <input type="hidden" name="itemId" value={selected.id} />
+                          <button className="ops-button ops-button-secondary" type="submit">Executar preflight HeyGen</button>
+                        </form>
+                      )
                     ) : null}
                   </div>
                 ) : (

@@ -3,8 +3,9 @@
   "revision": 2,
   "scriptPath": "producao/roteiros/launch-d01-v01.json",
   "heygenVideoId": "612311e3ae7147c59581c4131cc2bc2a",
+  "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
   "status": "completed",
   "submittedAt": "2026-09-09T19:20:05.402Z",
-  "idempotencyKey": "launch-d01-v01:rev-2:default-avatar",
+  "idempotencyKey": "launch-d01-v01:rev-2:5689347f2f7d4c1cb313ea37aae2b98c",
   "costGate": "paid_render_after_preflight"
 }

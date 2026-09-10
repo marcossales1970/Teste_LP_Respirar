@@ -38,7 +38,7 @@
         "nao prescrever tecnica universal",
         "revisao humana antes de render"
       ],
-      "status": "planned",
+      "status": "render_submitted",
       "priority": "high"
     },
     {
@@ -70,7 +70,7 @@
         "nao prescrever tecnica universal",
         "revisao humana antes de render"
       ],
-      "status": "planned",
+      "status": "render_submitted",
       "priority": "high"
     },
     {
@@ -101,7 +101,7 @@
         "nao prescrever tecnica universal",
         "revisao humana antes de render"
       ],
-      "status": "planned",
+      "status": "render_submitted",
       "priority": "high"
     },
     {
