@@ -28,6 +28,19 @@ export function renderIdempotencyKey(script: Pick<ScriptPack, "id" | "revision" 
   return [script.id, `rev-${script.revision}`, script.avatarId ?? "default-avatar"].join(":");
 }
 
+
+export function validateRenderCostContract(job: RenderJob): string[] {
+  const errors: string[] = [];
+  const keyPrefix = `${job.itemId}:rev-${job.revision}:`;
+  if (!job.idempotencyKey.startsWith(keyPrefix) || job.idempotencyKey.length === keyPrefix.length) {
+    errors.push(`${job.itemId}: idempotencyKey must include item, revision, and avatar.`);
+  }
+  if (job.costGate !== "paid_render_after_preflight") {
+    errors.push(`${job.itemId}: costGate must be paid_render_after_preflight.`);
+  }
+  return errors;
+}
+
 export async function writeRenderJob(script: ScriptPack, heygenVideoId: string, idempotencyKey = renderIdempotencyKey(script)): Promise<string> {
   const job: RenderJob = {
     itemId: script.id,
