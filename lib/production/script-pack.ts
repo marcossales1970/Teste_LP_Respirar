@@ -48,6 +48,10 @@ const portugueseCorrections: Array<[RegExp, string]> = [
   [/\burgencia\b/g, "urgência"],
   [/\bdiagnostico\b/g, "diagnóstico"],
   [/\bprescricao\b/g, "prescrição"],
+  [/\bvarias\b/g, "várias"],
+  [/\bmedio\b/g, "médio"],
+  [/\bproximo\b/g, "próximo"],
+  [/\btecnica\b/g, "técnica"],
   [/\bexplicacao\b/g, "explicação"],
 ];
 
@@ -61,25 +65,25 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
       order: 1,
       purpose: "apresentacao",
       text: "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
-      direction: "Cassia em plano medio, olhar para a camera, apresentacao natural e segura, sem tom de anuncio.",
+      direction: "Cássia em plano médio, olhar para a camera, apresentação natural e segura, sem tom de anúncio.",
     },
     {
       order: 2,
       purpose: "identificacao",
       text: restorePortugueseAccents(pack.pauta),
-      direction: "Cassia em plano medio, olhar para a camera, tom calmo e curioso.",
+      direction: "Cássia em plano médio, olhar para a camera, tom calmo e curioso.",
     },
     {
       order: 3,
       purpose: "observacao",
       text: "Antes de tentar corrigir, experimente apenas perceber como ela está agora.",
-      direction: "Pausa breve entre as frases; gesto discreto indicando observacao, sem demonstrar tecnica.",
+      direction: "Pausa breve entre as frases; gesto discreto indicando observação, sem demonstrar técnica.",
     },
     {
       order: 4,
       purpose: "fechamento",
       text: "Um sinal isolado não conta a história inteira. O contexto também importa.",
-      direction: "Encerrar com presenca e naturalidade, sem promessa ou urgencia.",
+      direction: "Encerrar com presença e naturalidade, sem promessa ou urgência.",
     },
   ];
 
@@ -98,8 +102,8 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
     cta: pack.cta,
     deliveryNotes: [
       "Falar em primeira pessoa quando fizer sentido.",
-      "Manter ritmo sereno, proximo, profissional e educativo.",
-      "Nao transformar a observacao em diagnostico ou prescricao.",
+      "Manter ritmo sereno, próximo, profissional e educativo.",
+      "Não transformar a observação em diagnóstico ou prescrição.",
     ],
     prohibited: pack.proibido,
     nextGate: "human_script_review",
@@ -168,4 +172,3 @@ export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack
     approval: undefined,
   };
 }
-

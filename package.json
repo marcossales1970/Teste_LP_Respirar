@@ -8,6 +8,7 @@
         "images:references": "tsx scripts/prepare-style-references.ts",
         "heygen:check": "tsx scripts/check-heygen-config.ts",
         "heygen:preflight": "tsx scripts/preflight-heygen-render.ts",
+        "heygen:submit": "tsx scripts/submit-heygen-render.ts",
         "video:package": "tsx scripts/package-video-production.ts",
         "dev": "next dev",
         "build": "next build",

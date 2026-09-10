@@ -1,12 +1,11 @@
 {
-  "ok": false,
+  "ok": true,
   "avatarId": "11d8e4a4a373471c89fa911e69de13b5",
-  "walletRemainingUsd": 0.02,
+  "walletRemainingUsd": 15.02,
   "minimumWalletUsd": 1,
-  "checkedAt": "2026-09-10T11:41:23.734Z",
-  "reason": "Saldo API insuficiente: 0.02 USD; minimo operacional 1 USD",
+  "checkedAt": "2026-09-10T12:36:31.665Z",
   "itemId": "launch-d01-v02",
   "revision": 1,
   "scriptPath": "producao/roteiros/launch-d01-v02.json",
-  "status": "blocked"
+  "status": "passed"
 }
