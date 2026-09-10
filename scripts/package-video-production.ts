@@ -1,6 +1,7 @@
 import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { assertPublicationManifest, type PublicationManifest, type PublicationManifestItem } from "../lib/production/publication-contract";
 
 type Status = "draft" | "approved_for_packaging" | "rejected";
 
@@ -129,19 +130,7 @@ if (options.clean) {
 
 await mkdir(approvedRoot, { recursive: true });
 
-const packagedItems = [];
-
-function assertPublicationContract(item: { id: string; selectedImage: string | null; video: string | null; qaNotes: string[] }) {
-  const paths = [item.selectedImage, item.video].filter((value): value is string => Boolean(value));
-  for (const filePath of paths) {
-    if (!filePath.startsWith("aprovados/") || filePath.includes("..")) {
-      throw new Error(item.id + " package contract violation: publication files must stay inside aprovados/.");
-    }
-  }
-  if (!item.qaNotes.length) {
-    throw new Error(item.id + " package contract violation: qaNotes must record human review.");
-  }
-}
+const packagedItems: PublicationManifestItem[] = [];
 
 for (const item of items) {
   const itemRoot = path.join(approvedRoot, item.id);
@@ -156,7 +145,7 @@ for (const item of items) {
     if (copied) alternateImages.push(copied);
   }
 
-  const packagedItem = {
+  const packagedItem: PublicationManifestItem = {
     id: item.id,
     type: item.type,
     title: item.title,
@@ -166,28 +155,27 @@ for (const item of items) {
     video,
     qaNotes: item.qaNotes,
   };
-  assertPublicationContract(packagedItem);
   packagedItems.push(packagedItem);
 
   console.log(`packaged ${item.id}`);
 }
 
+const publicationManifest: PublicationManifest = {
+  version: manifest.version,
+  project: manifest.project,
+  brand: manifest.brand,
+  presenter: manifest.presenter,
+  language: manifest.language,
+  generatedAt: new Date().toISOString(),
+  humanGate: manifest.humanGate,
+  items: packagedItems,
+};
+
+assertPublicationManifest(publicationManifest);
+
 await writeFile(
   path.join(approvedRoot, "manifest.json"),
-  JSON.stringify(
-    {
-      version: manifest.version,
-      project: manifest.project,
-      brand: manifest.brand,
-      presenter: manifest.presenter,
-      language: manifest.language,
-      generatedAt: new Date().toISOString(),
-      humanGate: manifest.humanGate,
-      items: packagedItems,
-    },
-    null,
-    2,
-  ) + "\n",
+  JSON.stringify(publicationManifest, null, 2) + "\n",
   "utf8",
 );
 
