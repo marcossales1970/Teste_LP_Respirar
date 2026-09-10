@@ -15,5 +15,6 @@ Fluxo operacional para preparar videos curtos do Metodo 3R com revisao humana an
 - `npm run video:package -- --only metodo3r-alc`: empacota apenas um item.
 - `npm run video:package -- --include-drafts`: inclui tambem itens em `draft`, util para revisao.
 - `npm run video:package -- --clean`: recria o pacote de saida antes de copiar.
+- `npm run video:validate-publication`: valida o contrato e a existencia dos arquivos do pacote final.
 
-O script nao publica, nao chama API externa e nao sobrescreve a fonte. A automacao de publicacao deve ler apenas `producao/aprovados/manifest.json`.
+O script de empacotamento nao publica, nao chama API externa e nao sobrescreve a fonte. Antes de qualquer publicacao ou integracao, execute `npm run video:validate-publication` e revise `producao/aprovados/manifest.json`. A automacao de publicacao deve ler apenas esse manifesto.
