@@ -3,7 +3,7 @@
   "generatedAt": "2026-09-09T20:35:22.714Z",
   "revision": 2,
   "sourceContextPack": "producao/context-packs/launch-d01-v02.json",
-  "status": "changes_requested",
+  "status": "approved",
   "type": "alc",
   "target": "suspiro-ar-alc",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
@@ -51,9 +51,14 @@
     "nao prescrever tecnica universal",
     "revisao humana antes de render"
   ],
-  "nextGate": "human_script_review",
+  "nextGate": "heygen_render_preparation",
   "reviewNotes": [
     "Render d3bac6b2fb2440348d19e275e57a8205 reprovado em QA humana: payload enviado com mojibake/acentuacao corrompida.",
     "Roteiro restaurado para portugues correto; exige nova aprovacao humana antes de novo render pago."
-  ]
+  ],
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-09-12T19:03:03.225Z",
+    "approvedBy": "human"
+  }
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildHeyGenTemplateVariables, canSubmitPaidHeyGenRender, maskIdentifier, type HeyGenConfig } from "./heygen";
+import { buildHeyGenTemplateVariables, canSubmitPaidHeyGenRender, maskIdentifier, missingHeyGenConfig, type HeyGenConfig } from "./heygen";
 
 test("blocks paid HeyGen render when API wallet is below threshold", () => {
   assert.equal(canSubmitPaidHeyGenRender(0.02, 1), false);
@@ -26,8 +26,8 @@ test("builds HeyGen template variables with pt-BR voice locale", () => {
     voiceLocale: "pt-BR",
   };
 
-  assert.deepEqual(buildHeyGenTemplateVariables({ script: "Olá, Cássia.", config }), {
-    script: { name: "script", type: "text", properties: { content: "Olá, Cássia." } },
+  assert.deepEqual(buildHeyGenTemplateVariables({ script: "Ol\\u00e1, C\\u00e1ssia.", config }), {
+    script: { name: "script", type: "text", properties: { content: "Ol\\u00e1, C\\u00e1ssia." } },
     voice: { name: "voice", type: "voice", properties: { voice_id: "voice-1", locale: "pt-BR" } },
     avatar: {
       name: "avatar",
@@ -35,4 +35,17 @@ test("builds HeyGen template variables with pt-BR voice locale", () => {
       properties: { character_id: "avatar-1", type: "avatar", preserve_rounded_corners: true },
     },
   });
+});
+test("treats placeholder template ids as missing config", () => {
+  assert.deepEqual(missingHeyGenConfig({
+    apiKey: "key",
+    avatarId: "avatar-1",
+    voiceId: "voice-1",
+    templateId: "...",
+    apiUrl: "https://api.heygen.com",
+    templateScriptVariable: "script",
+    templateVoiceVariable: "voice",
+    templateCharacterVariable: "avatar",
+    voiceLocale: "pt-BR",
+  }), ["HEYGEN_DEFAULT_TEMPLATE_ID"]);
 });

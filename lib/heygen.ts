@@ -35,6 +35,11 @@ export function getHeyGenConfig(): HeyGenConfig {
   return { apiKey, avatarId, voiceId, templateId, apiUrl, templateScriptVariable, templateVoiceVariable, templateCharacterVariable, voiceLocale };
 }
 
+function isConfiguredHeyGenValue(value: string): boolean {
+  const normalized = value.trim();
+  return Boolean(normalized) && normalized !== "..." && !/^<.*>$/.test(normalized);
+}
+
 export function missingHeyGenConfig(config = getHeyGenConfig()): string[] {
   return [
     ["HEYGEN_API_KEY", config.apiKey],
@@ -42,7 +47,7 @@ export function missingHeyGenConfig(config = getHeyGenConfig()): string[] {
     ["HEYGEN_DEFAULT_VOICE_ID", config.voiceId],
     ["HEYGEN_DEFAULT_TEMPLATE_ID", config.templateId],
   ]
-    .filter(([, value]) => !value)
+    .filter(([, value]) => !isConfiguredHeyGenValue(value))
     .map(([name]) => name);
 }
 

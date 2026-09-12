@@ -1,12 +1,12 @@
 {
   "ok": false,
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
-  "walletRemainingUsd": 14.2,
+  "walletRemainingUsd": null,
   "minimumWalletUsd": 1,
-  "checkedAt": "2026-09-12T18:04:28.6346696Z",
+  "checkedAt": "2026-09-12T21:59:36.657Z",
+  "reason": "Config incompleta: HEYGEN_DEFAULT_TEMPLATE_ID",
   "itemId": "launch-d01-v02",
   "revision": 2,
   "scriptPath": "producao/roteiros/launch-d01-v02.json",
-  "status": "blocked",
-  "reason": "Roteiro restaurado apos render com mojibake; exige nova aprovacao humana antes de preflight/render."
+  "status": "blocked"
 }
