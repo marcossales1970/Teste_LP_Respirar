@@ -1,12 +1,12 @@
 {
   "ok": false,
-  "avatarId": "11d8e4a4a373471c89fa911e69de13b5",
-  "walletRemainingUsd": 15.02,
+  "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
+  "walletRemainingUsd": 14.2,
   "minimumWalletUsd": 1,
-  "checkedAt": "2026-09-10T12:36:31.665Z",
+  "checkedAt": "2026-09-12T18:04:28.6346696Z",
   "itemId": "launch-d01-v02",
-  "revision": 1,
+  "revision": 2,
   "scriptPath": "producao/roteiros/launch-d01-v02.json",
   "status": "blocked",
-  "reason": "Avatar suspenso; execute novo preflight com o avatar ativo."
+  "reason": "Roteiro restaurado apos render com mojibake; exige nova aprovacao humana antes de preflight/render."
 }

@@ -1,9 +1,9 @@
 {
   "id": "launch-d01-v02",
   "generatedAt": "2026-09-09T20:35:22.714Z",
-  "revision": 1,
+  "revision": 2,
   "sourceContextPack": "producao/context-packs/launch-d01-v02.json",
-  "status": "approved",
+  "status": "changes_requested",
   "type": "alc",
   "target": "suspiro-ar-alc",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
@@ -51,10 +51,9 @@
     "nao prescrever tecnica universal",
     "revisao humana antes de render"
   ],
-  "nextGate": "heygen_render_preparation",
-  "approval": {
-    "status": "approved",
-    "approvedAt": "2026-09-09T20:35:22.716Z",
-    "approvedBy": "human"
-  }
+  "nextGate": "human_script_review",
+  "reviewNotes": [
+    "Render d3bac6b2fb2440348d19e275e57a8205 reprovado em QA humana: payload enviado com mojibake/acentuacao corrompida.",
+    "Roteiro restaurado para portugues correto; exige nova aprovacao humana antes de novo render pago."
+  ]
 }

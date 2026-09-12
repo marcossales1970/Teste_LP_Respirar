@@ -1,4 +1,4 @@
-﻿import type { ScriptPack } from './script-pack';
+import type { ScriptPack } from './script-pack';
 
 export type HealthLintFinding = {
   code: 'clinical_claim' | 'diagnosis' | 'prescription' | 'urgency' | 'guarantee' | 'missing_disclaimer';
@@ -68,5 +68,5 @@ export function lintHealthText(text: string): HealthLintResult {
 }
 
 export function lintScriptHealth(script: ScriptPack): HealthLintResult {
-  return lintHealthText([script.fullText, script.cta, ...script.deliveryNotes, ...script.prohibited].join(' '));
+  return lintHealthText([script.fullText, script.cta, ...script.deliveryNotes].join(' '));
 }

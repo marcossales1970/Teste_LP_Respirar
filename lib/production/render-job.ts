@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "path";
 import type { HeyGenRenderPreflight } from "../heygen";
@@ -14,6 +15,8 @@ export type RenderJob = {
   submittedAt: string;
   idempotencyKey: string;
   costGate: "paid_render_after_preflight";
+  scriptTextSha256?: string;
+  scriptTextSnapshot?: string;
   artifact?: RenderArtifact;
   completedAt?: string;
   failureReason?: string;
@@ -29,6 +32,10 @@ export type RenderPreflightJob = HeyGenRenderPreflight & {
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "renders");
 const preflightRoot = path.join(outputRoot, "preflight");
 
+export function scriptTextSha256(text: string): string {
+  return createHash("sha256").update(text, "utf8").digest("hex");
+}
+
 export function renderIdempotencyKey(script: Pick<ScriptPack, "id" | "revision" | "avatarId">): string {
   return [script.id, `rev-${script.revision}`, script.avatarId ?? "default-avatar"].join(":");
 }
@@ -43,6 +50,8 @@ export function validateRenderCostContract(job: RenderJob): string[] {
     errors.push(`${job.itemId}: costGate must be paid_render_after_preflight.`);
   }
   if (!job.avatarId) errors.push(`${job.itemId}: avatarId must be recorded on the render job.`);
+  if (!job.scriptTextSha256) errors.push(`${job.itemId}: scriptTextSha256 must be recorded on the render job.`);
+  if (!job.scriptTextSnapshot) errors.push(`${job.itemId}: scriptTextSnapshot must be recorded on the render job.`);
   return errors;
 }
 
@@ -57,6 +66,8 @@ export async function writeRenderJob(script: ScriptPack, heygenVideoId: string, 
     submittedAt: new Date().toISOString(),
     idempotencyKey,
     costGate: "paid_render_after_preflight",
+    scriptTextSha256: scriptTextSha256(script.fullText),
+    scriptTextSnapshot: script.fullText,
   };
   await mkdir(outputRoot, { recursive: true });
   const destination = path.join(outputRoot, `${script.id}.json`);

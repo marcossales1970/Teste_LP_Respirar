@@ -109,7 +109,7 @@ for (const itemId of itemIds) {
   let thumbnailPath: string | undefined;
   if (status.thumbnailUrl) {
     thumbnailPath = `producao/renders/media/${itemId}.jpg`;
-    await downloadRemoteAsset(status.thumbnailUrl, path.join(productionRoot, thumbnailPath));
+    await downloadRemoteAsset(status.thumbnailUrl, path.join(productionRoot, 'renders', 'media', itemId + '.jpg'));
   }
   await updateRenderJob(itemId, {
     status: "completed",

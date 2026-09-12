@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHeyGenVideo, getHeyGenConfig, runHeyGenRenderPreflight } from "../lib/heygen";
 import { assertActiveAvatarId } from "../lib/production/target-catalog";
 import { lintScriptHealth } from "../lib/production/health-lint";
+import { assertPortugueseTextQuality } from "../lib/production/text-quality";
 import { updateEditorialStatus } from "../lib/production/editorial-queue";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../lib/production/render-job";
 import type { ScriptPack } from "../lib/production/script-pack";
@@ -51,7 +52,7 @@ function readScript(filePath: string): ScriptPack {
 function selectedScripts(options: Options): ScriptPack[] {
   if (options.only) {
     const filePath = path.join(scriptRoot, `${options.only}.json`);
-    if (!existsSync(filePath)) throw new Error(`Roteiro não encontrado: ${options.only}`);
+    if (!existsSync(filePath)) throw new Error(`Roteiro nao encontrado: ${options.only}`);
     return [readScript(filePath)];
   }
 
@@ -69,6 +70,9 @@ const scripts = selectedScripts(options);
 if (!scripts.length) throw new Error("Nenhum roteiro aprovado encontrado para render.");
 
 const config = getHeyGenConfig();
+if (config.templateId && process.env.HEYGEN_ALLOW_DIRECT_RENDER !== "true") {
+  throw new Error("HeyGen template configurado, mas o renderer atual usa geracao direta e nao aplica templateId. Defina HEYGEN_ALLOW_DIRECT_RENDER=true apenas apos aprovacao explicita, ou implemente o fluxo de template antes de render pago.");
+}
 
 for (const script of scripts) {
   if (script.status !== "approved") {
@@ -81,6 +85,8 @@ for (const script of scripts) {
     console.log(`skip ${script.id}: render ${existingRender.status} (${existingRender.heygenVideoId})`);
     continue;
   }
+
+  assertPortugueseTextQuality(script.fullText, script.id);
 
   const healthLint = lintScriptHealth(script);
   if (!healthLint.ok) {
@@ -102,7 +108,7 @@ for (const script of scripts) {
   }
 
   const render = await createHeyGenVideo({
-    title: `Método 3R - ${script.id} - v${script.revision}`,
+    title: `Metodo 3R - ${script.id} - v${script.revision}`,
     script: script.fullText,
     config: { ...config, avatarId },
   });

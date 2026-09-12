@@ -76,7 +76,7 @@ for (const script of scripts) {
   }
 
   const existingRender = await readRenderJob(script.id);
-  if (existingRender) {
+  if (existingRender && existingRender.status !== "failed") {
     console.log(`skip ${script.id}: render ${existingRender.status} (${existingRender.heygenVideoId})`);
     continue;
   }
