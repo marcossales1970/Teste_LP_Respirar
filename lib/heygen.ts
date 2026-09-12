@@ -10,7 +10,10 @@ export type HeyGenConfig = {
   templateVoiceVariable: string;
   templateCharacterVariable: string;
   voiceLocale: string;
+  renderMode: HeyGenRenderMode;
 };
+
+export type HeyGenRenderMode = "avatar" | "template";
 
 export type HeyGenRenderPreflight = {
   ok: boolean;
@@ -31,8 +34,9 @@ export function getHeyGenConfig(): HeyGenConfig {
   const templateVoiceVariable = process.env.HEYGEN_TEMPLATE_VOICE_VARIABLE ?? "voice";
   const templateCharacterVariable = process.env.HEYGEN_TEMPLATE_CHARACTER_VARIABLE ?? "avatar";
   const voiceLocale = process.env.HEYGEN_VOICE_LOCALE ?? "pt-BR";
+  const renderMode: HeyGenRenderMode = process.env.HEYGEN_RENDER_MODE === "template" ? "template" : "avatar";
 
-  return { apiKey, avatarId, voiceId, templateId, apiUrl, templateScriptVariable, templateVoiceVariable, templateCharacterVariable, voiceLocale };
+  return { apiKey, avatarId, voiceId, templateId, apiUrl, templateScriptVariable, templateVoiceVariable, templateCharacterVariable, voiceLocale, renderMode };
 }
 
 function isConfiguredHeyGenValue(value: string): boolean {
@@ -45,7 +49,7 @@ export function missingHeyGenConfig(config = getHeyGenConfig()): string[] {
     ["HEYGEN_API_KEY", config.apiKey],
     ["HEYGEN_DEFAULT_AVATAR_ID", config.avatarId],
     ["HEYGEN_DEFAULT_VOICE_ID", config.voiceId],
-    ["HEYGEN_DEFAULT_TEMPLATE_ID", config.templateId],
+    ...(config.renderMode === "template" ? [["HEYGEN_DEFAULT_TEMPLATE_ID", config.templateId] as const] : []),
   ]
     .filter(([, value]) => !isConfiguredHeyGenValue(value))
     .map(([name]) => name);
@@ -166,6 +170,26 @@ export function buildHeyGenTemplateVariables(input: { script: string; config?: H
   };
 }
 
+export function buildHeyGenAvatarPayload(input: { title: string; script: string; config: HeyGenConfig }) {
+  return {
+    title: input.title,
+    video_inputs: [{
+      character: {
+        type: "avatar",
+        avatar_id: input.config.avatarId,
+      },
+      voice: {
+        type: "text",
+        input_text: input.script,
+        voice_id: input.config.voiceId,
+      },
+    }],
+    dimension: { width: 1080, height: 1920 },
+    caption: true,
+    test: false,
+  };
+}
+
 export async function createHeyGenVideo(input: {
   title: string;
   script: string;
@@ -177,26 +201,34 @@ export async function createHeyGenVideo(input: {
     throw new Error(`HeyGen config incompleta: ${missing.join(", ")}`);
   }
 
-  const response = await fetch(`${config.apiUrl}/v2/template/${encodeURIComponent(config.templateId)}/generate`, {
+  const useTemplate = config.renderMode === "template";
+  const response = await fetch(
+    useTemplate
+      ? `${config.apiUrl}/v2/template/${encodeURIComponent(config.templateId)}/generate`
+      : `${config.apiUrl}/v2/video/generate`,
+    {
     method: "POST",
     headers: {
       "x-api-key": config.apiKey,
       accept: "application/json",
       "content-type": "application/json",
     },
-    body: JSON.stringify({
-      title: input.title,
-      variables: buildHeyGenTemplateVariables({ script: input.script, config }),
-      dimension: { width: 1080, height: 1920 },
-      caption: true,
-      test: false,
-    }),
-  });
+    body: JSON.stringify(useTemplate
+      ? {
+          title: input.title,
+          variables: buildHeyGenTemplateVariables({ script: input.script, config }),
+          dimension: { width: 1080, height: 1920 },
+          caption: true,
+          test: false,
+        }
+      : buildHeyGenAvatarPayload({ title: input.title, script: input.script, config })),
+    },
+  );
 
   const body = await response.json() as { data?: { video_id?: string }; error?: { message?: string } | string };
   if (!response.ok || !body.data?.video_id) {
     const error = typeof body.error === "string" ? body.error : body.error?.message;
-    throw new Error(`HeyGen template render failed: ${response.status} ${error ?? "resposta sem video_id"}`);
+    throw new Error(`HeyGen ${useTemplate ? "template" : "avatar"} render failed: ${response.status} ${error ?? "resposta sem video_id"}`);
   }
 
   return { videoId: body.data.video_id };

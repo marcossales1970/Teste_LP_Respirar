@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildHeyGenTemplateVariables, canSubmitPaidHeyGenRender, maskIdentifier, missingHeyGenConfig, type HeyGenConfig } from "./heygen";
+import { buildHeyGenAvatarPayload, buildHeyGenTemplateVariables, canSubmitPaidHeyGenRender, maskIdentifier, missingHeyGenConfig, type HeyGenConfig } from "./heygen";
 
 test("blocks paid HeyGen render when API wallet is below threshold", () => {
   assert.equal(canSubmitPaidHeyGenRender(0.02, 1), false);
@@ -24,6 +24,7 @@ test("builds HeyGen template variables with pt-BR voice locale", () => {
     templateVoiceVariable: "voice",
     templateCharacterVariable: "avatar",
     voiceLocale: "pt-BR",
+    renderMode: "template",
   };
 
   assert.deepEqual(buildHeyGenTemplateVariables({ script: "Ol\\u00e1, C\\u00e1ssia.", config }), {
@@ -47,5 +48,33 @@ test("treats placeholder template ids as missing config", () => {
     templateVoiceVariable: "voice",
     templateCharacterVariable: "avatar",
     voiceLocale: "pt-BR",
+    renderMode: "template",
   }), ["HEYGEN_DEFAULT_TEMPLATE_ID"]);
+});
+
+test("accepts the configured avatar as the default render contract", () => {
+  const config: HeyGenConfig = {
+    apiKey: "key",
+    avatarId: "5689347f2f7d4c1cb313ea37aae2b98c",
+    voiceId: "voice-1",
+    templateId: "...",
+    apiUrl: "https://api.heygen.com",
+    templateScriptVariable: "script",
+    templateVoiceVariable: "voice",
+    templateCharacterVariable: "avatar",
+    voiceLocale: "pt-BR",
+    renderMode: "avatar",
+  };
+
+  assert.deepEqual(missingHeyGenConfig(config), []);
+  assert.deepEqual(buildHeyGenAvatarPayload({ title: "Teste", script: "Olá, Cássia.", config }), {
+    title: "Teste",
+    video_inputs: [{
+      character: { type: "avatar", avatar_id: "5689347f2f7d4c1cb313ea37aae2b98c" },
+      voice: { type: "text", input_text: "Olá, Cássia.", voice_id: "voice-1" },
+    }],
+    dimension: { width: 1080, height: 1920 },
+    caption: true,
+    test: false,
+  });
 });
