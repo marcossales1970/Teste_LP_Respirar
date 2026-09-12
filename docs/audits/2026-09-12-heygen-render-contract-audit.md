@@ -1,4 +1,4 @@
-﻿# Auditoria do render HeyGen launch-d01-v02
+# Auditoria do render HeyGen launch-d01-v02
 
 Data: 2026-09-12
 
@@ -9,7 +9,7 @@ O render `d3bac6b2fb2440348d19e275e57a8205` foi reprovado. O roteiro enviado ao 
 ## Causa raiz
 
 1. O arquivo `producao/roteiros/launch-d01-v02.json` foi salvo com encoding corrompido antes da submissao.
-2. O fluxo `heygen:submit` nao tinha gate para bloquear padroes como `CÃ¡ssia`, `MÃ©todo` ou `VocÃª` antes de render pago.
+2. O fluxo `heygen:submit` nao tinha gate para bloquear padroes como exemplos de C[mojibake]ssia, M[mojibake]todo ou Voc[mojibake] antes de render pago.
 3. O render job nao registrava snapshot/hash do texto efetivamente enviado.
 4. `HEYGEN_DEFAULT_TEMPLATE_ID` era exigido pela configuracao, mas o renderer usava geracao direta e nao aplicava `templateId`.
 5. O roteiro alterado permaneceu com aprovacao humana antiga, em vez de voltar para revisao.
@@ -38,3 +38,5 @@ Antes de novo render pago:
 2. Decidir se o fluxo usara template HeyGen real ou render direto explicitamente aprovado.
 3. Se for render direto, definir `HEYGEN_ALLOW_DIRECT_RENDER=true` conscientemente.
 4. Rodar preflight novamente para a revisao atual.
+
+## Fluxo de template implementado`n`nO renderer local agora usa POST /v2/template/{template_id}/generate e envia variaveis configuraveis para roteiro, voz e avatar. A voz inclui locale pt-BR. Os nomes padrao dos placeholders sao script, voice e avatar, configuraveis por HEYGEN_TEMPLATE_SCRIPT_VARIABLE, HEYGEN_TEMPLATE_VOICE_VARIABLE e HEYGEN_TEMPLATE_CHARACTER_VARIABLE.`n

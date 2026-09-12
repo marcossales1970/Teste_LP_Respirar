@@ -70,9 +70,6 @@ const scripts = selectedScripts(options);
 if (!scripts.length) throw new Error("Nenhum roteiro aprovado encontrado para render.");
 
 const config = getHeyGenConfig();
-if (config.templateId && process.env.HEYGEN_ALLOW_DIRECT_RENDER !== "true") {
-  throw new Error("HeyGen template configurado, mas o renderer atual usa geracao direta e nao aplica templateId. Defina HEYGEN_ALLOW_DIRECT_RENDER=true apenas apos aprovacao explicita, ou implemente o fluxo de template antes de render pago.");
-}
 
 for (const script of scripts) {
   if (script.status !== "approved") {

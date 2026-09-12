@@ -6,6 +6,10 @@ export type HeyGenConfig = {
   voiceId: string;
   templateId: string;
   apiUrl: string;
+  templateScriptVariable: string;
+  templateVoiceVariable: string;
+  templateCharacterVariable: string;
+  voiceLocale: string;
 };
 
 export type HeyGenRenderPreflight = {
@@ -23,8 +27,12 @@ export function getHeyGenConfig(): HeyGenConfig {
   const voiceId = process.env.HEYGEN_DEFAULT_VOICE_ID ?? "";
   const templateId = process.env.HEYGEN_DEFAULT_TEMPLATE_ID ?? "";
   const apiUrl = process.env.HEYGEN_API_URL ?? defaultBaseUrl;
+  const templateScriptVariable = process.env.HEYGEN_TEMPLATE_SCRIPT_VARIABLE ?? "script";
+  const templateVoiceVariable = process.env.HEYGEN_TEMPLATE_VOICE_VARIABLE ?? "voice";
+  const templateCharacterVariable = process.env.HEYGEN_TEMPLATE_CHARACTER_VARIABLE ?? "avatar";
+  const voiceLocale = process.env.HEYGEN_VOICE_LOCALE ?? "pt-BR";
 
-  return { apiKey, avatarId, voiceId, templateId, apiUrl };
+  return { apiKey, avatarId, voiceId, templateId, apiUrl, templateScriptVariable, templateVoiceVariable, templateCharacterVariable, voiceLocale };
 }
 
 export function missingHeyGenConfig(config = getHeyGenConfig()): string[] {
@@ -128,6 +136,31 @@ export async function runHeyGenRenderPreflight(input: { avatarId: string; config
   }
 }
 
+export function buildHeyGenTemplateVariables(input: { script: string; config?: HeyGenConfig }) {
+  const config = input.config ?? getHeyGenConfig();
+  return {
+    [config.templateScriptVariable]: {
+      name: config.templateScriptVariable,
+      type: "text",
+      properties: { content: input.script },
+    },
+    [config.templateVoiceVariable]: {
+      name: config.templateVoiceVariable,
+      type: "voice",
+      properties: { voice_id: config.voiceId, locale: config.voiceLocale },
+    },
+    [config.templateCharacterVariable]: {
+      name: config.templateCharacterVariable,
+      type: "character",
+      properties: {
+        character_id: config.avatarId,
+        type: "avatar",
+        preserve_rounded_corners: true,
+      },
+    },
+  };
+}
+
 export async function createHeyGenVideo(input: {
   title: string;
   script: string;
@@ -139,7 +172,7 @@ export async function createHeyGenVideo(input: {
     throw new Error(`HeyGen config incompleta: ${missing.join(", ")}`);
   }
 
-  const response = await fetch(`${config.apiUrl}/v2/video/generate`, {
+  const response = await fetch(`${config.apiUrl}/v2/template/${encodeURIComponent(config.templateId)}/generate`, {
     method: "POST",
     headers: {
       "x-api-key": config.apiKey,
@@ -148,20 +181,7 @@ export async function createHeyGenVideo(input: {
     },
     body: JSON.stringify({
       title: input.title,
-      video_inputs: [
-        {
-          character: {
-            type: "avatar",
-            avatar_id: config.avatarId,
-            avatar_style: "normal",
-          },
-          voice: {
-            type: "text",
-            input_text: input.script,
-            voice_id: config.voiceId,
-          },
-        },
-      ],
+      variables: buildHeyGenTemplateVariables({ script: input.script, config }),
       dimension: { width: 1080, height: 1920 },
       caption: true,
       test: false,
@@ -171,7 +191,7 @@ export async function createHeyGenVideo(input: {
   const body = await response.json() as { data?: { video_id?: string }; error?: { message?: string } | string };
   if (!response.ok || !body.data?.video_id) {
     const error = typeof body.error === "string" ? body.error : body.error?.message;
-    throw new Error(`HeyGen render failed: ${response.status} ${error ?? "resposta sem video_id"}`);
+    throw new Error(`HeyGen template render failed: ${response.status} ${error ?? "resposta sem video_id"}`);
   }
 
   return { videoId: body.data.video_id };
