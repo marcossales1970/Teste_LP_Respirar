@@ -1,12 +1,11 @@
 {
-  "ok": false,
+  "ok": true,
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
-  "walletRemainingUsd": null,
+  "walletRemainingUsd": 13.72,
   "minimumWalletUsd": 1,
-  "checkedAt": "2026-09-12T21:59:36.657Z",
-  "reason": "Config incompleta: HEYGEN_DEFAULT_TEMPLATE_ID",
+  "checkedAt": "2026-09-13T14:21:53.971Z",
   "itemId": "launch-d01-v02",
   "revision": 2,
   "scriptPath": "producao/roteiros/launch-d01-v02.json",
-  "status": "blocked"
+  "status": "passed"
 }

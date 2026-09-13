@@ -1,25 +1,13 @@
 {
   "itemId": "launch-d01-v02",
-  "revision": 1,
+  "revision": 2,
   "scriptPath": "producao/roteiros/launch-d01-v02.json",
-  "heygenVideoId": "d3bac6b2fb2440348d19e275e57a8205",
+  "heygenVideoId": "32d679b9ca174071844bd1a6ec70b694",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
-  "status": "failed",
-  "submittedAt": "2026-09-12T17:44:55.189Z",
-  "idempotencyKey": "launch-d01-v02:rev-1:5689347f2f7d4c1cb313ea37aae2b98c",
+  "status": "processing",
+  "submittedAt": "2026-09-13T14:25:55.251Z",
+  "idempotencyKey": "launch-d01-v02:rev-2:5689347f2f7d4c1cb313ea37aae2b98c",
   "costGate": "paid_render_after_preflight",
-  "artifact": {
-    "sourceVideoId": "d3bac6b2fb2440348d19e275e57a8205",
-    "localPath": "producao/renders/media/launch-d01-v02.mp4",
-    "durationSeconds": 28.695,
-    "width": 1080,
-    "height": 1920,
-    "downloadedAt": "2026-09-12T17:50:28.354Z",
-    "thumbnailPath": "producao/renders/media/launch-d01-v02.jpg"
-  },
-  "failureReason": "Reprovado em QA humana: fala com acentuacao/portugues corrompidos por mojibake no roteiro enviado.",
-  "rejectedAt": "2026-09-12T18:04:28.5456718Z",
-  "rejectedBy": "human_qa",
   "scriptTextSha256": "e0e866c9488d256649987dfaff025f4449f08252dc2d47a0de3381ecfc69af99",
   "scriptTextSnapshot": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Você suspira várias vezes sem perceber? Antes de tentar corrigir, experimente apenas perceber como ela está agora. Um sinal isolado não conta a história inteira. O contexto também importa."
 }

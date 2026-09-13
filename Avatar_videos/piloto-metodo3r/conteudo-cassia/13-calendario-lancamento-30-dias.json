@@ -70,7 +70,7 @@
         "nao prescrever tecnica universal",
         "revisao humana antes de render"
       ],
-      "status": "blocked",
+      "status": "render_processing",
       "priority": "high"
     },
     {
