@@ -10,6 +10,7 @@ import type { PublicationManifest } from "../lib/production/publication-contract
 const productionRoot = path.resolve("Avatar_videos/piloto-metodo3r/producao");
 const scriptRoot = path.join(productionRoot, "roteiros");
 const approvedRoot = path.join(productionRoot, "aprovados");
+const projectRoot = path.dirname(productionRoot);
 const onlyIndex = process.argv.indexOf("--only");
 const noteIndex = process.argv.indexOf("--qa-note");
 const itemId = onlyIndex >= 0 ? process.argv[onlyIndex + 1] : undefined;
@@ -21,8 +22,13 @@ const script = JSON.parse(readFileSync(path.join(scriptRoot, `${itemId}.json`), 
 const job = await readRenderJob(itemId);
 if (!job?.artifact || job.status !== "completed") throw new Error(`${itemId}: render completo nao encontrado.`);
 assertRenderArtifact(script, job.artifact);
-const videoSource = path.join(productionRoot, job.artifact.localPath);
-const thumbnailSource = job.artifact.thumbnailPath ? path.join(productionRoot, job.artifact.thumbnailPath) : "";
+function resolveArtifactPath(relativePath: string): string {
+  const root = relativePath.startsWith("producao/") ? projectRoot : productionRoot;
+  return path.join(root, relativePath);
+}
+
+const videoSource = resolveArtifactPath(job.artifact.localPath);
+const thumbnailSource = job.artifact.thumbnailPath ? resolveArtifactPath(job.artifact.thumbnailPath) : "";
 if (!existsSync(videoSource) || !thumbnailSource || !existsSync(thumbnailSource)) throw new Error(`${itemId}: video e thumbnail completos sao obrigatorios.`);
 
 const itemRoot = path.join(approvedRoot, itemId);

@@ -1,0 +1,18 @@
+{
+  "id": "launch-d01-v02-3b24041874c7",
+  "itemId": "launch-d01-v02",
+  "status": "queued",
+  "provider": "local-outbox",
+  "idempotencyKey": "3b24041874c7e6c8b30f5991054921319df9bfad97b7f8cb1cba4306d34fa910",
+  "scheduledAt": "2026-09-16T09:00:00-03:00",
+  "timezone": "America/Sao_Paulo",
+  "platforms": [
+    "instagram",
+    "youtube_shorts"
+  ],
+  "caption": "Video v10 aprovado para agendamento. Publicacao teste via outbox local.",
+  "manifestPath": "producao/aprovados/manifest.json",
+  "payloadPath": "publicacao/outbox/launch-d01-v02.json",
+  "createdAt": "2026-09-15T23:25:24.824Z",
+  "updatedAt": "2026-09-15T23:25:24.824Z"
+}

@@ -1,0 +1,29 @@
+{
+  "project": "piloto-metodo3r",
+  "brand": "Metodo 3R",
+  "presenter": "Cassia Saito",
+  "language": "pt-BR",
+  "humanGate": "required_before_publish",
+  "item": {
+    "id": "launch-d01-v02",
+    "type": "alc",
+    "title": "suspiro-ar-alc",
+    "video": "aprovados/launch-d01-v02/launch-d01-v02.mp4",
+    "selectedImage": "aprovados/launch-d01-v02/launch-d01-v02.jpg",
+    "alternateImages": [],
+    "qaNotes": [
+      "Video v10 assistido integralmente e aprovado para agendamento."
+    ],
+    "durationSeconds": 27
+  },
+  "schedule": {
+    "platforms": [
+      "instagram",
+      "youtube_shorts"
+    ],
+    "scheduledAt": "2026-09-16T09:00:00-03:00",
+    "timezone": "America/Sao_Paulo",
+    "caption": "Video v10 aprovado para agendamento. Publicacao teste via outbox local."
+  },
+  "idempotencyKey": "3b24041874c7e6c8b30f5991054921319df9bfad97b7f8cb1cba4306d34fa910"
+}

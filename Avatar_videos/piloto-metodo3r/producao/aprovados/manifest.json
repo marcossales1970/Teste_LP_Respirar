@@ -4,7 +4,23 @@
   "brand": "Metodo 3R",
   "presenter": "Cassia Saito",
   "language": "pt-BR",
-  "generatedAt": "2026-09-10T00:00:00.000Z",
+  "generatedAt": "2026-09-15T23:23:25.402Z",
   "humanGate": "required_before_publish",
-  "items": []
+  "items": [
+    {
+      "id": "launch-d01-v02",
+      "type": "alc",
+      "title": "suspiro-ar-alc",
+      "status": "approved_for_packaging",
+      "selectedImage": "aprovados/launch-d01-v02/launch-d01-v02.jpg",
+      "alternateImages": [],
+      "video": "aprovados/launch-d01-v02/launch-d01-v02.mp4",
+      "qaNotes": [
+        "Video v10 assistido integralmente e aprovado para agendamento."
+      ],
+      "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
+      "heygenVideoId": "d6027fbb22354ea9bbd9e1514db0b2fb",
+      "durationSeconds": 27
+    }
+  ]
 }
