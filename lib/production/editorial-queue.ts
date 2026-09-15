@@ -13,6 +13,7 @@ export type EditorialStatus =
   | "render_completed"
   | "human_qa"
   | "packaged"
+  | "scheduled"
   | "published"
   | "blocked";
 

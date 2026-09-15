@@ -1,0 +1,163 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { assertPublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
+
+export type PublicationPlatform = "instagram" | "facebook" | "youtube_shorts" | "tiktok" | "linkedin";
+
+export type PublicationDispatchStatus = "queued" | "sent" | "failed";
+
+export type PublicationDispatchRequest = {
+  itemId: string;
+  platforms: PublicationPlatform[];
+  scheduledAt: string;
+  timezone: string;
+  caption: string;
+};
+
+export type PublicationDispatchReceipt = {
+  id: string;
+  itemId: string;
+  status: PublicationDispatchStatus;
+  provider: "social-content-ai" | "local-outbox";
+  idempotencyKey: string;
+  scheduledAt: string;
+  timezone: string;
+  platforms: PublicationPlatform[];
+  caption: string;
+  manifestPath: string;
+  payloadPath: string;
+  createdAt: string;
+  updatedAt: string;
+  externalId?: string;
+  externalStatusUrl?: string;
+  failureReason?: string;
+};
+
+type SocialContentResponse = {
+  id?: string;
+  jobId?: string;
+  statusUrl?: string;
+};
+
+const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
+const approvedManifestPath = path.join(productionRoot, "aprovados", "manifest.json");
+const dispatchRoot = path.join(productionRoot, "publicacao");
+const outboxRoot = path.join(dispatchRoot, "outbox");
+const receiptsRoot = path.join(dispatchRoot, "recibos");
+
+export function defaultPublicationCaption(item: Pick<PublicationManifestItem, "title"> & { qaNotes?: string[] }): string {
+  const note = item.qaNotes?.[0]?.trim();
+  return [item.title, note].filter(Boolean).join("\n\n");
+}
+
+export function publicationDispatchIdempotencyKey(request: PublicationDispatchRequest, item: PublicationManifestItem): string {
+  return createHash("sha256")
+    .update(JSON.stringify({
+      itemId: request.itemId,
+      platforms: [...request.platforms].sort(),
+      scheduledAt: request.scheduledAt,
+      timezone: request.timezone,
+      video: item.video,
+      selectedImage: item.selectedImage,
+    }))
+    .digest("hex");
+}
+
+export async function readApprovedPublicationManifest(): Promise<PublicationManifest> {
+  return JSON.parse(await readFile(approvedManifestPath, "utf8")) as PublicationManifest;
+}
+
+export async function readPublicationReceipt(itemId: string): Promise<PublicationDispatchReceipt | null> {
+  try {
+    return JSON.parse(await readFile(path.join(receiptsRoot, `${itemId}.json`), "utf8")) as PublicationDispatchReceipt;
+  } catch {
+    return null;
+  }
+}
+
+export async function dispatchApprovedPublication(request: PublicationDispatchRequest): Promise<PublicationDispatchReceipt> {
+  const manifest = await readApprovedPublicationManifest();
+  assertPublicationManifest(manifest);
+
+  const item = manifest.items.find((entry) => entry.id === request.itemId);
+  if (!item) throw new Error(`Item aprovado nao encontrado no manifesto publicavel: ${request.itemId}`);
+  if (!request.platforms.length) throw new Error("Selecione ao menos uma plataforma para agendamento.");
+  if (!request.scheduledAt) throw new Error("Informe data e horario de agendamento.");
+
+  const idempotencyKey = publicationDispatchIdempotencyKey(request, item);
+  const existingReceipt = await readPublicationReceipt(request.itemId);
+  if (existingReceipt?.idempotencyKey === idempotencyKey && existingReceipt.status !== "failed") return existingReceipt;
+
+  const payload = {
+    project: manifest.project,
+    brand: manifest.brand,
+    presenter: manifest.presenter,
+    language: manifest.language,
+    humanGate: manifest.humanGate,
+    item: {
+      id: item.id,
+      type: item.type,
+      title: item.title,
+      video: item.video,
+      selectedImage: item.selectedImage,
+      alternateImages: item.alternateImages,
+      qaNotes: item.qaNotes,
+      durationSeconds: item.durationSeconds,
+    },
+    schedule: {
+      platforms: request.platforms,
+      scheduledAt: request.scheduledAt,
+      timezone: request.timezone,
+      caption: request.caption,
+    },
+    idempotencyKey,
+  };
+
+  await mkdir(outboxRoot, { recursive: true });
+  await mkdir(receiptsRoot, { recursive: true });
+  const payloadPath = path.join(outboxRoot, `${request.itemId}.json`);
+  await writeFile(payloadPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
+
+  const now = new Date().toISOString();
+  const endpoint = process.env.SOCIAL_CONTENT_WEBHOOK_URL?.trim();
+  const receipt: PublicationDispatchReceipt = {
+    id: `${request.itemId}-${idempotencyKey.slice(0, 12)}`,
+    itemId: request.itemId,
+    status: endpoint ? "sent" : "queued",
+    provider: endpoint ? "social-content-ai" : "local-outbox",
+    idempotencyKey,
+    scheduledAt: request.scheduledAt,
+    timezone: request.timezone,
+    platforms: request.platforms,
+    caption: request.caption,
+    manifestPath: "producao/aprovados/manifest.json",
+    payloadPath: path.relative(productionRoot, payloadPath).split(path.sep).join("/"),
+    createdAt: existingReceipt?.createdAt ?? now,
+    updatedAt: now,
+  };
+
+  if (endpoint) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "idempotency-key": idempotencyKey,
+          ...(process.env.SOCIAL_CONTENT_API_KEY ? { authorization: `Bearer ${process.env.SOCIAL_CONTENT_API_KEY}` } : {}),
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error(`Social Content respondeu ${response.status}`);
+      const data = await response.json().catch(() => ({})) as SocialContentResponse;
+      receipt.externalId = data.id ?? data.jobId;
+      receipt.externalStatusUrl = data.statusUrl;
+    } catch (error) {
+      receipt.status = "failed";
+      receipt.failureReason = error instanceof Error ? error.message : String(error);
+    }
+  }
+
+  await writeFile(path.join(receiptsRoot, `${request.itemId}.json`), JSON.stringify(receipt, null, 2) + "\n", "utf8");
+  return receipt;
+}

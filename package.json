@@ -13,6 +13,7 @@
         "video:package": "tsx scripts/package-video-production.ts",
         "video:package-editorial": "tsx scripts/package-editorial-video.ts",
         "video:validate-publication": "tsx scripts/validate-publication-contract.ts",
+        "publication:dispatch": "tsx scripts/dispatch-approved-publication.ts",
         "dev": "next dev",
         "build": "next build",
         "start": "next start",

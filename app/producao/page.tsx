@@ -11,6 +11,7 @@ import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPa
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
+import { defaultPublicationCaption, dispatchApprovedPublication, readPublicationReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
 
 type Calendar = {
   campaign: string;
@@ -23,8 +24,8 @@ type ApprovedManifest = {
   items?: Array<{
     id: string;
     title: string;
-    selectedImage?: string;
-    video?: string;
+    selectedImage?: string | null;
+    video?: string | null;
     qaNotes?: string[];
   }>;
 };
@@ -209,6 +210,21 @@ async function generateAgnesAssets(formData: FormData) {
   redirect(`/producao?item=${itemId}&agnes=generated`);
 }
 
+async function sendToPublicationScheduler(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const scheduledAt = String(formData.get("scheduledAt") ?? "").trim();
+  const timezone = String(formData.get("timezone") ?? "America/Sao_Paulo").trim() || "America/Sao_Paulo";
+  const caption = String(formData.get("caption") ?? "").trim();
+  const platforms = formData.getAll("platforms").map((platform) => String(platform)).filter(Boolean) as PublicationPlatform[];
+
+  const receipt = await dispatchApprovedPublication({ itemId, scheduledAt, timezone, caption, platforms });
+  if (receipt.status !== "failed") await updateEditorialStatus(itemId, "scheduled");
+
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&publication=${receipt.status}`);
+}
 async function requestChanges(formData: FormData) {
   "use server";
 
@@ -239,6 +255,7 @@ export default async function ProductionDashboard({
   const selected = calendar.items.find((item) => item.id === params?.item) ?? calendar.items[0];
   const firstBatch = calendar.items.slice(0, calendar.batch_size);
   const approvedPilot = approved.items?.find((entry) => entry.id === selected?.id);
+  const publicationReceipt = selected ? await readPublicationReceipt(selected.id) : null;
   const heygenConfig = getHeyGenConfig();
   const missingHeyGen = missingHeyGenConfig(heygenConfig);
   const agnesConfig = getAgnesConfig();
@@ -496,16 +513,39 @@ export default async function ProductionDashboard({
               </div>
               {approvedPilot ? (
                 <div className="ops-export">
-                  <p>
-                    O pacote piloto atual pode ser transportado automaticamente por manifesto,
-                    mas ainda nao deve ser publicado sem substituir ou completar o video.
-                  </p>
+                  <p>Pacote aprovado pronto para envio ao agendador. O envio consome somente o manifesto final e gera recibo rastreavel.</p>
                   <code>Avatar_videos/piloto-metodo3r/producao/aprovados/manifest.json</code>
                   <ul>
                     <li>Item: {approvedPilot.title}</li>
                     <li>Imagem: {approvedPilot.selectedImage}</li>
                     <li>Video: {approvedPilot.video}</li>
+                    <li>Status: {publicationReceipt ? `${publicationReceipt.status} via ${publicationReceipt.provider}` : "aguardando envio"}</li>
                   </ul>
+                  {publicationReceipt ? (
+                    <div className={publicationReceipt.status === "failed" ? "ops-action-bar ops-action-danger" : "ops-action-bar ops-action-success"}>
+                      <strong>{publicationReceipt.status === "failed" ? "Falha no envio ao agendador." : "Envio registrado para agendamento."}</strong>
+                      <code>{publicationReceipt.payloadPath}</code>
+                      {publicationReceipt.failureReason ? <small>{publicationReceipt.failureReason}</small> : null}
+                    </div>
+                  ) : null}
+                  <form action={sendToPublicationScheduler} className="ops-review-form">
+                    <input type="hidden" name="itemId" value={selected.id} />
+                    <div>
+                      <label htmlFor="publication-scheduled-at">Agendar publicacao</label>
+                      <p className="ops-review-help">Configure data, redes e legenda antes de enviar ao Social Content AI ou outbox local.</p>
+                    </div>
+                    <input id="publication-scheduled-at" name="scheduledAt" type="datetime-local" required />
+                    <input name="timezone" defaultValue="America/Sao_Paulo" aria-label="Timezone" />
+                    <div className="ops-platforms" aria-label="Plataformas">
+                      <label><input type="checkbox" name="platforms" value="instagram" defaultChecked /> Instagram</label>
+                      <label><input type="checkbox" name="platforms" value="facebook" /> Facebook</label>
+                      <label><input type="checkbox" name="platforms" value="youtube_shorts" /> YouTube Shorts</label>
+                      <label><input type="checkbox" name="platforms" value="tiktok" /> TikTok</label>
+                      <label><input type="checkbox" name="platforms" value="linkedin" /> LinkedIn</label>
+                    </div>
+                    <textarea name="caption" rows={4} defaultValue={defaultPublicationCaption(approvedPilot)} placeholder="Legenda aprovada para publicacao" />
+                    <button className="ops-button" type="submit">Enviar para agendamento</button>
+                  </form>
                 </div>
               ) : (
                 <p>Nenhum pacote aprovado encontrado para exportacao.</p>
