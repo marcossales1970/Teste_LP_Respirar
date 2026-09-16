@@ -4,9 +4,9 @@ import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig, runHeyGenRenderPreflight } from "../../lib/heygen";
-import { approveContextPack, type CalendarItem, type ContextPack, writeContextPack } from "../../lib/production/context-pack";
+import { approveContextPack, type CalendarItem, type ContextPack, type ProductionMode, writeContextPack } from "../../lib/production/context-pack";
 import { lintScriptHealth } from "../../lib/production/health-lint";
-import { updateEditorialStatus } from "../../lib/production/editorial-queue";
+import { updateEditorialProductionMode, updateEditorialStatus } from "../../lib/production/editorial-queue";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
@@ -51,6 +51,16 @@ function excerptBaseFile(fileName: string) {
     .join(" ");
 }
 
+const productionModeOptions: Array<{ value: ProductionMode; label: string; help: string }> = [
+  { value: "avatar", label: "Avatar Cassia", help: "HeyGen com apresentadora" },
+  { value: "agnes_video", label: "Video Agnes", help: "Cena gerada por Agnes" },
+  { value: "agnes_animation", label: "Animacao Agnes", help: "Movimento conceitual" },
+  { value: "static_carousel", label: "Carrossel estatico", help: "Imagens e legenda" },
+];
+
+function productionModeLabel(mode: ProductionMode | undefined) {
+  return productionModeOptions.find((option) => option.value === (mode ?? "avatar"))?.label ?? "Avatar Cassia";
+}
 function statusLabel(item: CalendarItem) {
   return item.status;
 }
@@ -95,6 +105,17 @@ function hasCompletedAgnesAssets(script: ScriptPack | null, agnesJob: Awaited<Re
   );
 }
 
+async function updateProductionMode(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const mode = String(formData.get("productionMode") ?? "avatar") as ProductionMode;
+  if (!productionModeOptions.some((option) => option.value === mode)) throw new Error(`Modo de producao invalido: ${mode}`);
+
+  await updateEditorialProductionMode(itemId, mode);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&production=mode-updated`);
+}
 async function generateContextPack(formData: FormData) {
   "use server";
 
@@ -281,7 +302,7 @@ export default async function ProductionDashboard({
   return (
     <main className="ops-shell">
       <header className="ops-topbar">
-        <Link href="/" className="ops-brand">Método 3R</Link>
+        <Link href="/" className="ops-brand">Metodo 3R</Link>
         <nav aria-label="Fluxo de producao">
           <a href="#fila">Fila</a>
           <a href="#context-pack">Context Pack</a>
@@ -294,8 +315,8 @@ export default async function ProductionDashboard({
           <p className="ops-kicker">Dashboard de producao</p>
           <h1>Comece pela pauta. Avance por gates.</h1>
           <p>
-            Esta tela organiza o piloto do Método 3R do jeito que o manual descreve:
-            calendário, base, Context Pack, promoavatar3, revisão, render, pacote aprovado e publicacao.
+            Esta tela organiza o piloto do Metodo 3R do jeito que o manual descreve:
+            calendario, base, Context Pack, promoavatar3, revisao, render, pacote aprovado e publicacao.
           </p>
         </div>
         <div className="ops-status-panel" aria-label="Resumo do fluxo">
@@ -320,7 +341,7 @@ export default async function ProductionDashboard({
               >
                 <span>D{item.day} / V{item.slot}</span>
                 <strong>{item.pauta}</strong>
-                <small>{typeName(item.type)} · {statusLabel(item)}</small>
+                <small>{typeName(item.type)} - {statusLabel(item)}</small>
               </Link>
             ))}
           </div>
@@ -356,16 +377,33 @@ export default async function ProductionDashboard({
               </div>
               <dl className="ops-meta">
                 <div><dt>Tipo</dt><dd>{typeName(selected.type)}</dd></div>
+                <div><dt>Modo</dt><dd>{productionModeLabel(selected.production_mode)}</dd></div>
                 <div><dt>CTA</dt><dd>{selected.cta}</dd></div>
                 <div><dt>Gate</dt><dd>{nextGate(selected)}</dd></div>
                 <div><dt>Rotacao</dt><dd>{rotationOrder.join(" -> ")}</dd></div>
               </dl>
             </div>
 
+            <form action={updateProductionMode} className="ops-card ops-mode-form" aria-label="Selecionar modo de producao">
+              <div>
+                <label htmlFor="production-mode">Modo de producao</label>
+                <small>{selected.production_mode_source === "manual" ? "Escolha manual travada para este item." : "Sugestao padrao; altere antes de gerar o proximo pacote."}</small>
+              </div>
+              <input type="hidden" name="itemId" value={selected.id} />
+              <div className="ops-mode-controls">
+                <select id="production-mode" name="productionMode" defaultValue={selected.production_mode ?? "avatar"}>
+                  {productionModeOptions.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+                <button className="ops-button ops-button-secondary" type="submit">Salvar modo</button>
+              </div>
+            </form>
+
             <div className="ops-card" id="context-pack">
               <div className="ops-section-head">
                 <h2>Context Pack</h2>
-                <span>{selectedScript ? "aprovado · roteiro gerado" : hasContextPack ? "gerado" : "pre-producao"}</span>
+                <span>{selectedScript ? "aprovado - roteiro gerado" : hasContextPack ? "gerado" : "pre-producao"}</span>
               </div>
               {selectedScript ? (
                 <div className="ops-action-bar ops-action-success">
@@ -428,7 +466,7 @@ export default async function ProductionDashboard({
                     <h2>Revisao do roteiro</h2>
                     <p className="ops-card-intro">Leia o texto completo e confira cada cena antes de liberar o HeyGen.</p>
                   </div>
-                  <span>v{selectedScript.revision} · {selectedScript.status === "approved" ? "aprovado" : selectedScript.status === "changes_requested" ? "ajustes solicitados" : "aguardando revisao"}</span>
+                  <span>v{selectedScript.revision} - {selectedScript.status === "approved" ? "aprovado" : selectedScript.status === "changes_requested" ? "ajustes solicitados" : "aguardando revisao"}</span>
                 </div>
                 <div className="ops-script-fulltext">
                   <h3>Texto completo</h3>
@@ -496,7 +534,7 @@ export default async function ProductionDashboard({
                       <input type="hidden" name="itemId" value={selected.id} />
                       <div>
                         <label htmlFor="script-note">Solicitar ajustes</label>
-                        <p className="ops-review-help">Teste agora: escreva “incluir uma explicacao mais clara para quem chegou ao perfil” e envie. O status deve mudar para “ajustes solicitados”.</p>
+                        <p className="ops-review-help">Teste agora: escreva "incluir uma explicacao mais clara para quem chegou ao perfil" e envie. O status deve mudar para "ajustes solicitados".</p>
                       </div>
                       <textarea id="script-note" name="note" rows={3} placeholder="Ex.: incluir melhor a apresentacao profissional e explicar por que essa observacao importa para quem chegou ao perfil." required />
                       <button className="ops-button ops-button-secondary" type="submit">Enviar ajustes para nova versao</button>

@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { CalendarItem } from "./context-pack";
+import type { CalendarItem, ProductionMode } from "./context-pack";
 
 export type EditorialStatus =
   | "planned"
@@ -35,6 +35,16 @@ export async function updateEditorialStatus(itemId: string, status: EditorialSta
   return item;
 }
 
+export async function updateEditorialProductionMode(itemId: string, mode: ProductionMode): Promise<CalendarItem> {
+  const calendar = JSON.parse(await readFile(calendarPath, "utf8")) as EditorialCalendar;
+  const item = calendar.items.find((entry) => entry.id === itemId);
+  if (!item) throw new Error(`Item editorial nao encontrado: ${itemId}`);
+  item.production_mode = mode;
+  item.production_mode_source = "manual";
+  item.production_mode_locked = true;
+  await writeFile(calendarPath, JSON.stringify(calendar, null, 2) + "\n", "utf8");
+  return item;
+}
 export async function readEditorialCalendar(): Promise<EditorialCalendar> {
   return JSON.parse(await readFile(calendarPath, "utf8")) as EditorialCalendar;
 }

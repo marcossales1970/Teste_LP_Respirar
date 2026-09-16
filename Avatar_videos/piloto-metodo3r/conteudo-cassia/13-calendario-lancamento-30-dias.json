@@ -39,7 +39,10 @@
         "revisao humana antes de render"
       ],
       "status": "render_submitted",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d01-v02",
@@ -71,7 +74,10 @@
         "revisao humana antes de render"
       ],
       "status": "scheduled",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d02-v01",
@@ -102,7 +108,10 @@
         "revisao humana antes de render"
       ],
       "status": "blocked",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d02-v02",
@@ -134,7 +143,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d03-v01",
@@ -166,7 +178,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d03-v02",
@@ -198,7 +213,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d04-v01",
@@ -230,7 +248,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d04-v02",
@@ -262,7 +283,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d05-v01",
@@ -294,7 +318,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d05-v02",
@@ -326,7 +353,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d06-v01",
@@ -357,7 +387,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d06-v02",
@@ -389,7 +422,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d07-v01",
@@ -421,7 +457,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d07-v02",
@@ -453,7 +492,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d08-v01",
@@ -485,7 +527,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d08-v02",
@@ -517,7 +562,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d09-v01",
@@ -549,7 +597,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d09-v02",
@@ -580,7 +631,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d10-v01",
@@ -612,7 +666,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d10-v02",
@@ -643,7 +700,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d11-v01",
@@ -675,7 +735,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d11-v02",
@@ -707,7 +770,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d12-v01",
@@ -739,7 +805,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d12-v02",
@@ -772,7 +841,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d13-v01",
@@ -804,7 +876,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d13-v02",
@@ -836,7 +911,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d14-v01",
@@ -867,7 +945,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d14-v02",
@@ -900,7 +981,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d15-v01",
@@ -931,7 +1015,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d15-v02",
@@ -962,7 +1049,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d16-v01",
@@ -993,7 +1083,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d16-v02",
@@ -1026,7 +1119,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d17-v01",
@@ -1058,7 +1154,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d17-v02",
@@ -1090,7 +1189,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d18-v01",
@@ -1121,7 +1223,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d18-v02",
@@ -1154,7 +1259,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d19-v01",
@@ -1185,7 +1293,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d19-v02",
@@ -1217,7 +1328,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d20-v01",
@@ -1249,7 +1363,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d20-v02",
@@ -1281,7 +1398,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d21-v01",
@@ -1312,7 +1432,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d21-v02",
@@ -1344,7 +1467,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d22-v01",
@@ -1376,7 +1502,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d22-v02",
@@ -1409,7 +1538,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d23-v01",
@@ -1441,7 +1573,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d23-v02",
@@ -1474,7 +1609,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d24-v01",
@@ -1505,7 +1643,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d24-v02",
@@ -1537,7 +1678,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d25-v01",
@@ -1569,7 +1713,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d25-v02",
@@ -1600,7 +1747,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d26-v01",
@@ -1632,7 +1782,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d26-v02",
@@ -1665,7 +1818,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d27-v01",
@@ -1697,7 +1853,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d27-v02",
@@ -1728,7 +1887,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d28-v01",
@@ -1760,7 +1922,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d28-v02",
@@ -1792,7 +1957,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d29-v01",
@@ -1824,7 +1992,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d29-v02",
@@ -1857,7 +2028,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d30-v01",
@@ -1888,7 +2062,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     },
     {
       "id": "launch-d30-v02",
@@ -1920,7 +2097,10 @@
         "revisao humana antes de render"
       ],
       "status": "planned",
-      "priority": "high"
+      "priority": "high",
+      "production_mode": "avatar",
+      "production_mode_source": "auto",
+      "production_mode_locked": false
     }
   ]
 }

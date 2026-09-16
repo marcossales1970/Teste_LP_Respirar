@@ -3,6 +3,9 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getProductionTarget, selectRotatedAvatar, type EditorialFunction } from "./target-catalog";
 
+export type ProductionMode = "avatar" | "agnes_video" | "agnes_animation" | "static_carousel";
+export type ProductionModeSource = "auto" | "manual";
+
 export type CalendarItem = {
   id: string;
   day: number;
@@ -19,6 +22,9 @@ export type CalendarItem = {
   restricoes: string[];
   status: string;
   priority: string;
+  production_mode?: ProductionMode;
+  production_mode_source?: ProductionModeSource;
+  production_mode_locked?: boolean;
 };
 
 export type ContextPack = {
