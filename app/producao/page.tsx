@@ -7,6 +7,7 @@ import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig
 import { approveContextPack, type CalendarItem, type ContextPack, type ProductionMode, writeContextPack } from "../../lib/production/context-pack";
 import { lintScriptHealth } from "../../lib/production/health-lint";
 import { updateEditorialProductionMode, updateEditorialStatus } from "../../lib/production/editorial-queue";
+import { effectiveProductionMode, productionModeSourceText, recommendedProductionModeForType } from "../../lib/production/production-mode-strategy";
 import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
@@ -290,6 +291,8 @@ export default async function ProductionDashboard({
   const agnesJob = selected ? await readAgnesAssetJob(selected.id) : null;
   const completedAgnesAssets = hasCompletedAgnesAssets(selectedScript, agnesJob);
   const selectedTarget = selected ? getProductionTarget(selected.target) : null;
+  const selectedMode = selected ? effectiveProductionMode(selected) : "avatar";
+  const selectedModeStrategy = selected ? recommendedProductionModeForType(selected.type) : null;
   const currentStage = workflowStage(selected, hasContextPack, selectedScript);
   const workflowStages = [
     { label: "Pauta", anchor: "fila" },
@@ -333,17 +336,24 @@ export default async function ProductionDashboard({
             <span>{calendar.campaign}</span>
           </div>
           <div className="ops-list">
-            {firstBatch.map((item) => (
-              <Link
-                key={item.id}
-                href={`/producao?item=${item.id}`}
-                className={`ops-row${selected?.id === item.id ? " is-active" : ""}`}
-              >
-                <span>D{item.day} / V{item.slot}</span>
-                <strong>{item.pauta}</strong>
-                <small>{typeName(item.type)} - {statusLabel(item)}</small>
-              </Link>
-            ))}
+            {firstBatch.map((item) => {
+              const modeStrategy = recommendedProductionModeForType(item.type);
+              const mode = effectiveProductionMode(item);
+              return (
+                <Link
+                  key={item.id}
+                  href={`/producao?item=${item.id}`}
+                  className={`ops-row${selected?.id === item.id ? " is-active" : ""}`}
+                >
+                  <span>D{item.day} / V{item.slot}</span>
+                  <strong>{item.pauta}</strong>
+                  <small>{typeName(item.type)} - {statusLabel(item)}</small>
+                  <em className="ops-production-hint">
+                    {productionModeLabel(mode)} - {modeStrategy.queueHint}
+                  </em>
+                </Link>
+              );
+            })}
           </div>
         </aside>
 
@@ -377,7 +387,13 @@ export default async function ProductionDashboard({
               </div>
               <dl className="ops-meta">
                 <div><dt>Tipo</dt><dd>{typeName(selected.type)}</dd></div>
-                <div><dt>Modo</dt><dd>{productionModeLabel(selected.production_mode)}</dd></div>
+                <div>
+                  <dt>Modo</dt>
+                  <dd>
+                    {productionModeLabel(selectedMode)}
+                    <small className="ops-mode-note">{productionModeSourceText(selected)}</small>
+                  </dd>
+                </div>
                 <div><dt>CTA</dt><dd>{selected.cta}</dd></div>
                 <div><dt>Gate</dt><dd>{nextGate(selected)}</dd></div>
                 <div><dt>Rotacao</dt><dd>{rotationOrder.join(" -> ")}</dd></div>
@@ -387,17 +403,28 @@ export default async function ProductionDashboard({
             <form action={updateProductionMode} className="ops-card ops-mode-form" aria-label="Selecionar modo de producao">
               <div>
                 <label htmlFor="production-mode">Modo de producao</label>
-                <small>{selected.production_mode_source === "manual" ? "Escolha manual travada para este item." : "Sugestao padrao; altere antes de gerar o proximo pacote."}</small>
+                <small>
+                  {selected.production_mode_source === "manual" || selected.production_mode_locked
+                    ? "Escolha manual travada para este item."
+                    : selectedModeStrategy
+                      ? `Padrao estrategico: ${productionModeLabel(selectedModeStrategy.mode)}. ${selectedModeStrategy.rationale}`
+                      : "Sugestao padrao; altere antes de gerar o proximo pacote."}
+                </small>
               </div>
               <input type="hidden" name="itemId" value={selected.id} />
               <div className="ops-mode-controls">
-                <select id="production-mode" name="productionMode" defaultValue={selected.production_mode ?? "avatar"}>
+                <select id="production-mode" name="productionMode" defaultValue={selectedMode}>
                   {productionModeOptions.map((option) => (
                     <option key={option.value} value={option.value}>{option.label}</option>
                   ))}
                 </select>
                 <button className="ops-button ops-button-secondary" type="submit">Salvar modo</button>
               </div>
+              <dl className="ops-mode-guidance" aria-label="Padrao por funcao editorial">
+                <div><dt>ALC</dt><dd>Agnes abre atencao e ritmo.</dd></div>
+                <div><dt>AUT</dt><dd>Cassia sustenta confianca.</dd></div>
+                <div><dt>PRO</dt><dd>Cassia conduz CTA e lead.</dd></div>
+              </dl>
             </form>
 
             <div className="ops-card" id="context-pack">
@@ -650,4 +677,3 @@ export default async function ProductionDashboard({
     </main>
   );
 }
-

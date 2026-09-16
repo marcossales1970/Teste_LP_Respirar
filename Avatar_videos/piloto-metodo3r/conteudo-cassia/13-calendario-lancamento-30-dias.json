@@ -40,7 +40,7 @@
       ],
       "status": "render_submitted",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -75,7 +75,7 @@
       ],
       "status": "scheduled",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -109,7 +109,7 @@
       ],
       "status": "blocked",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -179,7 +179,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -214,7 +214,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -284,7 +284,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -319,7 +319,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -388,7 +388,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -423,7 +423,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -493,7 +493,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -528,7 +528,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -598,7 +598,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -667,7 +667,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -736,7 +736,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -877,7 +877,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1016,7 +1016,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1084,7 +1084,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1224,7 +1224,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1294,7 +1294,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1364,7 +1364,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1503,7 +1503,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1714,7 +1714,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1854,7 +1854,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
@@ -1993,7 +1993,7 @@
       ],
       "status": "planned",
       "priority": "high",
-      "production_mode": "avatar",
+      "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false
     },
