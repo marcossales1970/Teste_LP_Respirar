@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { CalendarItem } from "./context-pack";
 import { assertPublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
 
 export type PublicationPlatform = "instagram" | "facebook" | "youtube_shorts" | "tiktok" | "linkedin";
@@ -49,6 +50,25 @@ const receiptsRoot = path.join(dispatchRoot, "recibos");
 export function defaultPublicationCaption(item: Pick<PublicationManifestItem, "title"> & { qaNotes?: string[] }): string {
   const note = item.qaNotes?.[0]?.trim();
   return [item.title, note].filter(Boolean).join("\n\n");
+}
+
+function padDatePart(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+export function defaultPublicationScheduleLocalValue(
+  item: Pick<CalendarItem, "day" | "slot">,
+  baseDate = new Date(),
+): string {
+  const scheduledAt = new Date(baseDate);
+  scheduledAt.setHours(item.slot === 1 ? 9 : 18, 0, 0, 0);
+  scheduledAt.setDate(scheduledAt.getDate() + Math.max(0, item.day - 1) + 1);
+
+  return [
+    scheduledAt.getFullYear(),
+    padDatePart(scheduledAt.getMonth() + 1),
+    padDatePart(scheduledAt.getDate()),
+  ].join("-") + `T${padDatePart(scheduledAt.getHours())}:${padDatePart(scheduledAt.getMinutes())}`;
 }
 
 export function publicationDispatchIdempotencyKey(request: PublicationDispatchRequest, item: PublicationManifestItem): string {

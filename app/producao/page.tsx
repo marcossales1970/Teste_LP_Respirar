@@ -12,7 +12,7 @@ import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPa
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
-import { defaultPublicationCaption, dispatchApprovedPublication, readPublicationReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
+import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, dispatchApprovedPublication, readPublicationReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
 
 type Calendar = {
   campaign: string;
@@ -573,12 +573,12 @@ export default async function ProductionDashboard({
 
             <div className="ops-card" id="publicacao">
               <div className="ops-section-head">
-                <h2>Contrato para Social Content AI</h2>
+                <h2>Enviar para Social Content AI</h2>
                 <span>somente apos aprovacao final</span>
               </div>
               {approvedPilot ? (
                 <div className="ops-export">
-                  <p>Pacote aprovado pronto para envio ao agendador. O envio consome somente o manifesto final e gera recibo rastreavel.</p>
+                  <p>Pacote aprovado pronto para envio ao Social Content AI. A data vem preenchida pelo calendario editorial e pode ser alterada antes do envio.</p>
                   <code>Avatar_videos/piloto-metodo3r/producao/aprovados/manifest.json</code>
                   <ul>
                     <li>Item: {approvedPilot.title}</li>
@@ -596,10 +596,10 @@ export default async function ProductionDashboard({
                   <form action={sendToPublicationScheduler} className="ops-review-form">
                     <input type="hidden" name="itemId" value={selected.id} />
                     <div>
-                      <label htmlFor="publication-scheduled-at">Agendar publicacao</label>
-                      <p className="ops-review-help">Configure data, redes e legenda antes de enviar ao Social Content AI ou outbox local.</p>
+                      <label htmlFor="publication-scheduled-at">Data de envio</label>
+                      <p className="ops-review-help">Ajuste a data se necessario; o seletor de calendario continua disponivel para edicao manual.</p>
                     </div>
-                    <input id="publication-scheduled-at" name="scheduledAt" type="datetime-local" required />
+                    <input id="publication-scheduled-at" name="scheduledAt" type="datetime-local" defaultValue={defaultPublicationScheduleLocalValue(selected)} required />
                     <input name="timezone" defaultValue="America/Sao_Paulo" aria-label="Timezone" />
                     <div className="ops-platforms" aria-label="Plataformas">
                       <label><input type="checkbox" name="platforms" value="instagram" defaultChecked /> Instagram</label>
@@ -609,7 +609,7 @@ export default async function ProductionDashboard({
                       <label><input type="checkbox" name="platforms" value="linkedin" /> LinkedIn</label>
                     </div>
                     <textarea name="caption" rows={4} defaultValue={defaultPublicationCaption(approvedPilot)} placeholder="Legenda aprovada para publicacao" />
-                    <button className="ops-button" type="submit">Enviar para agendamento</button>
+                    <button className="ops-button" type="submit">Enviar para Social Content AI</button>
                   </form>
                 </div>
               ) : (

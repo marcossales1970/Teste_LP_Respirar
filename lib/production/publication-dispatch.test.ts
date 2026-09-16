@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultPublicationCaption, publicationDispatchIdempotencyKey, type PublicationDispatchRequest } from "./publication-dispatch";
+import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, type PublicationDispatchRequest } from "./publication-dispatch";
 import type { PublicationManifestItem } from "./publication-contract";
 
 const item: PublicationManifestItem = {
@@ -31,4 +31,11 @@ test("builds stable idempotency keys for the same publication slot", () => {
 
 test("caption defaults to title and first human QA note", () => {
   assert.equal(defaultPublicationCaption(item), "suspiro-ar-alc\n\nRevisado por humano.");
+});
+test("builds editable local schedule defaults from calendar day and slot", () => {
+  const baseDate = new Date("2026-09-16T10:30:00-03:00");
+
+  assert.equal(defaultPublicationScheduleLocalValue({ day: 1, slot: 1 }, baseDate), "2026-09-17T09:00");
+  assert.equal(defaultPublicationScheduleLocalValue({ day: 1, slot: 2 }, baseDate), "2026-09-17T18:00");
+  assert.equal(defaultPublicationScheduleLocalValue({ day: 3, slot: 1 }, baseDate), "2026-09-19T09:00");
 });
