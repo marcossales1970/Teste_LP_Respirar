@@ -1,6 +1,6 @@
 [package]
 name = "metodo3r-desktop"
-version = "1.0.1"
+version = "1.0.2"
 description = "Central de producao do Metodo 3R"
 authors = ["Metodo 3R"]
 edition = "2021"
