@@ -1,0 +1,113 @@
+flowchart LR
+  subgraph P1["1. Landing e captação"]
+    direction TB
+    P1A1["Landing page em Next.js 15"]:::done
+    P1A2["Identidade visual e copy do hero"]:::done
+    P1A3["Formulário com validação no servidor"]:::done
+    P1A4["Persistência no Supabase com RLS"]:::done
+    P1A5["Privacidade, termos e analytics"]:::done
+  end
+  subgraph P2["2. Base editorial"]
+    direction TB
+    P2A1["Base de conteúdo conteudo-cassia"]:::done
+    P2A2["Calendário de lançamento de 30 dias"]:::done
+    P2A3["Catálogo de alvos e rotação editorial"]:::done
+    P2A4["Fila operacional de produção"]:::done
+  end
+  subgraph P3["3. Dashboard de produção"]
+    direction TB
+    P3A1["Dashboard de produção"]:::done
+    P3A2["Context Pack por item"]:::done
+    P3A3["Roteiro com gate de aprovação humana"]:::done
+    P3A4["Ciclo de revisão e regeneração"]:::done
+    P3A5["Seleção do modo de produção"]:::done
+  end
+  subgraph P4["4. Assets e avatar"]
+    direction TB
+    P4A1["Geração de imagens editoriais (Agnes)"]:::done
+    P4A2["Curadoria e auditoria de assets"]:::done
+    P4A3["Prevenção de geração duplicada"]:::done
+    P4A4["Viabilidade de avatar em vídeo"]:::done
+  end
+  subgraph P5["5. Render HeyGen"]
+    direction TB
+    P5A1["Check de configuração"]:::done
+    P5A2["Preflight do render"]:::done
+    P5A3["Submit e sync do render"]:::done
+    P5A4["Template id placeholder bloqueado"]:::done
+    P5A5["CA local e acentuação PT-BR"]:::done
+  end
+  subgraph P6["6. Gates de segurança e custo"]
+    direction TB
+    P6A1["Gates de segurança de produção"]:::done
+    P6A2["Contrato de publicação validado"]:::done
+    P6A3["Manifestos de custo de render"]:::done
+    P6A4["Lint de qualidade de texto"]:::done
+  end
+  subgraph P7["7. Empacotamento e publicação"]
+    direction TB
+    P7A1["Empacotamento com QA humano"]:::done
+    P7A2["Dispatch para o agendador"]:::done
+    P7A3["Validação do fluxo de lançamento"]:::done
+    P7A4["Publicação ainda é manual"]:::todo
+    P7A5["Ponte Social Content AI"]:::doing
+  end
+  subgraph P8["8. Aplicativo desktop (Tauri)"]
+    direction TB
+    P8A1["Runtime Node embarcado"]:::done
+    P8A2["Empacotamento NSIS e MSI"]:::done
+    P8A3["Workspace de produção no desktop"]:::done
+    P8A4["Sync do runtime em upgrades"]:::done
+  end
+  subgraph P9["9. Pendências declaradas"]
+    direction TB
+    P9A1["Integração runtime com promoavatar3"]:::todo
+    P9A2["Configuração real do pipeline"]:::todo
+    P9A3["Novo flow Método 3R no pipeline"]:::todo
+    P9A4["Trabalho não commitado"]:::doing
+    P9A5["PRODUCT.md desatualizado"]:::doing
+  end
+  P1A1 --> P1A2
+  P1A2 --> P1A3
+  P1A3 --> P1A4
+  P1A4 --> P1A5
+  P1A5 -.-> P2A1
+  P2A1 --> P2A2
+  P2A2 --> P2A3
+  P2A3 --> P2A4
+  P2A4 -.-> P3A1
+  P3A1 --> P3A2
+  P3A2 --> P3A3
+  P3A3 --> P3A4
+  P3A4 --> P3A5
+  P3A5 -.-> P4A1
+  P4A1 --> P4A2
+  P4A2 --> P4A3
+  P4A3 --> P4A4
+  P4A4 -.-> P5A1
+  P5A1 --> P5A2
+  P5A2 --> P5A3
+  P5A3 --> P5A4
+  P5A4 --> P5A5
+  P5A5 -.-> P6A1
+  P6A1 --> P6A2
+  P6A2 --> P6A3
+  P6A3 --> P6A4
+  P6A4 -.-> P7A1
+  P7A1 --> P7A2
+  P7A2 --> P7A3
+  P7A3 --> P7A4
+  P7A4 --> P7A5
+  P7A5 -.-> P8A1
+  P8A1 --> P8A2
+  P8A2 --> P8A3
+  P8A3 --> P8A4
+  P8A4 -.-> P9A1
+  P9A1 --> P9A2
+  P9A2 --> P9A3
+  P9A3 --> P9A4
+  P9A4 --> P9A5
+  classDef done fill:#e9f8ef,stroke:#1f9d55,color:#12502c
+  classDef doing fill:#fff8e8,stroke:#d98207,color:#6f4302
+  classDef todo fill:#f4f6f9,stroke:#95a3b1,color:#333f4c
+  classDef block fill:#fdecec,stroke:#d13438,color:#7a1a1d
