@@ -1,0 +1,275 @@
+{
+ "title": "Método 3R — fases e ações do projeto",
+ "subtitle": "Derivado de 66 commits (2026-08-05 a 2026-09-17), PRODUCT.md, INTEGRACAO-PENDENTE.md, 12 scripts npm e 11 arquivos de teste.",
+ "maxCols": 3,
+ "footer": "Status derivado de evidência do repositório, não de um roadmap declarado. Leitura de 2026-09-17.",
+ "phases": [
+  {
+   "name": "1. Landing e captação",
+   "goal": "leads em PostgreSQL via Supabase",
+   "nodes": [
+    {
+     "label": "Landing page em Next.js 15",
+     "detail": "App Router, foco em conversão",
+     "status": "done"
+    },
+    {
+     "label": "Identidade visual e copy do hero",
+     "detail": "logo e referências do Método 3R",
+     "status": "done"
+    },
+    {
+     "label": "Formulário com validação no servidor",
+     "detail": "schema, honeypot e consentimento",
+     "status": "done"
+    },
+    {
+     "label": "Persistência no Supabase com RLS",
+     "detail": "tabela leads sem policy pública",
+     "status": "done"
+    },
+    {
+     "label": "Privacidade, termos e analytics",
+     "detail": "eventos sem nome, e-mail ou WhatsApp",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "2. Base editorial",
+   "goal": "o calendário é o núcleo do fluxo",
+   "nodes": [
+    {
+     "label": "Base de conteúdo conteudo-cassia",
+     "detail": "13 documentos, de identidade a limites",
+     "status": "done"
+    },
+    {
+     "label": "Calendário de lançamento de 30 dias",
+     "detail": "60 itens no JSON oficial",
+     "status": "done"
+    },
+    {
+     "label": "Catálogo de alvos e rotação editorial",
+     "detail": "ordem canônica ALC, AUT e PRO",
+     "status": "done"
+    },
+    {
+     "label": "Fila operacional de produção",
+     "detail": "status e ressalvas versionados",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "3. Dashboard de produção",
+   "goal": "escolher a pauta e ver o próximo passo",
+   "nodes": [
+    {
+     "label": "Dashboard de produção",
+     "detail": "rota /producao do app Next.js",
+     "status": "done"
+    },
+    {
+     "label": "Context Pack por item",
+     "detail": "insumos recuperados da base",
+     "status": "done"
+    },
+    {
+     "label": "Roteiro com gate de aprovação humana",
+     "detail": "nada consome crédito antes da revisão",
+     "status": "done"
+    },
+    {
+     "label": "Ciclo de revisão e regeneração",
+     "detail": "feedback volta para o roteiro",
+     "status": "done"
+    },
+    {
+     "label": "Seleção do modo de produção",
+     "detail": "estratégia de produção por preset",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "4. Assets e avatar",
+   "goal": "imagens editoriais geradas e curadas",
+   "nodes": [
+    {
+     "label": "Geração de imagens editoriais (Agnes)",
+     "detail": "npm run images:generate",
+     "status": "done"
+    },
+    {
+     "label": "Curadoria e auditoria de assets",
+     "detail": "image-audit-inventory.json",
+     "status": "done"
+    },
+    {
+     "label": "Prevenção de geração duplicada",
+     "detail": "mesmo asset não é regerado",
+     "status": "done"
+    },
+    {
+     "label": "Viabilidade de avatar em vídeo",
+     "detail": "pesquisa feita e avatares alternativos suspensos",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "5. Render HeyGen",
+   "goal": "do roteiro aprovado ao MP4",
+   "nodes": [
+    {
+     "label": "Check de configuração",
+     "detail": "npm run heygen:check",
+     "status": "done"
+    },
+    {
+     "label": "Preflight do render",
+     "detail": "npm run heygen:preflight",
+     "status": "done"
+    },
+    {
+     "label": "Submit e sync do render",
+     "detail": "repete até o MP4 concluir",
+     "status": "done"
+    },
+    {
+     "label": "Template id placeholder bloqueado",
+     "detail": "render inválido não passa",
+     "status": "done"
+    },
+    {
+     "label": "CA local e acentuação PT-BR",
+     "detail": "certificado confiável e acentos preservados",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "6. Gates de segurança e custo",
+   "goal": "não gastar crédito nem publicar sem gate",
+   "nodes": [
+    {
+     "label": "Gates de segurança de produção",
+     "detail": "importados do sistema de origem",
+     "status": "done"
+    },
+    {
+     "label": "Contrato de publicação validado",
+     "detail": "video:validate-publication",
+     "status": "done"
+    },
+    {
+     "label": "Manifestos de custo de render",
+     "detail": "custo migrado e versionado",
+     "status": "done"
+    },
+    {
+     "label": "Lint de qualidade de texto",
+     "detail": "alegações clínicas barradas antes do render",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "7. Empacotamento e publicação",
+   "goal": "o pacote aprovado é a única fonte",
+   "nodes": [
+    {
+     "label": "Empacotamento com QA humano",
+     "detail": "video:package-editorial com registro de revisão",
+     "status": "done"
+    },
+    {
+     "label": "Dispatch para o agendador",
+     "detail": "publication:dispatch",
+     "status": "done"
+    },
+    {
+     "label": "Validação do fluxo de lançamento",
+     "detail": "piloto launch-d01 e d02 validado",
+     "status": "done"
+    },
+    {
+     "label": "Publicação ainda é manual",
+     "detail": "só o manifest aprovado entra na publicação",
+     "status": "todo"
+    },
+    {
+     "label": "Ponte Social Content AI",
+     "detail": "scripts PowerShell de apply, insert e fix",
+     "status": "doing"
+    }
+   ]
+  },
+  {
+   "name": "8. Aplicativo desktop (Tauri)",
+   "goal": "dashboard sem terminal nem navegador",
+   "nodes": [
+    {
+     "label": "Runtime Node embarcado",
+     "detail": "desktop-runtime com server.js",
+     "status": "done"
+    },
+    {
+     "label": "Empacotamento NSIS e MSI",
+     "detail": "npm run desktop:build",
+     "status": "done"
+    },
+    {
+     "label": "Workspace de produção no desktop",
+     "detail": "ordem do fluxo reordenada em 17/09",
+     "status": "done"
+    },
+    {
+     "label": "Sync do runtime em upgrades",
+     "detail": "versão 1.0.1 publicada no repositório",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "9. Pendências declaradas",
+   "goal": "o que o próprio projeto registra como aberto",
+   "nodes": [
+    {
+     "label": "Integração runtime com promoavatar3",
+     "detail": "INTEGRACAO-PENDENTE.md pede etapa separada",
+     "status": "todo"
+    },
+    {
+     "label": "Configuração real do pipeline",
+     "detail": "avatar_id, voice_id, template_id e perfis técnicos",
+     "status": "todo"
+    },
+    {
+     "label": "Novo flow Método 3R no pipeline",
+     "detail": "com gate humano operacional",
+     "status": "todo"
+    },
+    {
+     "label": "Trabalho não commitado",
+     "detail": "20 arquivos modificados no render e no dashboard",
+     "status": "doing"
+    },
+    {
+     "label": "PRODUCT.md desatualizado",
+     "detail": "declara HeyGen e Agnes não implementados, mas o código existe",
+     "status": "doing"
+    }
+   ]
+  }
+ ],
+ "pageSize": "A4 portrait",
+ "printMarginMm": 6,
+ "paginas": {
+  "linhasPorPagina": [
+   1,
+   2
+  ]
+ }
+}
