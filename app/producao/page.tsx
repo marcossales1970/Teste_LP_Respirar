@@ -577,52 +577,6 @@ export default async function ProductionDashboard({
               </div>
             ) : null}
 
-            <div className="ops-card" id="publicacao">
-              <div className="ops-section-head">
-                <h2>Enviar para Social Content AI</h2>
-                <span>somente apos aprovacao final</span>
-              </div>
-              {approvedPilot ? (
-                <div className="ops-export">
-                  <p>Pacote aprovado pronto para envio ao Social Content AI. A data vem preenchida pelo calendario editorial e pode ser alterada antes do envio.</p>
-                  <code>Avatar_videos/piloto-metodo3r/producao/aprovados/manifest.json</code>
-                  <ul>
-                    <li>Item: {approvedPilot.title}</li>
-                    <li>Imagem: {approvedPilot.selectedImage}</li>
-                    <li>Video: {approvedPilot.video}</li>
-                    <li>Status: {publicationReceipt ? `${publicationReceipt.status} via ${publicationReceipt.provider}` : "aguardando envio"}</li>
-                  </ul>
-                  {publicationReceipt ? (
-                    <div className={publicationReceipt.status === "failed" ? "ops-action-bar ops-action-danger" : "ops-action-bar ops-action-success"}>
-                      <strong>{publicationReceipt.status === "failed" ? "Falha no envio ao agendador." : "Envio registrado para agendamento."}</strong>
-                      <code>{publicationReceipt.payloadPath}</code>
-                      {publicationReceipt.failureReason ? <small>{publicationReceipt.failureReason}</small> : null}
-                    </div>
-                  ) : null}
-                  <form action={sendToPublicationScheduler} className="ops-review-form">
-                    <input type="hidden" name="itemId" value={selected.id} />
-                    <div>
-                      <label htmlFor="publication-scheduled-at">Data de envio</label>
-                      <p className="ops-review-help">Ajuste a data se necessario; o seletor de calendario continua disponivel para edicao manual.</p>
-                    </div>
-                    <input id="publication-scheduled-at" name="scheduledAt" type="datetime-local" defaultValue={defaultPublicationScheduleLocalValue(selected)} required />
-                    <input name="timezone" defaultValue="America/Sao_Paulo" aria-label="Timezone" />
-                    <div className="ops-platforms" aria-label="Plataformas">
-                      <label><input type="checkbox" name="platforms" value="instagram" defaultChecked /> Instagram</label>
-                      <label><input type="checkbox" name="platforms" value="facebook" /> Facebook</label>
-                      <label><input type="checkbox" name="platforms" value="youtube_shorts" /> YouTube Shorts</label>
-                      <label><input type="checkbox" name="platforms" value="tiktok" /> TikTok</label>
-                      <label><input type="checkbox" name="platforms" value="linkedin" /> LinkedIn</label>
-                    </div>
-                    <textarea name="caption" rows={4} defaultValue={defaultPublicationCaption(approvedPilot)} placeholder="Legenda aprovada para publicacao" />
-                    <button className="ops-button" type="submit">Enviar para Social Content AI</button>
-                  </form>
-                </div>
-              ) : (
-                <p>Nenhum pacote aprovado encontrado para exportacao.</p>
-              )}
-            </div>
-
             <div className="ops-card" id="heygen">
               <div className="ops-section-head">
                 <h2>HeyGen</h2>
@@ -672,6 +626,52 @@ export default async function ProductionDashboard({
                 </ul>
               ) : null}
             </div>
+            <div className="ops-card" id="publicacao">
+              <div className="ops-section-head">
+                <h2>Enviar para Social Content AI</h2>
+                <span>somente apos aprovacao final</span>
+              </div>
+              {approvedPilot ? (
+                <div className="ops-export">
+                  <p>Pacote aprovado pronto para envio ao Social Content AI. A data vem preenchida pelo calendario editorial e pode ser alterada antes do envio.</p>
+                  <code>Avatar_videos/piloto-metodo3r/producao/aprovados/manifest.json</code>
+                  <ul>
+                    <li>Item: {approvedPilot.title}</li>
+                    <li>Imagem: {approvedPilot.selectedImage}</li>
+                    <li>Video: {approvedPilot.video}</li>
+                    <li>Status: {publicationReceipt ? `${publicationReceipt.status} via ${publicationReceipt.provider}` : "aguardando envio"}</li>
+                  </ul>
+                  {publicationReceipt ? (
+                    <div className={publicationReceipt.status === "failed" ? "ops-action-bar ops-action-danger" : "ops-action-bar ops-action-success"}>
+                      <strong>{publicationReceipt.status === "failed" ? "Falha no envio ao agendador." : "Envio registrado para agendamento."}</strong>
+                      <code>{publicationReceipt.payloadPath}</code>
+                      {publicationReceipt.failureReason ? <small>{publicationReceipt.failureReason}</small> : null}
+                    </div>
+                  ) : null}
+                  <form action={sendToPublicationScheduler} className="ops-review-form">
+                    <input type="hidden" name="itemId" value={selected.id} />
+                    <div>
+                      <label htmlFor="publication-scheduled-at">Data de envio</label>
+                      <p className="ops-review-help">Ajuste a data se necessario; o seletor de calendario continua disponivel para edicao manual.</p>
+                    </div>
+                    <input id="publication-scheduled-at" name="scheduledAt" type="datetime-local" defaultValue={defaultPublicationScheduleLocalValue(selected)} required />
+                    <input name="timezone" defaultValue="America/Sao_Paulo" aria-label="Timezone" />
+                    <div className="ops-platforms" aria-label="Plataformas">
+                      <label><input type="checkbox" name="platforms" value="instagram" defaultChecked /> Instagram</label>
+                      <label><input type="checkbox" name="platforms" value="facebook" /> Facebook</label>
+                      <label><input type="checkbox" name="platforms" value="youtube_shorts" /> YouTube Shorts</label>
+                      <label><input type="checkbox" name="platforms" value="tiktok" /> TikTok</label>
+                      <label><input type="checkbox" name="platforms" value="linkedin" /> LinkedIn</label>
+                    </div>
+                    <textarea name="caption" rows={4} defaultValue={defaultPublicationCaption(approvedPilot)} placeholder="Legenda aprovada para publicacao" />
+                    <button className="ops-button" type="submit">Enviar para Social Content AI</button>
+                  </form>
+                </div>
+              ) : (
+                <p>Nenhum pacote aprovado encontrado para exportacao.</p>
+              )}
+            </div>
+
           </section>
         ) : (
           <section className="ops-card">
