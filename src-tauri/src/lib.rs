@@ -1,18 +1,53 @@
 use std::{
     ffi::OsStr,
-    fs,
+    fs::{self, File, OpenOptions},
+    io::Write,
     net::TcpStream,
     path::Path,
     process::{Child, Command, Stdio},
     sync::Mutex,
     thread,
-    time::Duration,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 use tauri::{Manager, RunEvent};
 
 struct ServerProcess(Mutex<Option<Child>>);
 
 const RUNTIME_VERSION_FILE: &str = ".metodo3r-runtime-version";
+const SERVER_ERROR_LOG_FILE: &str = "server-errors.log";
+const MAX_SERVER_ERROR_LOG_BYTES: u64 = 5 * 1024 * 1024;
+
+fn open_server_error_log(app_data_dir: &Path) -> std::io::Result<File> {
+    let log_dir = app_data_dir.join("logs");
+    fs::create_dir_all(&log_dir)?;
+
+    let log_path = log_dir.join(SERVER_ERROR_LOG_FILE);
+    if fs::metadata(&log_path)
+        .map(|metadata| metadata.len() >= MAX_SERVER_ERROR_LOG_BYTES)
+        .unwrap_or(false)
+    {
+        let timestamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_millis();
+        let archive_path = log_dir.join(format!(
+            "server-errors-{timestamp}-{}.log",
+            std::process::id()
+        ));
+        fs::rename(&log_path, archive_path)?;
+    }
+
+    let mut log = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(log_path)?;
+    let timestamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
+    writeln!(log, "[{timestamp}] Metodo 3R server stderr capture started")?;
+    Ok(log)
+}
 
 fn copy_runtime(source: &Path, target: &Path, preserve_user_data: bool) -> std::io::Result<()> {
     fs::create_dir_all(target)?;
@@ -63,9 +98,11 @@ pub fn run() {
                 } else {
                     resource_dir.join("_up_").join("desktop-runtime")
                 };
-                let runtime_dir = app.path().app_data_dir()?.join("runtime");
+                let app_data_dir = app.path().app_data_dir()?;
+                let runtime_dir = app_data_dir.join("runtime");
 
                 sync_runtime(&bundled_runtime, &runtime_dir, env!("CARGO_PKG_VERSION"))?;
+                let server_error_log = open_server_error_log(&app_data_dir)?;
 
                 let node = runtime_dir.join(if cfg!(target_os = "windows") {
                     "node.exe"
@@ -80,7 +117,7 @@ pub fn run() {
                     .env("HOSTNAME", "127.0.0.1")
                     .stdin(Stdio::null())
                     .stdout(Stdio::null())
-                    .stderr(Stdio::null())
+                    .stderr(Stdio::from(server_error_log))
                     .spawn()?;
 
                 app.manage(ServerProcess(Mutex::new(Some(child))));
@@ -198,5 +235,24 @@ mod tests {
             fs::read_to_string(target.join(RUNTIME_VERSION_FILE)).unwrap(),
             "1.0.2"
         );
+    }
+
+    #[test]
+    fn server_error_log_is_created_under_app_data_and_appended() {
+        let directory = TestDirectory::new();
+        let log_path = directory.0.join("logs").join(SERVER_ERROR_LOG_FILE);
+
+        let mut first_run = open_server_error_log(&directory.0).unwrap();
+        writeln!(first_run, "first captured error").unwrap();
+        drop(first_run);
+
+        let mut second_run = open_server_error_log(&directory.0).unwrap();
+        writeln!(second_run, "second captured error").unwrap();
+        drop(second_run);
+
+        let contents = fs::read_to_string(log_path).unwrap();
+        assert!(contents.contains("first captured error"));
+        assert!(contents.contains("second captured error"));
+        assert_eq!(contents.matches("stderr capture started").count(), 2);
     }
 }

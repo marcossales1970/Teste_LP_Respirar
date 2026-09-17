@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Metodo 3R",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "identifier": "br.com.metodo3r.producao",
   "build": {
     "beforeDevCommand": "npm run dev",
