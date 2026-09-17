@@ -1,5 +1,8 @@
 node_modules/
 .next/
+desktop-runtime/
+src-tauri/gen/
+src-tauri/target/
 out/
 .env
 .env.local

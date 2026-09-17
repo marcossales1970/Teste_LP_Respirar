@@ -19,6 +19,27 @@ npm run typecheck
 npm run build
 ```
 
+## Aplicativo desktop
+
+O dashboard de producao tambem pode ser executado como aplicativo Windows com Tauri.
+O pacote inclui o runtime Node necessario e grava os dados operacionais na pasta de dados
+do usuario, sem exigir terminal ou navegador depois da instalacao.
+
+Durante o desenvolvimento:
+
+```bash
+npm run desktop:dev
+```
+
+Para gerar os instaladores:
+
+```bash
+npm run desktop:build
+```
+
+Os pacotes `.exe` (NSIS) e `.msi` ficam em `src-tauri/target/release/bundle/`.
+O primeiro inicio pode levar alguns segundos enquanto o runtime local e preparado.
+
 ## Configurar o Supabase
 
 1. Crie um projeto no Supabase.

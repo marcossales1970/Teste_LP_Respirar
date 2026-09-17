@@ -305,35 +305,41 @@ export default async function ProductionDashboard({
   return (
     <main className="ops-shell">
       <header className="ops-topbar">
-        <Link href="/" className="ops-brand">Metodo 3R</Link>
+        <Link href="/" className="ops-brand" aria-label="Metodo 3R - inicio">
+          <span className="ops-brand-mark" aria-hidden="true">3R</span>
+          <span>Metodo 3R<small>Estudio de conteudo</small></span>
+        </Link>
         <nav aria-label="Fluxo de producao">
-          <a href="#fila">Fila</a>
-          <a href="#context-pack">Context Pack</a>
-          <a href="#publicacao">Publicacao</a>
+          <a className="is-current" href="#fila"><span aria-hidden="true">01</span>Producao</a>
+          <a href="#context-pack"><span aria-hidden="true">02</span>Context Pack</a>
+          <a href="#roteiro"><span aria-hidden="true">03</span>Roteiro</a>
+          <a href="#publicacao"><span aria-hidden="true">04</span>Publicacao</a>
         </nav>
+        <div className="ops-system-state">
+          <span aria-hidden="true" />
+          Fluxo local ativo
+        </div>
       </header>
 
       <section className="ops-hero">
         <div>
-          <p className="ops-kicker">Dashboard de producao</p>
-          <h1>Comece pela pauta. Avance por gates.</h1>
+          <h1>Central de producao</h1>
           <p>
-            Esta tela organiza o piloto do Metodo 3R do jeito que o manual descreve:
-            calendario, base, Context Pack, promoavatar3, revisao, render, pacote aprovado e publicacao.
+            Escolha uma pauta e acompanhe cada gate ate a publicacao.
           </p>
         </div>
         <div className="ops-status-panel" aria-label="Resumo do fluxo">
-          <div><span>{calendar.items.length}</span><small>itens no calendario</small></div>
-          <div><span>{calendar.batch_size}</span><small>itens no primeiro lote</small></div>
-          <div><span>{productionTargets.length}</span><small>alvos no catalogo</small></div>
+          <div><small>Calendario</small><span>{calendar.items.length}<b> itens</b></span></div>
+          <div><small>Primeiro lote</small><span>{calendar.batch_size}<b> pautas</b></span></div>
+          <div><small>Catalogo</small><span>{productionTargets.length}<b> alvos</b></span></div>
         </div>
       </section>
 
       <section className="ops-grid" id="fila">
         <aside className="ops-queue" aria-label="Fila editorial">
           <div className="ops-section-head">
-            <h2>Fila editorial</h2>
-            <span>{calendar.campaign}</span>
+            <div><h2>Fila editorial</h2><p>Primeiro lote</p></div>
+            <span>{firstBatch.length}</span>
           </div>
           <div className="ops-list">
             {firstBatch.map((item) => {
@@ -345,9 +351,9 @@ export default async function ProductionDashboard({
                   href={`/producao?item=${item.id}`}
                   className={`ops-row${selected?.id === item.id ? " is-active" : ""}`}
                 >
-                  <span>D{item.day} / V{item.slot}</span>
+                  <span className="ops-row-index">D{String(item.day).padStart(2, "0")} · V{item.slot}</span>
                   <strong>{item.pauta}</strong>
-                  <small>{typeName(item.type)} - {statusLabel(item)}</small>
+                  <small><b>{typeName(item.type)}</b>{statusLabel(item)}</small>
                   <em className="ops-production-hint">
                     {productionModeLabel(mode)} - {modeStrategy.queueHint}
                   </em>

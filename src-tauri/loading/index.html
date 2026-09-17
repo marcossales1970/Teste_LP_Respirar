@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metodo 3R</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #192923; color: #eef4ef; font-family: "Segoe UI", sans-serif; }
+      main { display: grid; justify-items: center; gap: 18px; }
+      .mark { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; background: #dce8d8; color: #193428; font-weight: 900; }
+      p { margin: 0; color: #adbbb4; font-size: 14px; }
+      .line { width: 150px; height: 3px; overflow: hidden; border-radius: 99px; background: #30463c; }
+      .line::after { content: ""; display: block; width: 48%; height: 100%; border-radius: inherit; background: #91bca4; animation: load 1.15s ease-in-out infinite alternate; }
+      @keyframes load { to { transform: translateX(108%); } }
+      @media (prefers-reduced-motion: reduce) { .line::after { animation: none; width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark">3R</div>
+      <p>Preparando a central de producao...</p>
+      <div class="line" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

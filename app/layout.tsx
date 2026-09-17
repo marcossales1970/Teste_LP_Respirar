@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./production-desktop.css";
 
 export const metadata:Metadata={
  title:"Avaliação Respiratória Individual | Entenda sua respiração",
