@@ -27,6 +27,8 @@ export type ScriptPack = {
   pendingReviewNotes?: string[];
 };
 
+export type ScriptSceneEdit = Pick<ScriptPack["scenes"][number], "order" | "text" | "direction">;
+
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "roteiros");
 
 const portugueseCorrections: Array<[RegExp, string]> = [
@@ -144,6 +146,45 @@ export async function requestScriptChanges(filePath: string, note: string): Prom
 
   await writeFile(filePath, JSON.stringify(revisedScript, null, 2) + "\n", "utf8");
   return revisedScript;
+}
+
+export async function applyManualScriptChanges(filePath: string, edits: ScriptSceneEdit[]): Promise<ScriptPack> {
+  const script = JSON.parse(await readFile(filePath, "utf8")) as ScriptPack;
+  const revisedScript = buildManualScriptRevision(script, edits);
+
+  await writeFile(filePath, JSON.stringify(revisedScript, null, 2) + "\n", "utf8");
+  return revisedScript;
+}
+
+export function buildManualScriptRevision(script: ScriptPack, edits: ScriptSceneEdit[]): ScriptPack {
+  if (script.status === "approved") throw new Error("Um roteiro aprovado nao pode ser editado sem reabrir a revisao.");
+  if (edits.length !== script.scenes.length) throw new Error("Todas as cenas do roteiro devem ser enviadas para revisao.");
+
+  const scenes = script.scenes.map((scene) => {
+    const edit = edits.find((candidate) => candidate.order === scene.order);
+    if (!edit) throw new Error(`Cena ${scene.order} nao encontrada na revisao manual.`);
+    const text = edit.text.trim();
+    const direction = edit.direction.trim();
+    if (!text || !direction) throw new Error(`Cena ${scene.order} precisa de texto e direcao.`);
+    return { ...scene, text, direction };
+  });
+  const fullText = scenes.map((scene) => scene.text).join(" ");
+  const changed = scenes.some((scene, index) => (
+    scene.text !== script.scenes[index]?.text || scene.direction !== script.scenes[index]?.direction
+  ));
+  if (!changed) throw new Error("Edite ao menos uma cena antes de salvar uma nova revisao.");
+
+  return {
+    ...script,
+    generatedAt: new Date().toISOString(),
+    revision: (script.revision ?? 1) + 1,
+    status: "awaiting_human_review",
+    scenes,
+    fullText,
+    nextGate: "human_script_review",
+    pendingReviewNotes: [],
+    approval: undefined,
+  };
 }
 
 export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack {

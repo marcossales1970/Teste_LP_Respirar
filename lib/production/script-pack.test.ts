@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildRevisedScript, buildScriptPack, restorePortugueseAccents, type ScriptPack } from "./script-pack";
+import { buildManualScriptRevision, buildRevisedScript, buildScriptPack, restorePortugueseAccents, type ScriptPack } from "./script-pack";
 
 const baseScript: ScriptPack = {
   id: "launch-d01-v01",
@@ -71,3 +71,32 @@ test("applies accent correction feedback only when the script text changes", () 
   assert.deepEqual(revised.pendingReviewNotes, []);
 });
 
+
+test("creates a manual revision and clears pending feedback after the operator edits a scene", () => {
+  const script = {
+    ...baseScript,
+    pendingReviewNotes: ["Reduzir repeticao e encurtar o roteiro."],
+  };
+  const edits = script.scenes.map((scene) => ({
+    order: scene.order,
+    text: scene.order === 2 ? "Observe sua respiracao agora." : scene.text,
+    direction: scene.direction,
+  }));
+
+  const revised = buildManualScriptRevision(script, edits);
+
+  assert.equal(revised.revision, 2);
+  assert.equal(revised.status, "awaiting_human_review");
+  assert.equal(revised.scenes[1]?.text, "Observe sua respiracao agora.");
+  assert.equal(revised.fullText, "Eu sou Cassia Saito. Observe sua respiracao agora. O contexto importa.");
+  assert.deepEqual(revised.pendingReviewNotes, []);
+});
+
+test("rejects a manual revision that does not change the script", () => {
+  const edits = baseScript.scenes.map(({ order, text, direction }) => ({ order, text, direction }));
+
+  assert.throws(
+    () => buildManualScriptRevision(baseScript, edits),
+    /Edite ao menos uma cena/,
+  );
+});

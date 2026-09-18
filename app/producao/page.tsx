@@ -8,7 +8,7 @@ import { approveContextPack, type CalendarItem, type ContextPack, type Productio
 import { lintScriptHealth } from "../../lib/production/health-lint";
 import { updateEditorialProductionMode, updateEditorialStatus } from "../../lib/production/editorial-queue";
 import { effectiveProductionMode, productionModeSourceText, recommendedProductionModeForType } from "../../lib/production/production-mode-strategy";
-import { approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
+import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
@@ -259,6 +259,24 @@ async function requestChanges(formData: FormData) {
   await requestScriptChanges(scriptPath, note);
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&script=changes-requested`);
+}
+
+async function saveManualScriptRevision(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
+  const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
+  const edits = script.scenes.map((scene) => ({
+    order: scene.order,
+    text: String(formData.get(`sceneText-${scene.order}`) ?? ""),
+    direction: String(formData.get(`sceneDirection-${scene.order}`) ?? ""),
+  }));
+
+  await applyManualScriptChanges(scriptPath, edits);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&script=manual-revision-saved`);
 }
 
 export default async function ProductionDashboard({
@@ -566,7 +584,23 @@ export default async function ProductionDashboard({
                 ) : (
                   <>
                     {selectedScript.pendingReviewNotes?.length ? (
-                      <p className="ops-review-help">A aprovacao esta bloqueada: ha observacoes ainda nao aplicadas.</p>
+                      <form action={saveManualScriptRevision} className="ops-review-form">
+                        <input type="hidden" name="itemId" value={selected.id} />
+                        <div>
+                          <label>Editar roteiro manualmente</label>
+                          <p className="ops-review-help">A aprovacao esta bloqueada. Ajuste as cenas abaixo; ao salvar, uma nova revisao sera criada e as observacoes pendentes serao marcadas como resolvidas.</p>
+                        </div>
+                        {selectedScript.scenes.map((scene) => (
+                          <fieldset key={`edit-${scene.order}`} className="ops-scene-editor">
+                            <legend>Cena {scene.order} - {scene.purpose}</legend>
+                            <label htmlFor={`scene-text-${scene.order}`}>Texto falado</label>
+                            <textarea id={`scene-text-${scene.order}`} name={`sceneText-${scene.order}`} rows={4} defaultValue={scene.text} required />
+                            <label htmlFor={`scene-direction-${scene.order}`}>Direcao</label>
+                            <textarea id={`scene-direction-${scene.order}`} name={`sceneDirection-${scene.order}`} rows={2} defaultValue={scene.direction} required />
+                          </fieldset>
+                        ))}
+                        <button className="ops-button" type="submit">Salvar nova revisao e resolver pendencias</button>
+                      </form>
                     ) : (
                       <form action={approveScript} className="ops-action-bar">
                         <input type="hidden" name="itemId" value={selected.id} />
