@@ -1,5 +1,4 @@
 import { dispatchApprovedPublication, type PublicationPlatform } from "../lib/production/publication-dispatch";
-import { updateEditorialStatus } from "../lib/production/editorial-queue";
 
 function argValue(name: string): string | undefined {
   const index = process.argv.indexOf(name);
@@ -16,6 +15,5 @@ if (!itemId) throw new Error("Use --only <itemId>.");
 if (!scheduledAt) throw new Error("Use --scheduled-at <ISO datetime>.");
 
 const receipt = await dispatchApprovedPublication({ itemId, platforms, scheduledAt, timezone, caption });
-if (receipt.status !== "failed") await updateEditorialStatus(itemId, "scheduled");
 
 console.log(`${receipt.status} publication dispatch: ${receipt.itemId} -> ${receipt.provider}`);
