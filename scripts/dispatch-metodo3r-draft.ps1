@@ -2,12 +2,10 @@ $ErrorActionPreference = 'Stop'
 
 $endpoint = 'https://localhost:8443/api/v1/posts/imports/metodo3r/'
 $certificate = 'C:\projetos\social_content_ai\deploy\vps-local-root.crt'
-$caption = @'
-Você suspira várias vezes sem perceber? Antes de tentar corrigir, experimente apenas perceber como sua respiração está agora. Um sinal isolado não conta a história inteira — o contexto também importa.
-
-Qual situação costuma fazer você notar seus suspiros?
-'@
-$scheduledAt = '2026-09-18T18:00:00'
+$caption = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('Vm9jw6ogc3VzcGlyYSB2w6FyaWFzIHZlemVzIHNlbSBwZXJjZWJlcj8gQW50ZXMgZGUgdGVudGFyIGNvcnJpZ2lyLCBleHBlcmltZW50ZSBhcGVuYXMgcGVyY2ViZXIgY29tbyBzdWEgcmVzcGlyYcOnw6NvIGVzdMOhIGFnb3JhLiBVbSBzaW5hbCBpc29sYWRvIG7Do28gY29udGEgYSBoaXN0w7NyaWEgaW50ZWlyYSDigJQgbyBjb250ZXh0byB0YW1iw6ltIGltcG9ydGEuCgpRdWFsIHNpdHVhw6fDo28gY29zdHVtYSBmYXplciB2b2PDqiBub3RhciBzZXVzIHN1c3Bpcm9zPw=='))
+$scheduledAt = (Get-Date).Date.AddHours(18)
+if ($scheduledAt -le (Get-Date)) { $scheduledAt = $scheduledAt.AddDays(1) }
+$scheduledAt = $scheduledAt.ToString('yyyy-MM-ddTHH:mm:ss')
 $sshProcess = $null
 $secretPointer = [IntPtr]::Zero
 $secretText = $null
