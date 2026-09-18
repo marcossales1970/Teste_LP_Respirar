@@ -507,8 +507,15 @@ export default async function ProductionDashboard({
                 </div>
                 {selectedScript.reviewNotes?.length ? (
                   <div className="ops-review-history">
-                    <h3>Observacoes incorporadas</h3>
+                    <h3>Historico de observacoes</h3>
                     <ul>{selectedScript.reviewNotes.map((note, index) => <li key={`${note}-${index}`}>{note}</li>)}</ul>
+                    {selectedScript.pendingReviewNotes?.length ? (
+                      <div>
+                        <strong>Observacoes ainda nao aplicadas</strong>
+                        <ul>{selectedScript.pendingReviewNotes.map((note, index) => <li key={`${note}-pending-${index}`}>{note}</li>)}</ul>
+                        <p>O texto acima nao foi alterado para estas observacoes. A aprovacao e o envio ao HeyGen ficam bloqueados ate resolver os pedidos pendentes.</p>
+                      </div>
+                    ) : null}
                   </div>
                 ) : null}
                 <div className="ops-scenes">
@@ -558,16 +565,20 @@ export default async function ProductionDashboard({
                   </div>
                 ) : (
                   <>
-                    <form action={approveScript} className="ops-action-bar">
-                      <input type="hidden" name="itemId" value={selected.id} />
-                      <button className="ops-button" type="submit">Aprovar roteiro e executar preflight HeyGen</button>
-                      <code>producao/roteiros/{selected.id}.json</code>
-                    </form>
+                    {selectedScript.pendingReviewNotes?.length ? (
+                      <p className="ops-review-help">A aprovacao esta bloqueada: ha observacoes ainda nao aplicadas.</p>
+                    ) : (
+                      <form action={approveScript} className="ops-action-bar">
+                        <input type="hidden" name="itemId" value={selected.id} />
+                        <button className="ops-button" type="submit">Aprovar roteiro e executar preflight HeyGen</button>
+                        <code>producao/roteiros/{selected.id}.json</code>
+                      </form>
+                    )}
                     <form action={requestChanges} className="ops-review-form">
                       <input type="hidden" name="itemId" value={selected.id} />
                       <div>
                         <label htmlFor="script-note">Solicitar ajustes</label>
-                        <p className="ops-review-help">Teste agora: escreva "incluir uma explicacao mais clara para quem chegou ao perfil" e envie. O status deve mudar para "ajustes solicitados".</p>
+                        <p className="ops-review-help">O Metodo3R aplica correcoes de acentuacao e inclusao de contexto quando reconhecidas. Outras observacoes ficam pendentes e nao alteram o roteiro automaticamente.</p>
                       </div>
                       <textarea id="script-note" name="note" rows={3} placeholder="Ex.: incluir melhor a apresentacao profissional e explicar por que essa observacao importa para quem chegou ao perfil." required />
                       <button className="ops-button ops-button-secondary" type="submit">Enviar ajustes para nova versao</button>

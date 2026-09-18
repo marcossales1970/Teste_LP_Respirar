@@ -51,3 +51,23 @@ test("preserves Portuguese accents in generated scripts", () => {
   assert.equal(restorePortugueseAccents("saude, comeco, observacao, tambem"), "saúde, começo, observação, também");
 });
 
+test("keeps unsupported feedback pending without creating a false script revision", () => {
+  const note = "The script is repetitive and too long.";
+  const revised = buildRevisedScript(baseScript, note);
+
+  assert.equal(revised.revision, baseScript.revision);
+  assert.equal(revised.status, "changes_requested");
+  assert.equal(revised.fullText, baseScript.fullText);
+  assert.deepEqual(revised.pendingReviewNotes, [note]);
+  assert.deepEqual(revised.reviewNotes, [note]);
+});
+
+test("applies accent correction feedback only when the script text changes", () => {
+  const revised = buildRevisedScript(baseScript, "sem acentuacao");
+
+  assert.equal(revised.revision, baseScript.revision + 1);
+  assert.equal(revised.status, "awaiting_human_review");
+  assert.notEqual(revised.fullText, baseScript.fullText);
+  assert.deepEqual(revised.pendingReviewNotes, []);
+});
+

@@ -24,6 +24,7 @@ export type ScriptPack = {
     approvedBy: "human";
   };
   reviewNotes?: string[];
+  pendingReviewNotes?: string[];
 };
 
 const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "roteiros");
@@ -121,6 +122,7 @@ export async function writeScriptPack(pack: ContextPack): Promise<string> {
 
 export async function approveScriptPack(filePath: string): Promise<ScriptPack> {
   const script = JSON.parse(await readFile(filePath, "utf8")) as ScriptPack;
+  if (script.pendingReviewNotes?.length) throw new Error("Existem observacoes editoriais pendentes; resolva-as antes de aprovar o roteiro.");
   const approvedScript: ScriptPack = {
     ...script,
     status: "approved",
@@ -146,6 +148,7 @@ export async function requestScriptChanges(filePath: string, note: string): Prom
 
 export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack {
   const normalizedNote = note.toLocaleLowerCase();
+  const requestsAccentCorrection = normalizedNote.includes("acent") || normalizedNote.includes("ortograf");
   const requestsProfileContext = normalizedNote.includes("chegou ao perfil")
     || normalizedNote.includes("explicacao mais clara")
     || normalizedNote.includes("explicação mais clara");
@@ -155,10 +158,30 @@ export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack
     text: "Se você está chegando agora ao perfil, aqui a proposta é observar a respiração com mais clareza antes de tentar modificá-la.",
     direction: "Falar diretamente com quem acabou de conhecer o perfil, mantendo acolhimento e objetividade.",
   };
-  const scenes = requestsProfileContext && !script.scenes.some((scene) => scene.purpose === "contexto")
+  let scenes = requestsProfileContext && !script.scenes.some((scene) => scene.purpose === "contexto")
     ? [...script.scenes.slice(0, 2), contextScene, ...script.scenes.slice(2)]
     : script.scenes;
+  if (requestsAccentCorrection) {
+    scenes = scenes.map((scene) => ({
+      ...scene,
+      text: restorePortugueseAccents(scene.text),
+      direction: restorePortugueseAccents(scene.direction),
+    }));
+  }
   const orderedScenes = scenes.map((scene, index) => ({ ...scene, order: index + 1 }));
+  const fullText = orderedScenes.map((scene) => scene.text).join(" ");
+  const textChanged = fullText !== script.fullText
+    || orderedScenes.some((scene, index) => scene.direction !== script.scenes[index]?.direction);
+
+  if (!textChanged) {
+    return {
+      ...script,
+      status: "changes_requested",
+      reviewNotes: [...(script.reviewNotes ?? []), note],
+      pendingReviewNotes: [...(script.pendingReviewNotes ?? []), note],
+      approval: undefined,
+    };
+  }
 
   return {
     ...script,
@@ -166,9 +189,10 @@ export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack
     revision: (script.revision ?? 1) + 1,
     status: "awaiting_human_review",
     scenes: orderedScenes,
-    fullText: orderedScenes.map((scene) => scene.text).join(" "),
+    fullText,
     nextGate: "human_script_review",
     reviewNotes: [...(script.reviewNotes ?? []), note],
+    pendingReviewNotes: (script.pendingReviewNotes ?? []).filter((pendingNote) => pendingNote !== note),
     approval: undefined,
   };
 }
