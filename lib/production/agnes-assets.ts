@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { generateAgnesImage } from "../agnes";
 import type { ScriptPack } from "./script-pack";
+import { getBrandCatalog } from "./brand-profile";
 
 export type AgnesConfig = {
   apiKey?: string;
@@ -44,15 +45,9 @@ function referenceForScene(scriptId: string, order: number): string | undefined 
 }
 
 function sceneVisualBrief(scene: ScriptPack["scenes"][number]): string {
-  const briefs: Record<string, string> = {
-    apresentacao: "a calm Brazilian health and movement professional in a medium portrait, present and approachable, hands relaxed away from face",
-    identificacao: "an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose",
-    contexto: "a person newly arriving to a wellness profile, looking at a phone or notebook with quiet curiosity, not performing a breathing technique",
-    observacao: "a close but natural observation moment: one hand resting on upper chest or abdomen, noticing rhythm without changing it",
-    fechamento: "a calm reflective portrait with open negative space, person grounded and relaxed, suggesting context and perspective",
-  };
+  const { sceneBriefs } = getBrandCatalog().profile.visual;
 
-  return briefs[scene.purpose] ?? scene.direction;
+  return sceneBriefs[scene.purpose] ?? scene.direction;
 }
 
 export function getAgnesConfig(): AgnesConfig {

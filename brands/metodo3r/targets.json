@@ -1,0 +1,107 @@
+{
+  "brandId": "metodo3r",
+  "note": "Brief por alvo e funcao editorial. Nao e fala: e a direcao que a cena precisa realizar.",
+  "themes": [
+    {
+      "slug": "trabalho-foco",
+      "gatilhos": {
+        "alc": "Observe se a respiração muda quando você tenta manter o foco no trabalho.",
+        "aut": "Explique como foco, tensão e padrão respiratório podem ser observados sem concluir uma causa.",
+        "pro": "Mostre por que uma avaliação individual ajuda a compreender mudanças respiratórias durante o trabalho."
+      }
+    },
+    {
+      "slug": "tensao-pressao",
+      "gatilhos": {
+        "alc": "Tensão em pescoço, ombros ou tórax é um convite à observação, não um diagnóstico.",
+        "aut": "Diferencie sinal percebido, contexto de pressão e conclusão clínica.",
+        "pro": "Apresente a avaliação como forma de observar respiração, postura e contexto sem receita genérica."
+      }
+    },
+    {
+      "slug": "suspiro-ar",
+      "gatilhos": {
+        "alc": "A necessidade frequente de suspirar pode ser percebida sem presumir o motivo.",
+        "aut": "Explique por que suspirar ou buscar mais ar, isoladamente, não revela uma causa.",
+        "pro": "Conecte a percepção recorrente de suspiro a uma avaliação individual, sem diagnóstico ou promessa."
+      }
+    },
+    {
+      "slug": "movimento-exercicio",
+      "gatilhos": {
+        "alc": "Observe como a respiração e a recuperação mudam com o movimento ou exercício.",
+        "aut": "Ensine a distinguir esforço esperado de um sinal que merece investigação profissional.",
+        "pro": "Mostre como a avaliação observa resposta ao movimento e recuperação no contexto individual."
+      }
+    },
+    {
+      "slug": "nasal-oral",
+      "gatilhos": {
+        "alc": "Perceber quando o ar passa pelo nariz ou pela boca é observação, não correção automática.",
+        "aut": "Explique que via respiratória, contexto e conforto precisam ser considerados juntos.",
+        "pro": "Apresente como a via respiratória é observada numa avaliação individual."
+      }
+    },
+    {
+      "slug": "postura-movimento",
+      "gatilhos": {
+        "alc": "Postura e respiração mudam juntas durante o dia, sem que uma imagem isolada explique tudo.",
+        "aut": "Demonstre movimentos de tórax, abdômen e costelas sem inferir diagnóstico.",
+        "pro": "Explique como biomecânica e postura entram no mapa respiratório individual."
+      }
+    },
+    {
+      "slug": "sono-desacelerar",
+      "gatilhos": {
+        "alc": "Perceba o padrão respiratório ao desacelerar, sem prometer que uma técnica resolverá o sono.",
+        "aut": "Diferencie uma observação respiratória segura de uma prescrição universal para dormir.",
+        "pro": "Mostre quando compreender o padrão individual pode orientar práticas, sem prometer tratar insônia."
+      }
+    },
+    {
+      "slug": "tecnica-generica",
+      "gatilhos": {
+        "alc": "Antes de copiar uma técnica respiratória, observe o que seu corpo já está fazendo.",
+        "aut": "Explique por que observar o padrão vem antes de escolher uma técnica.",
+        "pro": "Mostre por que avaliação individual vem antes de recomendar uma prática respiratória."
+      }
+    },
+    {
+      "slug": "fala-voz",
+      "gatilhos": {
+        "alc": "Observe como fala, pausas e respiração se organizam, sem rotular o padrão.",
+        "aut": "Ensine uma observação simples da coordenação entre frase, pausa e entrada de ar.",
+        "pro": "Apresente como fala e voz podem integrar a conversa e a observação do padrão respiratório."
+      }
+    },
+    {
+      "slug": "yoga-breathwork",
+      "gatilhos": {
+        "alc": "Nem toda prática de Yoga ou Breathwork serve igualmente para toda pessoa e contexto.",
+        "aut": "Diferencie prática guiada, auto-observação e indicação individual responsável.",
+        "pro": "Conecte a experiência em Yoga e Breathwork à avaliação responsável, sem prometer efeito clínico."
+      }
+    },
+    {
+      "slug": "autopercepcao",
+      "gatilhos": {
+        "alc": "Você não precisa corrigir a respiração para começar a percebê-la.",
+        "aut": "Ensine a diferença entre perceber um padrão e atribuir a ele um diagnóstico.",
+        "pro": "Mostre como percepções da rotina ajudam a construir um mapa respiratório individual."
+      }
+    },
+    {
+      "slug": "desconforto-investigado",
+      "gatilhos": {
+        "alc": "Desconforto respiratório merece contexto e, em sinais de alerta, atendimento de saúde.",
+        "aut": "Explique limites entre conteúdo educativo, avaliação respiratória e investigação médica.",
+        "pro": "Apresente a avaliação respiratória apenas quando não houver sinal de urgência e sem substituir cuidado médico."
+      }
+    }
+  ],
+  "fechamentos": {
+    "alc": "ALCANCE - não comercial; convide apenas a observar, comentar ou compartilhar.",
+    "aut": "AUTORIDADE - educativo; convide a salvar, seguir ou fazer auto-observação leve.",
+    "pro": "PROMOCIONAL - conversão; use exatamente: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados."
+  }
+}

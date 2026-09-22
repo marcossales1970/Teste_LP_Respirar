@@ -1,0 +1,312 @@
+{
+  "id": "metodo3r",
+  "name": "Método 3R",
+  "campaign": "lancamento-metodo3r-30-dias",
+  "presenter": {
+    "name": "Cássia Saito",
+    "credentials": "profissional da saúde e do movimento, especialista em Yoga e Breathwork",
+    "introduction": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
+    "introductionOnlyInKinds": [
+      "presenter"
+    ]
+  },
+  "avatar": {
+    "activeId": "5689347f2f7d4c1cb313ea37aae2b98c",
+    "suspendedIds": [
+      "11d8e4a4a373471c89fa911e69de13b5"
+    ]
+  },
+  "voice": {
+    "provider": "heygen",
+    "envVar": "HEYGEN_DEFAULT_VOICE_ID",
+    "policy": "Sempre a voz da apresentadora. Legenda queimada no vídeo em todos os formatos, porque o feed é assistido sem som por padrão.",
+    "consentRecordedAt": null
+  },
+  "tone": {
+    "voice": "educativa, responsável, clara e sem promessas clínicas",
+    "deliveryNotes": [
+      "Falar em primeira pessoa quando fizer sentido.",
+      "Manter ritmo sereno, próximo, profissional e educativo.",
+      "Não transformar a observação em diagnóstico ou prescrição."
+    ]
+  },
+  "claims": {
+    "blockers": [
+      {
+        "code": "clinical_claim",
+        "pattern": "\\b(cura|curar|trata|tratar|tratamento|elimina|eliminar|resolve|resolver)\\b",
+        "message": "Evite promessa clínica, cura, tratamento ou resolução garantida."
+      },
+      {
+        "code": "diagnosis",
+        "pattern": "\\b(diagnostico|diagnosticar|detecta|detectar|identifica doenca|prova que voce tem)\\b",
+        "message": "O conteúdo não pode sugerir diagnóstico ou detecção de doença."
+      },
+      {
+        "code": "prescription",
+        "pattern": "\\b(deve fazer|precisa fazer|faca este exercicio|prescricao|prescrever)\\b",
+        "message": "Troque prescrição direta por convite de observação ou orientação geral."
+      },
+      {
+        "code": "urgency",
+        "pattern": "\\b(agora ou nunca|urgente|nao perca|ultimas vagas|so hoje)\\b",
+        "message": "Evite urgência artificial no conteúdo de saúde."
+      },
+      {
+        "code": "guarantee",
+        "pattern": "\\b(garantido|garantia de resultado|resultado certo|funciona para todos)\\b",
+        "message": "Remova garantia de resultado."
+      }
+    ],
+    "anchors": [
+      "\\bobservar\\b",
+      "\\bperceber\\b",
+      "\\bcontexto\\b",
+      "\\bavaliacao individual\\b",
+      "\\bprofissional\\b"
+    ]
+  },
+  "visual": {
+    "promptPrefix": "Editorial documentary health photograph for Método 3R",
+    "palette": "Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette.",
+    "globalRules": [
+      "Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image.",
+      "Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration.",
+      "Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays.",
+      "Never depict a person addressing the camera as if delivering the narration in non-presenter formats."
+    ],
+    "avoid": [
+      "text",
+      "letters",
+      "logos",
+      "watermark",
+      "anatomy diagrams",
+      "hospital drama",
+      "spiritual symbols",
+      "exaggerated distress",
+      "clinical claims"
+    ],
+    "sceneBriefs": {
+      "apresentacao": "a calm Brazilian health and movement professional in a medium portrait, present and approachable, hands relaxed away from face",
+      "gancho": "an everyday moment that interrupts the scroll: a real environment, natural gesture, no one addressing the camera",
+      "identificacao": "an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose",
+      "desenvolvimento": "a close, concrete detail of daily life where breathing shows up: desk, stairs, conversation or movement, without demonstrating a technique",
+      "contexto": "a wider environmental frame showing routine and context, the person small in the frame, calm and grounded",
+      "autoridade": "a calm professional presence in a real setting, attentive posture, no clinical or hospital imagery",
+      "observacao": "a close but natural observation moment: one hand resting on upper chest or abdomen, noticing rhythm without changing it",
+      "caminho": "a calm unhurried conversation setting, attentive listening, no clinical procedure",
+      "fechamento": "a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective"
+    },
+    "presenterDirections": {
+      "apresentacao": "Cássia em plano médio, olhar para a câmera, apresentação natural e segura, sem tom de anúncio.",
+      "identificacao": "Cássia em plano médio, olhar para a câmera, tom calmo e curioso.",
+      "observacao": "Pausa breve entre as frases; gesto discreto indicando observação, sem demonstrar técnica.",
+      "autoridade": "Cássia em plano médio, tom educativo e sereno, sem demonstração de técnica.",
+      "caminho": "Cássia em plano médio, acolhedora e objetiva, sem promessa nem urgência.",
+      "fechamento": "Encerrar com presença e naturalidade, sem promessa ou urgência.",
+      "contexto": "Cássia em plano médio, comentário breve sobre o contexto, sem concluir causa.",
+      "desenvolvimento": "Cássia em plano médio, explicação curta e concreta.",
+      "gancho": "Cássia em plano médio, abertura direta, sem tom de anúncio."
+    }
+  },
+  "structures": {
+    "alc": {
+      "presenter": [
+        {
+          "purpose": "apresentacao",
+          "source": "intro"
+        },
+        {
+          "purpose": "identificacao",
+          "source": "pauta"
+        },
+        {
+          "purpose": "observacao",
+          "source": "copy"
+        },
+        {
+          "purpose": "fechamento",
+          "source": "copy"
+        }
+      ],
+      "faceless": [
+        {
+          "purpose": "gancho",
+          "source": "pauta"
+        },
+        {
+          "purpose": "desenvolvimento",
+          "source": "copy"
+        },
+        {
+          "purpose": "contexto",
+          "source": "copy"
+        },
+        {
+          "purpose": "fechamento",
+          "source": "copy"
+        }
+      ]
+    },
+    "aut": {
+      "presenter": [
+        {
+          "purpose": "apresentacao",
+          "source": "intro"
+        },
+        {
+          "purpose": "identificacao",
+          "source": "pauta"
+        },
+        {
+          "purpose": "autoridade",
+          "source": "copy"
+        },
+        {
+          "purpose": "fechamento",
+          "source": "copy"
+        }
+      ],
+      "faceless": [
+        {
+          "purpose": "gancho",
+          "source": "pauta"
+        },
+        {
+          "purpose": "desenvolvimento",
+          "source": "copy"
+        },
+        {
+          "purpose": "autoridade",
+          "source": "copy"
+        },
+        {
+          "purpose": "fechamento",
+          "source": "copy"
+        }
+      ]
+    },
+    "pro": {
+      "presenter": [
+        {
+          "purpose": "apresentacao",
+          "source": "intro"
+        },
+        {
+          "purpose": "identificacao",
+          "source": "pauta"
+        },
+        {
+          "purpose": "caminho",
+          "source": "copy"
+        },
+        {
+          "purpose": "fechamento",
+          "source": "copy"
+        }
+      ],
+      "faceless": [
+        {
+          "purpose": "gancho",
+          "source": "pauta"
+        },
+        {
+          "purpose": "desenvolvimento",
+          "source": "copy"
+        },
+        {
+          "purpose": "caminho",
+          "source": "copy"
+        },
+        {
+          "purpose": "fechamento",
+          "source": "copy"
+        }
+      ]
+    }
+  },
+  "beatDefaults": {
+    "observacao": "Antes de tentar corrigir, experimente apenas perceber como a sua respiração está agora.",
+    "desenvolvimento": "A respiração responde ao que acontece ao redor, e não a um único fator.",
+    "contexto": "Observar o contexto é o que separa uma percepção de uma conclusão.",
+    "autoridade": "No Método 3R, a observação vem antes de qualquer conclusão.",
+    "caminho": "A avaliação olha o seu padrão, o seu contexto e a sua rotina, sem receita pronta."
+  },
+  "closings": {
+    "alc": {
+      "text": "Observe a sua respiração hoje, sem tentar mudar nada.",
+      "cta": "Observe"
+    },
+    "aut": {
+      "text": "Salve este vídeo para voltar a essa observação quando precisar.",
+      "cta": "Salve"
+    },
+    "pro": {
+      "text": "Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.",
+      "cta": "Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados."
+    }
+  },
+  "captions": {
+    "alc": {
+      "template": "{corpo}\n\n{pergunta}"
+    },
+    "aut": {
+      "template": "{corpo}\n\n{cta}"
+    },
+    "pro": {
+      "template": "{corpo}\n\n{cta}"
+    }
+  },
+  "metrics": {
+    "alc": [
+      "alcance",
+      "retenção inicial",
+      "percentual assistido",
+      "compartilhamentos",
+      "comentários relevantes",
+      "visitas ao perfil"
+    ],
+    "aut": [
+      "retenção",
+      "conclusão",
+      "salvamentos",
+      "dúvidas nos comentários",
+      "novos seguidores"
+    ],
+    "pro": [
+      "conclusão",
+      "visitas ao perfil",
+      "clique no link da bio",
+      "sessões na LP",
+      "form_start",
+      "lead enviado",
+      "custo por lead"
+    ]
+  },
+  "effortMetrics": [
+    "revisões por roteiro",
+    "renders reprovados",
+    "custo de render",
+    "tempo em cada status",
+    "tempo entre pauta e publicado"
+  ],
+  "guards": {
+    "facelessKinds": [
+      "agnes_video",
+      "agnes_animation",
+      "static_carousel"
+    ],
+    "presenterKinds": [
+      "avatar"
+    ],
+    "warnWhenTypesOnFaceless": [
+      "aut",
+      "pro"
+    ]
+  },
+  "captionQuestions": {
+    "alc": "Você já tinha reparado nisso na sua rotina?",
+    "aut": "",
+    "pro": ""
+  }
+}
