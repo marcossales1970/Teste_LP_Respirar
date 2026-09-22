@@ -1,6 +1,10 @@
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ContextPack } from "./context-pack";
+import { getBrandCatalog, structureKindFor, type SceneBeat, type StructureKind } from "./brand-profile";
+import { recommendedProductionModeForType } from "./production-mode-strategy";
+import { assertScriptQuality } from "./script-guards";
 
 export type ScriptPack = {
   id: string;
@@ -25,6 +29,17 @@ export type ScriptPack = {
   };
   reviewNotes?: string[];
   pendingReviewNotes?: string[];
+  productionMode?: string;
+  structureKind?: StructureKind;
+  caption?: string;
+  warnings?: string[];
+};
+
+/** Copy autoral por item: substitui os padroes da marca naquilo que o operador escrever. */
+export type ScriptCopyPack = {
+  pergunta?: string;
+  legenda?: string;
+  cenas?: Record<string, string>;
 };
 
 export type ScriptSceneEdit = Pick<ScriptPack["scenes"][number], "order" | "text" | "direction">;
@@ -67,33 +82,73 @@ export function ensureSentenceEnd(text: string): string {
   return /[.!?]\s*$/.test(text) ? text : `${text}.`;
 }
 
+const copyRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "copias");
+
+/** Le a copy autoral do item, quando existir. Ausencia nao e erro: cai nos padroes da marca. */
+export function readCopyPack(id: string): ScriptCopyPack | null {
+  const file = path.join(copyRoot, `${id}.json`);
+  if (!existsSync(file)) return null;
+  return JSON.parse(readFileSync(file, "utf8")) as ScriptCopyPack;
+}
+
+function resolveBeatText(pack: ContextPack, beat: SceneBeat, copy: ScriptCopyPack | null): string {
+  const { profile } = getBrandCatalog();
+  if (beat.source === "intro") return profile.presenter.introduction;
+  if (beat.source === "pauta") return ensureSentenceEnd(restorePortugueseAccents(pack.pauta));
+  const autoral = copy?.cenas?.[beat.purpose];
+  if (autoral) return ensureSentenceEnd(restorePortugueseAccents(autoral));
+  if (beat.purpose === "fechamento") return profile.closings[pack.type].text;
+  const padrao = profile.beatDefaults[beat.purpose];
+  if (!padrao) throw new Error(`Cena ${beat.purpose} sem fala autoral e sem padrao definido em brands/${profile.id}/profile.json.`);
+  return ensureSentenceEnd(restorePortugueseAccents(padrao));
+}
+
+function resolveDirection(beat: SceneBeat, kind: StructureKind): string {
+  const { visual } = getBrandCatalog().profile;
+  if (kind === "presenter") return visual.presenterDirections[beat.purpose] ?? visual.sceneBriefs[beat.purpose] ?? "";
+  return `Visual Agnes: ${visual.sceneBriefs[beat.purpose]}. Nenhuma pessoa fala para a camera.`;
+}
+
+/** Monta a legenda do post a partir do texto falado e da politica de CTA da marca. */
+export function buildCaption(pack: ContextPack, fullText: string, copy: ScriptCopyPack | null): string {
+  const { profile } = getBrandCatalog();
+  const pauta = pack.pauta.trim();
+  const pautaJaNoCorpo = fullText.includes(pauta);
+  const pergunta = copy?.pergunta?.trim()
+    || profile.captionQuestions[pack.type]
+    || (pauta.endsWith("?") && !pautaJaNoCorpo ? pauta : "");
+  return profile.captions[pack.type].template
+    .replace("{corpo}", copy?.legenda?.trim() || fullText)
+    .replace("{pergunta}", pergunta)
+    .replace("{cta}", profile.closings[pack.type].cta)
+    .trim();
+}
+
 export function buildScriptPack(pack: ContextPack): ScriptPack {
-  const scenes = [
-    {
-      order: 1,
-      purpose: "apresentacao",
-      text: "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
-      direction: "Cássia em plano médio, olhar para a camera, apresentação natural e segura, sem tom de anúncio.",
-    },
-    {
-      order: 2,
-      purpose: "identificacao",
-      text: ensureSentenceEnd(restorePortugueseAccents(pack.pauta)),
-      direction: "Cássia em plano médio, olhar para a camera, tom calmo e curioso.",
-    },
-    {
-      order: 3,
-      purpose: "observacao",
-      text: "Antes de tentar corrigir, experimente apenas perceber como ela está agora.",
-      direction: "Pausa breve entre as frases; gesto discreto indicando observação, sem demonstrar técnica.",
-    },
-    {
-      order: 4,
-      purpose: "fechamento",
-      text: "Um sinal isolado não conta a história inteira. O contexto também importa.",
-      direction: "Encerrar com presença e naturalidade, sem promessa ou urgência.",
-    },
-  ];
+  const { profile } = getBrandCatalog();
+  const productionMode = pack.production_mode ?? recommendedProductionModeForType(pack.type).mode;
+  const kind = structureKindFor(productionMode);
+  const beats = profile.structures[pack.type][kind];
+  if (!beats?.length) throw new Error(`Sem estrutura de cenas para ${pack.type} no formato ${kind}.`);
+
+  const copy = readCopyPack(pack.id);
+  const scenes = beats.map((beat, index) => ({
+    order: index + 1,
+    purpose: beat.purpose,
+    text: resolveBeatText(pack, beat, copy),
+    direction: resolveDirection(beat, kind),
+  }));
+
+  const warnings = assertScriptQuality({
+    profile,
+    type: pack.type,
+    kind,
+    productionMode,
+    pauta: pack.pauta,
+    scenes,
+  }).map((issue) => issue.message);
+
+  const fullText = scenes.map((scene) => ensureSentenceEnd(scene.text)).join(" ");
 
   return {
     id: pack.id,
@@ -104,17 +159,17 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
     type: pack.type,
     target: pack.target,
     avatarId: pack.avatarId,
+    productionMode,
+    structureKind: kind,
     durationSeconds: { min: 25, max: 40 },
     scenes,
-    fullText: scenes.map((scene) => ensureSentenceEnd(scene.text)).join(" "),
+    fullText,
+    caption: buildCaption(pack, fullText, copy),
     cta: pack.cta,
-    deliveryNotes: [
-      "Falar em primeira pessoa quando fizer sentido.",
-      "Manter ritmo sereno, próximo, profissional e educativo.",
-      "Não transformar a observação em diagnóstico ou prescrição.",
-    ],
+    deliveryNotes: profile.tone.deliveryNotes,
     prohibited: pack.proibido,
     nextGate: "human_script_review",
+    warnings,
   };
 }
 

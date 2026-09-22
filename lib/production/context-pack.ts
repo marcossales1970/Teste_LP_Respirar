@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getProductionTarget, selectRotatedAvatar, type EditorialFunction } from "./target-catalog";
+import { recommendedProductionModeForType } from "./production-mode-strategy";
 
 export type ProductionMode = "avatar" | "agnes_video" | "agnes_animation" | "static_carousel";
 export type ProductionModeSource = "auto" | "manual";
@@ -30,6 +31,10 @@ export type CalendarItem = {
 export type ContextPack = {
   id: string;
   generatedAt: string;
+  brandId: string;
+  production_mode: ProductionMode;
+  day: number;
+  slot: number;
   target: string;
   type: CalendarItem["type"];
   phase: string;
@@ -74,6 +79,10 @@ export function buildContextPack(item: CalendarItem, itemIndex = 0): ContextPack
   return {
     id: item.id,
     generatedAt: new Date().toISOString(),
+    brandId: process.env.BRAND_ID?.trim() || "metodo3r",
+    production_mode: item.production_mode ?? recommendedProductionModeForType(item.type).mode,
+    day: item.day,
+    slot: item.slot,
     target: item.target,
     type: item.type,
     phase: item.phase,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildManualScriptRevision, buildRevisedScript, buildScriptPack, restorePortugueseAccents, type ScriptPack } from "./script-pack";
+import { buildCaption, buildManualScriptRevision, buildRevisedScript, buildScriptPack, restorePortugueseAccents, type ScriptPack } from "./script-pack";
 
 const baseScript: ScriptPack = {
   id: "launch-d01-v01",
@@ -113,6 +113,72 @@ test("closes the spoken sentence when the pauta has no terminal punctuation", ()
   } as never;
   const script = buildScriptPack(pack);
 
-  assert.equal(script.scenes[1]?.text, "Um suspiro isolado não conta a história inteira.");
-  assert.match(script.fullText, /inteira\. Antes de tentar corrigir/);
+  assert.equal(script.scenes[0]?.purpose, "gancho");
+  assert.equal(script.scenes[0]?.text, "Um suspiro isolado não conta a história inteira.");
+  assert.match(script.fullText, /inteira\. /, "a pauta precisa de ponto antes da proxima cena");
+});
+
+test("faceless formats never introduce the presenter", () => {
+  const pack = {
+    id: "faceless-test", type: "alc", target: "suspiro-ar-alc", avatarId: "avatar-1",
+    pauta: "Um suspiro isolado não conta a história inteira", cta: "Observe", proibido: [],
+    production_mode: "agnes_video",
+  } as never;
+  const script = buildScriptPack(pack);
+
+  assert.equal(script.structureKind, "faceless");
+  assert.ok(!script.fullText.includes("Cássia"), "texto falado não pode se apresentar como Cássia");
+  assert.ok(script.scenes.every((scene) => scene.purpose !== "apresentacao"));
+  assert.match(script.scenes[0]?.direction ?? "", /Visual Agnes/);
+});
+
+test("presenter formats open with the brand introduction", () => {
+  const pack = {
+    id: "presenter-test", type: "aut", target: "suspiro-ar-aut", avatarId: "avatar-1",
+    pauta: "Um suspiro isolado não conta a história inteira", cta: "Salve", proibido: [],
+    production_mode: "avatar",
+  } as never;
+  const script = buildScriptPack(pack);
+
+  assert.equal(script.structureKind, "presenter");
+  assert.equal(script.scenes[0]?.purpose, "apresentacao");
+  assert.match(script.fullText, /Eu sou Cássia Saito/);
+});
+
+test("each editorial function closes with its own call to action", () => {
+  const base = { id: "cta-test", target: "suspiro-ar-alc", avatarId: "avatar-1", proibido: [], production_mode: "avatar" };
+  const pauta = "Um suspiro isolado não conta a história inteira";
+
+  const alc = buildScriptPack({ ...base, type: "alc", pauta, cta: "Observe" } as never);
+  const pro = buildScriptPack({ ...base, type: "pro", pauta, cta: "link na bio" } as never);
+
+  assert.match(alc.caption ?? "", /Observe a sua respiração hoje/);
+  assert.match(pro.caption ?? "", /link na bio/);
+});
+
+test("authored copy overrides the brand defaults for the item", () => {
+  const pack = {
+    id: "copy-test", type: "alc", target: "suspiro-ar-alc", avatarId: "avatar-1",
+    pauta: "Um suspiro isolado não conta a história inteira", cta: "Observe", proibido: [],
+    production_mode: "agnes_video",
+  } as never;
+  const caption = buildCaption(pack, "texto falado", {
+    pergunta: "Quando você percebe os seus suspiros?",
+    cenas: { desenvolvimento: "O suspiro aparece quando a demanda muda." },
+  });
+
+  assert.match(caption, /Quando você percebe os seus suspiros\?/);
+  assert.match(caption, /texto falado/);
+});
+
+test("never repeats the pauta as the caption question", () => {
+  const pack = {
+    id: "caption-repeat", type: "alc", target: "suspiro-ar-alc", avatarId: "avatar-1",
+    pauta: "Por onde você está respirando agora?", cta: "Observe", proibido: [],
+    production_mode: "agnes_video",
+  } as never;
+  const caption = buildScriptPack(pack).caption ?? "";
+
+  assert.equal(caption.split("Por onde você está respirando agora?").length - 1, 1);
+  assert.match(caption, /Você já tinha reparado nisso na sua rotina\?/);
 });
