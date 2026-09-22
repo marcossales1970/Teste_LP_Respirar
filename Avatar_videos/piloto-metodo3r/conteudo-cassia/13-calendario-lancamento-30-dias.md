@@ -1,4 +1,4 @@
-# Calendario de Lancamento - Metodo 3R
+# Calendário de Lançamento - Método 3R
 
 ## Metadados
 
@@ -11,11 +11,11 @@ status: INITIAL_LAUNCH_QUEUE
 base_version: 1.0
 calendar_version: 1.0
 
-## Regras de execucao
+## Regras de execução
 
-Fila oficial. PRO aponta para link na bio -> LP -> formulario. ALC nao vende. AUT ensina. Human gate obrigatorio.
+Fila oficial. PRO aponta para link na bio -> LP -> formulário. ALC não vende. AUT ensina. Human gate obrigatório.
 
-### Dia 1 - Video 1
+### Dia 1 - Vídeo 1
 
 id: launch-d01-v01
 day: 1
@@ -24,9 +24,9 @@ phase: descoberta
 target: autopercepcao-alc
 type: alc
 publico: autopercepcao
-pauta: Voce ja observou sua respiracao sem tentar muda-la?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Você já observou sua respiração sem tentar mudá-la?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -37,15 +37,15 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 1 - Video 2
+### Dia 1 - Vídeo 2
 
 id: launch-d01-v02
 day: 1
@@ -54,9 +54,9 @@ phase: descoberta
 target: suspiro-ar-alc
 type: alc
 publico: suspiro-ar
-pauta: Voce suspira varias vezes sem perceber?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Você suspira várias vezes sem perceber?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -68,15 +68,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 2 - Video 1
+### Dia 2 - Vídeo 1
 
 id: launch-d02-v01
 day: 2
@@ -85,9 +85,9 @@ phase: descoberta
 target: trabalho-foco-alc
 type: alc
 publico: trabalho-foco
-pauta: Voce prende a respiracao quando se concentra?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Você prende a respiração quando se concentra?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -98,15 +98,15 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 2 - Video 2
+### Dia 2 - Vídeo 2
 
 id: launch-d02-v02
 day: 2
@@ -115,9 +115,9 @@ phase: descoberta
 target: tecnica-generica-aut
 type: aut
 publico: tecnica-generica
-pauta: Tecnica respiratoria e avaliacao nao sao a mesma coisa
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Técnica respiratória e avaliação não são a mesma coisa
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -129,15 +129,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 3 - Video 1
+### Dia 3 - Vídeo 1
 
 id: launch-d03-v01
 day: 3
@@ -146,9 +146,9 @@ phase: descoberta
 target: nasal-oral-alc
 type: alc
 publico: nasal-oral
-pauta: Por onde voce esta respirando agora?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Por onde você está respirando agora?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -160,15 +160,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 3 - Video 2
+### Dia 3 - Vídeo 2
 
 id: launch-d03-v02
 day: 3
@@ -177,9 +177,9 @@ phase: descoberta
 target: postura-movimento-alc
 type: alc
 publico: postura-movimento
-pauta: Seus ombros sobem quando voce respira?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Seus ombros sobem quando você respira?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -191,15 +191,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 4 - Video 1
+### Dia 4 - Vídeo 1
 
 id: launch-d04-v01
 day: 4
@@ -208,9 +208,9 @@ phase: descoberta
 target: suspiro-ar-aut
 type: aut
 publico: suspiro-ar
-pauta: Um suspiro isolado nao conta a historia inteira
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Um suspiro isolado não conta a história inteira
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -222,15 +222,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 4 - Video 2
+### Dia 4 - Vídeo 2
 
 id: launch-d04-v02
 day: 4
@@ -239,9 +239,9 @@ phase: descoberta
 target: movimento-exercicio-alc
 type: alc
 publico: movimento-exercicio
-pauta: O que acontece com sua respiracao quando comeca a caminhar?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: O que acontece com sua respiração quando começa a caminhar?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -253,15 +253,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 5 - Video 1
+### Dia 5 - Vídeo 1
 
 id: launch-d05-v01
 day: 5
@@ -270,9 +270,9 @@ phase: descoberta
 target: tecnica-generica-alc
 type: alc
 publico: tecnica-generica
-pauta: Respirar mais fundo nem sempre e o primeiro passo
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Respirar mais fundo nem sempre é o primeiro passo
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -284,15 +284,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 5 - Video 2
+### Dia 5 - Vídeo 2
 
 id: launch-d05-v02
 day: 5
@@ -301,9 +301,9 @@ phase: descoberta
 target: nasal-oral-aut
 type: aut
 publico: nasal-oral
-pauta: Via respiratoria e informacao, nao diagnostico
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Via respiratória é informação, não diagnóstico
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -315,15 +315,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 6 - Video 1
+### Dia 6 - Vídeo 1
 
 id: launch-d06-v01
 day: 6
@@ -332,9 +332,9 @@ phase: descoberta
 target: trabalho-foco-alc
 type: alc
 publico: trabalho-foco
-pauta: O que muda na sua respiracao durante uma reuniao longa?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: O que muda na sua respiração durante uma reunião longa?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -345,15 +345,15 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 6 - Video 2
+### Dia 6 - Vídeo 2
 
 id: launch-d06-v02
 day: 6
@@ -362,9 +362,9 @@ phase: descoberta
 target: postura-movimento-alc
 type: alc
 publico: postura-movimento
-pauta: Onde o seu corpo se movimenta quando voce respira?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Onde o seu corpo se movimenta quando você respira?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -376,15 +376,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 7 - Video 1
+### Dia 7 - Vídeo 1
 
 id: launch-d07-v01
 day: 7
@@ -393,9 +393,9 @@ phase: descoberta
 target: movimento-exercicio-aut
 type: aut
 publico: movimento-exercicio
-pauta: Respiracao em repouso e em movimento sao situacoes diferentes
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Respiração em repouso e em movimento são situações diferentes
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -407,15 +407,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 7 - Video 2
+### Dia 7 - Vídeo 2
 
 id: launch-d07-v02
 day: 7
@@ -424,9 +424,9 @@ phase: descoberta
 target: nasal-oral-alc
 type: alc
 publico: nasal-oral
-pauta: Voce respira da mesma forma em repouso e em movimento?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Você respira da mesma forma em repouso e em movimento?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -438,15 +438,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 8 - Video 1
+### Dia 8 - Vídeo 1
 
 id: launch-d08-v01
 day: 8
@@ -455,9 +455,9 @@ phase: descoberta
 target: suspiro-ar-alc
 type: alc
 publico: suspiro-ar
-pauta: Em quais situacoes aparece vontade de puxar mais ar?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Em quais situações aparece vontade de puxar mais ar?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -469,15 +469,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 8 - Video 2
+### Dia 8 - Vídeo 2
 
 id: launch-d08-v02
 day: 8
@@ -486,9 +486,9 @@ phase: descoberta
 target: postura-movimento-aut
 type: aut
 publico: postura-movimento
-pauta: Respirar tambem e movimento
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Respirar também é movimento
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -500,15 +500,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 9 - Video 1
+### Dia 9 - Vídeo 1
 
 id: launch-d09-v01
 day: 9
@@ -517,9 +517,9 @@ phase: descoberta
 target: tecnica-generica-alc
 type: alc
 publico: tecnica-generica
-pauta: Uma tecnica que funciona para alguem precisa funcionar para voce?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Uma técnica que funciona para alguém precisa funcionar para você?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -531,15 +531,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 9 - Video 2
+### Dia 9 - Vídeo 2
 
 id: launch-d09-v02
 day: 9
@@ -548,9 +548,9 @@ phase: descoberta
 target: trabalho-foco-aut
 type: aut
 publico: trabalho-foco
-pauta: Por que observar a respiracao em contexto e diferente de observar parado
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que observar a respiração em contexto é diferente de observar parado
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -561,15 +561,15 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 10 - Video 1
+### Dia 10 - Vídeo 1
 
 id: launch-d10-v01
 day: 10
@@ -578,9 +578,9 @@ phase: descoberta
 target: movimento-exercicio-alc
 type: alc
 publico: movimento-exercicio
-pauta: O que observar quando a respiracao muda numa escada?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: O que observar quando a respiração muda numa escada?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -592,15 +592,15 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 10 - Video 2
+### Dia 10 - Vídeo 2
 
 id: launch-d10-v02
 day: 10
@@ -609,9 +609,9 @@ phase: descoberta
 target: autopercepcao-aut
 type: aut
 publico: autopercepcao
-pauta: Observar nao significa procurar um problema
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Observar não significa procurar um problema
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -622,26 +622,26 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 11 - Video 1
+### Dia 11 - Vídeo 1
 
 id: launch-d11-v01
 day: 11
 slot: 1
-phase: compreensao
+phase: compreensão
 target: postura-movimento-alc
 type: alc
 publico: postura-movimento
-pauta: Peito, costelas e abdomen participam da respiracao de formas diferentes
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Peito, costelas e abdômen participam da respiração de formas diferentes
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -653,26 +653,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 11 - Video 2
+### Dia 11 - Vídeo 2
 
 id: launch-d11-v02
 day: 11
 slot: 2
-phase: compreensao
+phase: compreensão
 target: postura-movimento-aut
 type: aut
 publico: postura-movimento
-pauta: Por que postura sozinha nao explica uma respiracao
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que postura sozinha não explica uma respiração
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -684,26 +684,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 12 - Video 1
+### Dia 12 - Vídeo 1
 
 id: launch-d12-v01
 day: 12
 slot: 1
-phase: compreensao
+phase: compreensão
 target: tecnica-generica-aut
 type: aut
 publico: tecnica-generica
-pauta: Por que contexto deve vir antes da escolha de uma tecnica
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que contexto deve vir antes da escolha de uma técnica
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -715,27 +715,27 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 12 - Video 2
+### Dia 12 - Vídeo 2
 
 id: launch-d12-v02
 day: 12
 slot: 2
-phase: compreensao
+phase: compreensão
 target: tecnica-generica-pro
 type: pro
 publico: tecnica-generica
-pauta: Por que o Metodo 3R nao comeca por uma receita pronta
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Por que o Método 3R não começa por uma receita pronta
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -747,26 +747,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 13 - Video 1
+### Dia 13 - Vídeo 1
 
 id: launch-d13-v01
 day: 13
 slot: 1
-phase: compreensao
+phase: compreensão
 target: movimento-exercicio-alc
 type: alc
 publico: movimento-exercicio
-pauta: Como sua respiracao se reorganiza depois do esforco?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Como sua respiração se reorganiza depois do esforço?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -778,26 +778,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 13 - Video 2
+### Dia 13 - Vídeo 2
 
 id: launch-d13-v02
 day: 13
 slot: 2
-phase: compreensao
+phase: compreensão
 target: movimento-exercicio-aut
 type: aut
 publico: movimento-exercicio
-pauta: A demanda do corpo muda e a respiracao acompanha o contexto
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: A demanda do corpo muda e a respiração acompanha o contexto
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -809,26 +809,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 14 - Video 1
+### Dia 14 - Vídeo 1
 
 id: launch-d14-v01
 day: 14
 slot: 1
-phase: compreensao
+phase: compreensão
 target: tensao-pressao-aut
 type: aut
 publico: tensao-pressao
-pauta: Respiracao e estado corporal nao funcionam isoladamente
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Respiração e estado corporal não funcionam isoladamente
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -839,27 +839,27 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 14 - Video 2
+### Dia 14 - Vídeo 2
 
 id: launch-d14-v02
 day: 14
 slot: 2
-phase: compreensao
+phase: compreensão
 target: suspiro-ar-pro
 type: pro
 publico: suspiro-ar
-pauta: Como o suspiro entra numa avaliacao individual
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Como o suspiro entra numa avaliação individual
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -871,26 +871,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 15 - Video 1
+### Dia 15 - Vídeo 1
 
 id: launch-d15-v01
 day: 15
 slot: 1
-phase: compreensao
+phase: compreensão
 target: trabalho-foco-alc
 type: alc
 publico: trabalho-foco
-pauta: O que observar apos muitas horas no computador
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: O que observar após muitas horas no computador
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -901,26 +901,26 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 15 - Video 2
+### Dia 15 - Vídeo 2
 
 id: launch-d15-v02
 day: 15
 slot: 2
-phase: compreensao
+phase: compreensão
 target: trabalho-foco-aut
 type: aut
 publico: trabalho-foco
-pauta: Por que tarefa, postura e respiracao precisam ser compreendidas juntas
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que tarefa, postura e respiração precisam ser compreendidas juntas
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -931,26 +931,26 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 16 - Video 1
+### Dia 16 - Vídeo 1
 
 id: launch-d16-v01
 day: 16
 slot: 1
-phase: compreensao
+phase: compreensão
 target: tensao-pressao-alc
 type: alc
 publico: tensao-pressao
-pauta: Sua respiracao muda quando a pressao aumenta?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Sua respiração muda quando a pressão aumenta?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -961,27 +961,27 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 16 - Video 2
+### Dia 16 - Vídeo 2
 
 id: launch-d16-v02
 day: 16
 slot: 2
-phase: compreensao
+phase: compreensão
 target: postura-movimento-pro
 type: pro
 publico: postura-movimento
-pauta: Como o movimento do corpo entra na avaliacao
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Como o movimento do corpo entra na avaliação
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -993,26 +993,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 17 - Video 1
+### Dia 17 - Vídeo 1
 
 id: launch-d17-v01
 day: 17
 slot: 1
-phase: compreensao
+phase: compreensão
 target: fala-voz-aut
 type: aut
 publico: fala-voz
-pauta: Fala e respiracao precisam dividir o mesmo tempo
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Fala e respiração precisam dividir o mesmo tempo
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1024,26 +1024,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 17 - Video 2
+### Dia 17 - Vídeo 2
 
 id: launch-d17-v02
 day: 17
 slot: 2
-phase: compreensao
+phase: compreensão
 target: nasal-oral-aut
 type: aut
 publico: nasal-oral
-pauta: Por que importa saber quando a via respiratoria muda
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que importa saber quando a via respiratória muda
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1055,26 +1055,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 18 - Video 1
+### Dia 18 - Vídeo 1
 
 id: launch-d18-v01
 day: 18
 slot: 1
-phase: compreensao
+phase: compreensão
 target: yoga-breathwork-alc
 type: alc
 publico: yoga-breathwork
-pauta: Voce pratica respiracao, mas como respira fora da pratica?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Você pratica respiração, mas como respira fora da prática?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -1085,27 +1085,27 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 18 - Video 2
+### Dia 18 - Vídeo 2
 
 id: launch-d18-v02
 day: 18
 slot: 2
-phase: compreensao
+phase: compreensão
 target: nasal-oral-pro
 type: pro
 publico: nasal-oral
-pauta: Como a via respiratoria entra na avaliacao individual
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Como a via respiratória entra na avaliação individual
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1117,26 +1117,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 19 - Video 1
+### Dia 19 - Vídeo 1
 
 id: launch-d19-v01
 day: 19
 slot: 1
-phase: compreensao
+phase: compreensão
 target: sono-desacelerar-alc
 type: alc
 publico: sono-desacelerar
-pauta: Sua respiracao parece diferente quando o dia desacelera?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Sua respiração parece diferente quando o dia desacelera?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -1147,26 +1147,26 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 19 - Video 2
+### Dia 19 - Vídeo 2
 
 id: launch-d19-v02
 day: 19
 slot: 2
-phase: compreensao
+phase: compreensão
 target: desconforto-investigado-aut
 type: aut
 publico: desconforto-investigado
-pauta: Uma avaliacao responsavel precisa reconhecer seus proprios limites
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Uma avaliação responsável precisa reconhecer seus próprios limites
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1178,26 +1178,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 20 - Video 1
+### Dia 20 - Vídeo 1
 
 id: launch-d20-v01
 day: 20
 slot: 1
-phase: compreensao
+phase: compreensão
 target: fala-voz-alc
 type: alc
 publico: fala-voz
-pauta: Voce percebe sua respiracao enquanto fala?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Você percebe sua respiração enquanto fala?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -1209,27 +1209,27 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 20 - Video 2
+### Dia 20 - Vídeo 2
 
 id: launch-d20-v02
 day: 20
 slot: 2
-phase: compreensao
+phase: compreensão
 target: trabalho-foco-pro
 type: pro
 publico: trabalho-foco
-pauta: Como a rotina profissional entra na avaliacao respiratoria
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Como a rotina profissional entra na avaliação respiratória
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1240,26 +1240,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 21 - Video 1
+### Dia 21 - Vídeo 1
 
 id: launch-d21-v01
 day: 21
 slot: 1
-phase: conversao
+phase: conversão
 target: yoga-breathwork-aut
 type: aut
 publico: yoga-breathwork
-pauta: Tecnica deliberada e padrao respiratorio espontaneo sao coisas diferentes
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Técnica deliberada e padrão respiratório espontâneo são coisas diferentes
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1270,27 +1270,27 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 21 - Video 2
+### Dia 21 - Vídeo 2
 
 id: launch-d21-v02
 day: 21
 slot: 2
-phase: conversao
+phase: conversão
 target: yoga-breathwork-pro
 type: pro
 publico: yoga-breathwork
-pauta: Por que conhecer varias tecnicas nao substitui compreender seu padrao
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Por que conhecer várias técnicas não substitui compreender seu padrão
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1301,26 +1301,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 22 - Video 1
+### Dia 22 - Vídeo 1
 
 id: launch-d22-v01
 day: 22
 slot: 1
-phase: conversao
+phase: conversão
 target: suspiro-ar-alc
 type: alc
 publico: suspiro-ar
-pauta: Suspiro depois de foco ou reuniao: por que observar o contexto
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Suspiro depois de foco ou reunião: por que observar o contexto
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -1332,27 +1332,27 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 22 - Video 2
+### Dia 22 - Vídeo 2
 
 id: launch-d22-v02
 day: 22
 slot: 2
-phase: conversao
+phase: conversão
 target: movimento-exercicio-pro
 type: pro
 publico: movimento-exercicio
-pauta: Como movimento pode fazer parte de uma avaliacao individual
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Como movimento pode fazer parte de uma avaliação individual
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1364,26 +1364,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 23 - Video 1
+### Dia 23 - Vídeo 1
 
 id: launch-d23-v01
 day: 23
 slot: 1
-phase: conversao
+phase: conversão
 target: fala-voz-aut
 type: aut
 publico: fala-voz
-pauta: Por que falar altera a organizacao temporal da respiracao
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que falar altera a organização temporal da respiração
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1395,27 +1395,27 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 23 - Video 2
+### Dia 23 - Vídeo 2
 
 id: launch-d23-v02
 day: 23
 slot: 2
-phase: conversao
+phase: conversão
 target: fala-voz-pro
 type: pro
 publico: fala-voz
-pauta: Por que quem usa muito a voz tambem deve explicar sua rotina
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Por que quem usa muito a voz também deve explicar sua rotina
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1427,26 +1427,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 24 - Video 1
+### Dia 24 - Vídeo 1
 
 id: launch-d24-v01
 day: 24
 slot: 1
-phase: conversao
+phase: conversão
 target: sono-desacelerar-aut
 type: aut
 publico: sono-desacelerar
-pauta: O padrao respiratorio nao precisa ficar identico o dia inteiro
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: O padrão respiratório não precisa ficar idêntico o dia inteiro
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1457,27 +1457,27 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 24 - Video 2
+### Dia 24 - Vídeo 2
 
 id: launch-d24-v02
 day: 24
 slot: 2
-phase: conversao
+phase: conversão
 target: sono-desacelerar-pro
 type: pro
 publico: sono-desacelerar
 pauta: Por que perguntas sobre descanso fazem parte da conversa inicial
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1488,26 +1488,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 25 - Video 1
+### Dia 25 - Vídeo 1
 
 id: launch-d25-v01
 day: 25
 slot: 1
-phase: conversao
+phase: conversão
 target: tecnica-generica-alc
 type: alc
 publico: tecnica-generica
-pauta: Copiar um exercicio respiratorio da internet: qual informacao esta faltando?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Copiar um exercício respiratório da internet: qual informação está faltando?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -1519,26 +1519,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 25 - Video 2
+### Dia 25 - Vídeo 2
 
 id: launch-d25-v02
 day: 25
 slot: 2
-phase: conversao
+phase: conversão
 target: autopercepcao-aut
 type: aut
 publico: autopercepcao
-pauta: Por que perceber variacao nao significa encontrar uma alteracao
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que perceber variação não significa encontrar uma alteração
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1549,27 +1549,27 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 26 - Video 1
+### Dia 26 - Vídeo 1
 
 id: launch-d26-v01
 day: 26
 slot: 1
-phase: conversao
+phase: conversão
 target: autopercepcao-pro
 type: pro
 publico: autopercepcao
-pauta: Voce precisa ter uma queixa para conhecer seu padrao respiratorio?
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Você precisa ter uma queixa para conhecer seu padrão respiratório?
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1580,27 +1580,27 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 26 - Video 2
+### Dia 26 - Vídeo 2
 
 id: launch-d26-v02
 day: 26
 slot: 2
-phase: conversao
+phase: conversão
 target: nasal-oral-pro
 type: pro
 publico: nasal-oral
 pauta: O que acontece depois de observar nariz ou boca
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1612,26 +1612,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 27 - Video 1
+### Dia 27 - Vídeo 1
 
 id: launch-d27-v01
 day: 27
 slot: 1
-phase: conversao
+phase: conversão
 target: nasal-oral-alc
 type: alc
 publico: nasal-oral
-pauta: Em quais momentos voce percebe que comeca a respirar pela boca?
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Em quais momentos você percebe que começa a respirar pela boca?
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -1643,26 +1643,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 27 - Video 2
+### Dia 27 - Vídeo 2
 
 id: launch-d27-v02
 day: 27
 slot: 2
-phase: conversao
+phase: conversão
 target: tensao-pressao-aut
 type: aut
 publico: tensao-pressao
-pauta: Por que evitar explicacoes de causa unica em respiracao
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Por que evitar explicações de causa única em respiração
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1673,26 +1673,26 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 28 - Video 1
+### Dia 28 - Vídeo 1
 
 id: launch-d28-v01
 day: 28
 slot: 1
-phase: conversao
+phase: conversão
 target: desconforto-investigado-aut
 type: aut
 publico: desconforto-investigado
-pauta: Nem todo desconforto respiratorio deve ser interpretado pela forma de respirar
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: Nem todo desconforto respiratório deve ser interpretado pela forma de respirar
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1704,27 +1704,27 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 28 - Video 2
+### Dia 28 - Vídeo 2
 
 id: launch-d28-v02
 day: 28
 slot: 2
-phase: conversao
+phase: conversão
 target: tensao-pressao-pro
 type: pro
 publico: tensao-pressao
-pauta: Por que a avaliacao pergunta em quais situacoes sua respiracao muda
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Por que a avaliação pergunta em quais situações sua respiração muda
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1735,26 +1735,26 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 29 - Video 1
+### Dia 29 - Vídeo 1
 
 id: launch-d29-v01
 day: 29
 slot: 1
-phase: conversao
+phase: conversão
 target: desconforto-investigado-alc
 type: alc
 publico: desconforto-investigado
-pauta: Nem todo desconforto respiratorio tem a mesma explicacao
-gancho_direcao: derivado do calendario fonte
-objetivo: gerar identificacao e observacao sem venda
+pauta: Nem todo desconforto respiratório tem a mesma explicação
+gancho_direcao: derivado do calendário fonte
+objetivo: gerar identificação e observação sem venda
 cta: Observe
 cta_policy: non_commercial
 source_base_files:
@@ -1766,27 +1766,27 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 05-topicos-e-explicacoes-tecnicas.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 29 - Video 2
+### Dia 29 - Vídeo 2
 
 id: launch-d29-v02
 day: 29
 slot: 2
-phase: conversao
+phase: conversão
 target: desconforto-investigado-pro
 type: pro
 publico: desconforto-investigado
-pauta: Qual e o papel complementar da avaliacao respiratoria
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Qual é o papel complementar da avaliação respiratória
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1798,26 +1798,26 @@ source_base_files:
   - 05-topicos-e-explicacoes-tecnicas.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 30 - Video 1
+### Dia 30 - Vídeo 1
 
 id: launch-d30-v01
 day: 30
 slot: 1
-phase: conversao
+phase: conversão
 target: yoga-breathwork-aut
 type: aut
 publico: yoga-breathwork
-pauta: O que observar fora das praticas formais de respiracao
-gancho_direcao: derivado do calendario fonte
-objetivo: ensinar distincao concreta
+pauta: O que observar fora das práticas formais de respiração
+gancho_direcao: derivado do calendário fonte
+objetivo: ensinar distinção concreta
 cta: Salve
 cta_policy: educational
 source_base_files:
@@ -1828,27 +1828,27 @@ source_base_files:
   - 12-regras-de-recuperacao.md
   - 04-dores-cenas-e-situacoes.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
-### Dia 30 - Video 2
+### Dia 30 - Vídeo 2
 
 id: launch-d30-v02
 day: 30
 slot: 2
-phase: conversao
+phase: conversão
 target: sono-desacelerar-pro
 type: pro
 publico: sono-desacelerar
-pauta: Como habitos e contextos entram no mapa individual
-gancho_direcao: derivado do calendario fonte
-objetivo: apresentar avaliacao e direcionar para cadastro na LP
-cta: Se quiser entender melhor como funciona a avaliacao, acesse o link na bio e preencha seus dados.
+pauta: Como hábitos e contextos entram no mapa individual
+gancho_direcao: derivado do calendário fonte
+objetivo: apresentar avaliação e direcionar para cadastro na LP
+cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1859,11 +1859,11 @@ source_base_files:
   - 04-dores-cenas-e-situacoes.md
   - 06-servicos-jornada-e-cta.md
 restricoes:
-  - nao diagnosticar
-  - nao prometer resultado
-  - nao usar causa unica
-  - nao prescrever tecnica universal
-  - revisao humana antes de render
+  - não diagnosticar
+  - não prometer resultado
+  - não usar causa única
+  - não prescrever técnica universal
+  - revisão humana antes de render
 status: planned
 priority: high
 
@@ -1871,12 +1871,12 @@ priority: high
 
 Dias 7, 14 e 21: KEEP, REFINE, PAUSE ou REPLACE_PENDING_APPROVAL.
 
-## Metricas
+## Métricas
 
-ALCANCE: retencao inicial, percentual assistido, compartilhamentos, comentarios relevantes, visitas ao perfil.
-AUTORIDADE: retencao, conclusao, salvamentos, duvidas nos comentarios, novos seguidores.
-PROMOCIONAL: conclusao, visitas ao perfil, clique no link da bio, sessoes na LP, form_start, lead enviado, custo por lead.
+ALCANCE: retenção inicial, percentual assistido, compartilhamentos, comentários relevantes, visitas ao perfil.
+AUTORIDADE: retenção, conclusão, salvamentos, dúvidas nos comentários, novos seguidores.
+PROMOCIONAL: conclusão, visitas ao perfil, clique no link da bio, sessões na LP, form_start, lead enviado, custo por lead.
 
-## Regras de substituicao de pauta
+## Regras de substituição de pauta
 
-Usar SUGGEST_EXPANSION ou SUGGEST_REVIEW. Nao substituir automaticamente.
+Usar SUGGEST_EXPANSION ou SUGGEST_REVIEW. Não substituir automaticamente.
