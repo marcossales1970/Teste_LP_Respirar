@@ -81,3 +81,17 @@ test("rejects a scene purpose without a visual brief", () => {
     /brief visual/,
   );
 });
+
+test("blocks content repeated between any two scenes", () => {
+  const issues = checkScriptQuality({
+    ...base,
+    scenes: [
+      { order: 1, purpose: "desenvolvimento", text: "Repare por onde o ar entra agora: pelo nariz, pela boca, ou pelos dois." },
+      { order: 2, purpose: "gancho", text: "O caminho do ar muda ao longo do dia, sem que você perceba." },
+      { order: 3, purpose: "contexto", text: "Um sinal isolado não conta a história inteira por si só." },
+      { order: 4, purpose: "fechamento", text: "Um sinal isolado não conta a história inteira de ninguém." },
+    ],
+  });
+
+  assert.ok(issues.some((issue) => issue.code === "repeated_scene_content" && issue.severity === "blocker"));
+});

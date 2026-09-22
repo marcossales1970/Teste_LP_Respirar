@@ -6,6 +6,7 @@ export type ScriptQualityIssue = {
   code:
     | "presenter_intro_in_faceless"
     | "closing_repeats_pauta"
+    | "repeated_scene_content"
     | "orphan_pronoun"
     | "missing_visual_brief"
     | "faceless_carrying_conversion"
@@ -67,6 +68,20 @@ export function checkScriptQuality(input: ScriptQualityInput): ScriptQualityIssu
       });
     }
   }
+
+  scenes.forEach((primeira, i) => {
+    scenes.slice(i + 1).forEach((segunda) => {
+      const palavras = new Set(conteudo(primeira.text));
+      const comuns = [...new Set(conteudo(segunda.text).filter((palavra) => palavras.has(palavra)))];
+      if (comuns.length >= 3) {
+        issues.push({
+          code: "repeated_scene_content",
+          severity: "blocker",
+          message: `Cenas ${primeira.order} e ${segunda.order} repetem conteudo (${comuns.join(", ")}).`,
+        });
+      }
+    });
+  });
 
   scenes.forEach((scene, index) => {
     if (!PRONOMES.test(scene.text)) return;
