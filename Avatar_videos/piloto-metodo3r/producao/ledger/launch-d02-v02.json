@@ -1,0 +1,32 @@
+{
+  "id": "launch-d02-v02",
+  "brandId": "metodo3r",
+  "day": 2,
+  "slot": 2,
+  "type": "aut",
+  "target": "tecnica-generica-aut",
+  "phase": "descoberta",
+  "productionMode": "avatar",
+  "structureKind": "presenter",
+  "effortTier": "autoral",
+  "observedSince": "2026-09-22T23:40:44.199Z",
+  "effort": {
+    "scriptRevisions": 1,
+    "rendersSubmitted": 0,
+    "rendersRejected": 0,
+    "walletBeforeUsd": null,
+    "timeInStatusHours": {
+      "script_ready": 0
+    },
+    "leadTimeHours": null
+  },
+  "result": {
+    "retenção": null,
+    "conclusão": null,
+    "salvamentos": null,
+    "dúvidas nos comentários": null,
+    "novos seguidores": null
+  },
+  "resultUpdatedAt": null,
+  "updatedAt": "2026-09-22T23:40:44.199Z"
+}

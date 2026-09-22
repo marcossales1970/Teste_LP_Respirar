@@ -1,0 +1,32 @@
+{
+  "id": "launch-d25-v02",
+  "brandId": "metodo3r",
+  "day": 25,
+  "slot": 2,
+  "type": "aut",
+  "target": "autopercepcao-aut",
+  "phase": "conversão",
+  "productionMode": "avatar",
+  "structureKind": "presenter",
+  "effortTier": "padrao",
+  "observedSince": "2026-09-22T23:40:44.199Z",
+  "effort": {
+    "scriptRevisions": 0,
+    "rendersSubmitted": 0,
+    "rendersRejected": 0,
+    "walletBeforeUsd": null,
+    "timeInStatusHours": {
+      "planned": 0
+    },
+    "leadTimeHours": null
+  },
+  "result": {
+    "retenção": null,
+    "conclusão": null,
+    "salvamentos": null,
+    "dúvidas nos comentários": null,
+    "novos seguidores": null
+  },
+  "resultUpdatedAt": null,
+  "updatedAt": "2026-09-22T23:40:44.199Z"
+}

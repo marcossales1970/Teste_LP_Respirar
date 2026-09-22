@@ -1,0 +1,32 @@
+{
+  "id": "launch-d17-v01",
+  "brandId": "metodo3r",
+  "day": 17,
+  "slot": 1,
+  "type": "aut",
+  "target": "fala-voz-aut",
+  "phase": "compreensão",
+  "productionMode": "avatar",
+  "structureKind": "presenter",
+  "effortTier": "padrao",
+  "observedSince": "2026-09-22T23:40:44.199Z",
+  "effort": {
+    "scriptRevisions": 0,
+    "rendersSubmitted": 0,
+    "rendersRejected": 0,
+    "walletBeforeUsd": null,
+    "timeInStatusHours": {
+      "planned": 0
+    },
+    "leadTimeHours": null
+  },
+  "result": {
+    "retenção": null,
+    "conclusão": null,
+    "salvamentos": null,
+    "dúvidas nos comentários": null,
+    "novos seguidores": null
+  },
+  "resultUpdatedAt": null,
+  "updatedAt": "2026-09-22T23:40:44.199Z"
+}

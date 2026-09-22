@@ -1,0 +1,33 @@
+{
+  "id": "launch-d18-v01",
+  "brandId": "metodo3r",
+  "day": 18,
+  "slot": 1,
+  "type": "alc",
+  "target": "yoga-breathwork-alc",
+  "phase": "compreensão",
+  "productionMode": "agnes_video",
+  "structureKind": "faceless",
+  "effortTier": "padrao",
+  "observedSince": "2026-09-22T23:40:44.199Z",
+  "effort": {
+    "scriptRevisions": 0,
+    "rendersSubmitted": 0,
+    "rendersRejected": 0,
+    "walletBeforeUsd": null,
+    "timeInStatusHours": {
+      "planned": 0
+    },
+    "leadTimeHours": null
+  },
+  "result": {
+    "alcance": null,
+    "retenção inicial": null,
+    "percentual assistido": null,
+    "compartilhamentos": null,
+    "comentários relevantes": null,
+    "visitas ao perfil": null
+  },
+  "resultUpdatedAt": null,
+  "updatedAt": "2026-09-22T23:40:44.199Z"
+}
