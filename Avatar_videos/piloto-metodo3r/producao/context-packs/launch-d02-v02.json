@@ -1,6 +1,10 @@
 {
   "id": "launch-d02-v02",
-  "generatedAt": "2026-09-22T20:46:26.934Z",
+  "generatedAt": "2026-09-22T23:35:18.706Z",
+  "brandId": "metodo3r",
+  "production_mode": "avatar",
+  "day": 2,
+  "slot": 2,
   "target": "tecnica-generica-aut",
   "type": "aut",
   "phase": "descoberta",
@@ -9,8 +13,8 @@
   "tese": "ensinar distinção concreta",
   "cta": "Salve",
   "ctaPolicy": "educational",
-  "gatilho": "Explique por que observar o padrao vem antes de escolher uma tecnica.",
-  "fecho": "AUTORIDADE - educativo; convide a salvar, seguir ou fazer auto-observacao leve.",
+  "gatilho": "Explique por que observar o padrão vem antes de escolher uma técnica.",
+  "fecho": "AUTORIDADE - educativo; convide a salvar, seguir ou fazer auto-observação leve.",
   "canalTecnico": "CONFIG_REQUIRED",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
   "fatosAutorizados": [

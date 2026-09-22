@@ -1,6 +1,10 @@
 {
   "id": "launch-d03-v02",
-  "generatedAt": "2026-09-22T20:46:27.013Z",
+  "generatedAt": "2026-09-22T23:35:18.782Z",
+  "brandId": "metodo3r",
+  "production_mode": "agnes_video",
+  "day": 3,
+  "slot": 2,
   "target": "postura-movimento-alc",
   "type": "alc",
   "phase": "descoberta",
@@ -9,8 +13,8 @@
   "tese": "gerar identificação e observação sem venda",
   "cta": "Observe",
   "ctaPolicy": "non_commercial",
-  "gatilho": "Postura e respiracao mudam juntas durante o dia, sem que uma imagem isolada explique tudo.",
-  "fecho": "ALCANCE - nao comercial; convide apenas a observar, comentar ou compartilhar.",
+  "gatilho": "Postura e respiração mudam juntas durante o dia, sem que uma imagem isolada explique tudo.",
+  "fecho": "ALCANCE - não comercial; convide apenas a observar, comentar ou compartilhar.",
   "canalTecnico": "CONFIG_REQUIRED",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
   "fatosAutorizados": [

@@ -1,12 +1,14 @@
 {
   "id": "launch-d03-v02",
-  "generatedAt": "2026-09-22T21:05:54.944Z",
-  "revision": 2,
+  "generatedAt": "2026-09-22T23:35:18.798Z",
+  "revision": 1,
   "sourceContextPack": "producao/context-packs/launch-d03-v02.json",
   "status": "awaiting_human_review",
   "type": "alc",
   "target": "postura-movimento-alc",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
+  "productionMode": "agnes_video",
+  "structureKind": "faceless",
   "durationSeconds": {
     "min": 25,
     "max": 40
@@ -14,30 +16,31 @@
   "scenes": [
     {
       "order": 1,
-      "purpose": "apresentacao",
-      "text": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
-      "direction": "Cássia em plano médio, olhar para a camera, apresentação natural e segura, sem tom de anúncio."
+      "purpose": "gancho",
+      "text": "Seus ombros sobem quando você respira?",
+      "direction": "Visual Agnes: an everyday moment that interrupts the scroll: a real environment, natural gesture, no one addressing the camera. Nenhuma pessoa fala para a camera."
     },
     {
       "order": 2,
-      "purpose": "identificacao",
-      "text": "Seus ombros sobem quando você respira?",
-      "direction": "Cássia em plano médio, olhar para a camera, tom calmo e curioso."
+      "purpose": "desenvolvimento",
+      "text": "Os ombros costumam subir junto com a respiração quando o corpo entra em esforço ou tensão.",
+      "direction": "Visual Agnes: a close, concrete detail of daily life where breathing shows up: desk, stairs, conversation or movement, without demonstrating a technique. Nenhuma pessoa fala para a camera."
     },
     {
       "order": 3,
-      "purpose": "observacao",
-      "text": "Antes de tentar corrigir, experimente apenas perceber como sua respiração está agora.",
-      "direction": "Pausa breve entre as frases; gesto discreto indicando observação, sem demonstrar técnica."
+      "purpose": "contexto",
+      "text": "Um momento isolado não descreve o dia inteiro. É o conjunto que dá sentido ao que você percebe.",
+      "direction": "Visual Agnes: a wider environmental frame showing routine and context, the person small in the frame, calm and grounded. Nenhuma pessoa fala para a camera."
     },
     {
       "order": 4,
       "purpose": "fechamento",
-      "text": "Um sinal isolado não conta a história inteira. O contexto também importa.",
-      "direction": "Encerrar com presença e naturalidade, sem promessa ou urgência."
+      "text": "Observe a sua respiração hoje, sem tentar mudar nada.",
+      "direction": "Visual Agnes: a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective. Nenhuma pessoa fala para a camera."
     }
   ],
-  "fullText": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Seus ombros sobem quando você respira? Antes de tentar corrigir, experimente apenas perceber como sua respiração está agora. Um sinal isolado não conta a história inteira. O contexto também importa.",
+  "fullText": "Seus ombros sobem quando você respira? Os ombros costumam subir junto com a respiração quando o corpo entra em esforço ou tensão. Um momento isolado não descreve o dia inteiro. É o conjunto que dá sentido ao que você percebe. Observe a sua respiração hoje, sem tentar mudar nada.",
+  "caption": "Seus ombros sobem quando você respira? Os ombros costumam subir junto com a respiração quando o corpo entra em esforço ou tensão. Um momento isolado não descreve o dia inteiro. É o conjunto que dá sentido ao que você percebe. Observe a sua respiração hoje, sem tentar mudar nada.\n\nEm que momentos do seu dia você percebe os ombros subindo?",
   "cta": "Observe",
   "deliveryNotes": [
     "Falar em primeira pessoa quando fizer sentido.",
@@ -52,8 +55,5 @@
     "revisão humana antes de render"
   ],
   "nextGate": "human_script_review",
-  "pendingReviewNotes": [],
-  "reviewNotes": [
-    "Revisão manual: a cena 3 passou a nomear a respiração, porque o pronome anterior ficava sem antecedente; e o fechamento do d04-v01 deixou de repetir a pauta."
-  ]
+  "warnings": []
 }

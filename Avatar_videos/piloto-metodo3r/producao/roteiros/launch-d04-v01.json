@@ -1,12 +1,14 @@
 {
   "id": "launch-d04-v01",
-  "generatedAt": "2026-09-22T21:05:54.963Z",
-  "revision": 2,
+  "generatedAt": "2026-09-22T23:35:18.816Z",
+  "revision": 1,
   "sourceContextPack": "producao/context-packs/launch-d04-v01.json",
   "status": "awaiting_human_review",
   "type": "aut",
   "target": "suspiro-ar-aut",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
+  "productionMode": "avatar",
+  "structureKind": "presenter",
   "durationSeconds": {
     "min": 25,
     "max": 40
@@ -16,28 +18,29 @@
       "order": 1,
       "purpose": "apresentacao",
       "text": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
-      "direction": "Cássia em plano médio, olhar para a camera, apresentação natural e segura, sem tom de anúncio."
+      "direction": "Cássia em plano médio, olhar para a câmera, apresentação natural e segura, sem tom de anúncio."
     },
     {
       "order": 2,
       "purpose": "identificacao",
       "text": "Um suspiro isolado não conta a história inteira.",
-      "direction": "Cássia em plano médio, olhar para a camera, tom calmo e curioso."
+      "direction": "Cássia em plano médio, olhar para a câmera, tom calmo e curioso."
     },
     {
       "order": 3,
-      "purpose": "observacao",
-      "text": "Antes de tentar corrigir, experimente apenas perceber como sua respiração está agora.",
-      "direction": "Pausa breve entre as frases; gesto discreto indicando observação, sem demonstrar técnica."
+      "purpose": "autoridade",
+      "text": "Suspirar é uma resposta do corpo a alguma demanda. Sozinho, o suspiro não diz qual é essa demanda: quem diz é o contexto.",
+      "direction": "Cássia em plano médio, tom educativo e sereno, sem demonstração de técnica."
     },
     {
       "order": 4,
       "purpose": "fechamento",
-      "text": "Observar o suspiro é o começo. O que ele significa vem do contexto.",
+      "text": "Salve este vídeo para voltar a essa observação quando precisar.",
       "direction": "Encerrar com presença e naturalidade, sem promessa ou urgência."
     }
   ],
-  "fullText": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Um suspiro isolado não conta a história inteira. Antes de tentar corrigir, experimente apenas perceber como sua respiração está agora. Observar o suspiro é o começo. O que ele significa vem do contexto.",
+  "fullText": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Um suspiro isolado não conta a história inteira. Suspirar é uma resposta do corpo a alguma demanda. Sozinho, o suspiro não diz qual é essa demanda: quem diz é o contexto. Salve este vídeo para voltar a essa observação quando precisar.",
+  "caption": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Um suspiro isolado não conta a história inteira. Suspirar é uma resposta do corpo a alguma demanda. Sozinho, o suspiro não diz qual é essa demanda: quem diz é o contexto. Salve este vídeo para voltar a essa observação quando precisar.\n\nSalve",
   "cta": "Salve",
   "deliveryNotes": [
     "Falar em primeira pessoa quando fizer sentido.",
@@ -52,8 +55,5 @@
     "revisão humana antes de render"
   ],
   "nextGate": "human_script_review",
-  "pendingReviewNotes": [],
-  "reviewNotes": [
-    "Revisão manual: a cena 3 passou a nomear a respiração, porque o pronome anterior ficava sem antecedente; e o fechamento do d04-v01 deixou de repetir a pauta."
-  ]
+  "warnings": []
 }

@@ -1,6 +1,10 @@
 {
   "id": "launch-d03-v01",
-  "generatedAt": "2026-09-22T20:46:26.983Z",
+  "generatedAt": "2026-09-22T23:35:18.757Z",
+  "brandId": "metodo3r",
+  "production_mode": "agnes_video",
+  "day": 3,
+  "slot": 1,
   "target": "nasal-oral-alc",
   "type": "alc",
   "phase": "descoberta",
@@ -9,8 +13,8 @@
   "tese": "gerar identificação e observação sem venda",
   "cta": "Observe",
   "ctaPolicy": "non_commercial",
-  "gatilho": "Perceber quando o ar passa pelo nariz ou pela boca e observacao, nao correcao automatica.",
-  "fecho": "ALCANCE - nao comercial; convide apenas a observar, comentar ou compartilhar.",
+  "gatilho": "Perceber quando o ar passa pelo nariz ou pela boca é observação, não correção automática.",
+  "fecho": "ALCANCE - não comercial; convide apenas a observar, comentar ou compartilhar.",
   "canalTecnico": "CONFIG_REQUIRED",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
   "fatosAutorizados": [
