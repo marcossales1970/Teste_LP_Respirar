@@ -9,12 +9,14 @@ Dia 8, slot 2 · função editorial **AUT** · modo **avatar** · alvo `postura-
 - Brief do alvo: Demonstre movimentos de tórax, abdômen e costelas sem inferir diagnóstico.
 - Política de CTA: educational
 
-## Estrutura obrigatória das cenas
+## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)
 
 1. `apresentacao` (apresentação da marca) — visual: a calm Brazilian health and movement professional in a medium portrait, present and approachable, hands relaxed away from face
-2. `identificacao` (vem da pauta) — visual: an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose
-3. `autoridade` (a escrever) — visual: a calm professional presence in a real setting, attentive posture, no clinical or hospital imagery
+2. `autoridade` (a escrever) — visual: a calm professional presence in a real setting, attentive posture, no clinical or hospital imagery
+3. `identificacao` (vem da pauta) — visual: an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose
 4. `fechamento` (a escrever) — visual: a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective
+
+A ordem das cenas varia entre itens da fila: este item usa a variante `intro-autoridade-pauta`. Escreva cada fala de forma que funcione em qualquer posicao, sem repetir a ideia de outra cena.
 
 ## Fatos autorizados (só o que está aqui pode virar afirmação)
 

@@ -9,12 +9,14 @@ Dia 7, slot 2 · função editorial **ALC** · modo **agnes_video** · alvo `nas
 - Brief do alvo: Perceber quando o ar passa pelo nariz ou pela boca é observação, não correção automática.
 - Política de CTA: non_commercial
 
-## Estrutura obrigatória das cenas
+## Estrutura obrigatória das cenas (variante `cena-primeiro`)
 
-1. `gancho` (vem da pauta) — visual: an everyday moment that interrupts the scroll: a real environment, natural gesture, no one addressing the camera
-2. `desenvolvimento` (a escrever) — visual: a close, concrete detail of daily life where breathing shows up: desk, stairs, conversation or movement, without demonstrating a technique
+1. `desenvolvimento` (a escrever) — visual: a close, concrete detail of daily life where breathing shows up: desk, stairs, conversation or movement, without demonstrating a technique
+2. `gancho` (vem da pauta) — visual: an everyday moment that interrupts the scroll: a real environment, natural gesture, no one addressing the camera
 3. `contexto` (a escrever) — visual: a wider environmental frame showing routine and context, the person small in the frame, calm and grounded
 4. `fechamento` (a escrever) — visual: a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective
+
+A ordem das cenas varia entre itens da fila: este item usa a variante `cena-primeiro`. Escreva cada fala de forma que funcione em qualquer posicao, sem repetir a ideia de outra cena.
 
 ## Fatos autorizados (só o que está aqui pode virar afirmação)
 

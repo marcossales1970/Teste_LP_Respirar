@@ -9,12 +9,14 @@ Dia 12, slot 1 · função editorial **AUT** · modo **avatar** · alvo `tecnica
 - Brief do alvo: Explique por que observar o padrão vem antes de escolher uma técnica.
 - Política de CTA: educational
 
-## Estrutura obrigatória das cenas
+## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)
 
 1. `apresentacao` (apresentação da marca) — visual: a calm Brazilian health and movement professional in a medium portrait, present and approachable, hands relaxed away from face
 2. `identificacao` (vem da pauta) — visual: an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose
 3. `autoridade` (a escrever) — visual: a calm professional presence in a real setting, attentive posture, no clinical or hospital imagery
 4. `fechamento` (a escrever) — visual: a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective
+
+A ordem das cenas varia entre itens da fila: este item usa a variante `intro-pauta-autoridade`. Escreva cada fala de forma que funcione em qualquer posicao, sem repetir a ideia de outra cena.
 
 ## Fatos autorizados (só o que está aqui pode virar afirmação)
 

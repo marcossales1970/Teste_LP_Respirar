@@ -9,12 +9,14 @@ Dia 28, slot 2 · função editorial **PRO** · modo **avatar** · alvo `tensao-
 - Brief do alvo: Apresente a avaliação como forma de observar respiração, postura e contexto sem receita genérica.
 - Política de CTA: conversion_lp
 
-## Estrutura obrigatória das cenas
+## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)
 
 1. `apresentacao` (apresentação da marca) — visual: a calm Brazilian health and movement professional in a medium portrait, present and approachable, hands relaxed away from face
-2. `identificacao` (vem da pauta) — visual: an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose
-3. `caminho` (a escrever) — visual: a calm unhurried conversation setting, attentive listening, no clinical procedure
+2. `caminho` (a escrever) — visual: a calm unhurried conversation setting, attentive listening, no clinical procedure
+3. `identificacao` (vem da pauta) — visual: an adult person pausing naturally and noticing their breathing, neutral face, hands relaxed away from mouth and nose
 4. `fechamento` (a escrever) — visual: a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective
+
+A ordem das cenas varia entre itens da fila: este item usa a variante `intro-caminho-pauta`. Escreva cada fala de forma que funcione em qualquer posicao, sem repetir a ideia de outra cena.
 
 ## Fatos autorizados (só o que está aqui pode virar afirmação)
 

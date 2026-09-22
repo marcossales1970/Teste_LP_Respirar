@@ -1,6 +1,6 @@
 {
   "id": "launch-d04-v01",
-  "generatedAt": "2026-09-22T23:35:18.816Z",
+  "generatedAt": "2026-09-22T23:54:04.976Z",
   "revision": 1,
   "sourceContextPack": "producao/context-packs/launch-d04-v01.json",
   "status": "awaiting_human_review",
@@ -9,6 +9,7 @@
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
   "productionMode": "avatar",
   "structureKind": "presenter",
+  "structureVariant": "intro-pauta-autoridade",
   "durationSeconds": {
     "min": 25,
     "max": 40
