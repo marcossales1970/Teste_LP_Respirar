@@ -1,0 +1,55 @@
+{
+  "id": "launch-d02-v02",
+  "generatedAt": "2026-09-22T20:46:26.968Z",
+  "revision": 1,
+  "sourceContextPack": "producao/context-packs/launch-d02-v02.json",
+  "status": "awaiting_human_review",
+  "type": "aut",
+  "target": "tecnica-generica-aut",
+  "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
+  "durationSeconds": {
+    "min": 25,
+    "max": 40
+  },
+  "scenes": [
+    {
+      "order": 1,
+      "purpose": "apresentacao",
+      "text": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação.",
+      "direction": "Cássia em plano médio, olhar para a camera, apresentação natural e segura, sem tom de anúncio."
+    },
+    {
+      "order": 2,
+      "purpose": "identificacao",
+      "text": "Técnica respiratória e avaliação não são a mesma coisa.",
+      "direction": "Cássia em plano médio, olhar para a camera, tom calmo e curioso."
+    },
+    {
+      "order": 3,
+      "purpose": "observacao",
+      "text": "Antes de tentar corrigir, experimente apenas perceber como ela está agora.",
+      "direction": "Pausa breve entre as frases; gesto discreto indicando observação, sem demonstrar técnica."
+    },
+    {
+      "order": 4,
+      "purpose": "fechamento",
+      "text": "Um sinal isolado não conta a história inteira. O contexto também importa.",
+      "direction": "Encerrar com presença e naturalidade, sem promessa ou urgência."
+    }
+  ],
+  "fullText": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Técnica respiratória e avaliação não são a mesma coisa. Antes de tentar corrigir, experimente apenas perceber como ela está agora. Um sinal isolado não conta a história inteira. O contexto também importa.",
+  "cta": "Salve",
+  "deliveryNotes": [
+    "Falar em primeira pessoa quando fizer sentido.",
+    "Manter ritmo sereno, próximo, profissional e educativo.",
+    "Não transformar a observação em diagnóstico ou prescrição."
+  ],
+  "prohibited": [
+    "não diagnosticar",
+    "não prometer resultado",
+    "não usar causa única",
+    "não prescrever técnica universal",
+    "revisão humana antes de render"
+  ],
+  "nextGate": "human_script_review"
+}
