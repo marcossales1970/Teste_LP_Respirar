@@ -100,3 +100,19 @@ test("rejects a manual revision that does not change the script", () => {
     /Edite ao menos uma cena/,
   );
 });
+
+test("closes the spoken sentence when the pauta has no terminal punctuation", () => {
+  const pack = {
+    id: "punctuation-test",
+    type: "alc",
+    target: "autopercepcao-alc",
+    avatarId: "avatar-1",
+    pauta: "Um suspiro isolado nao conta a historia inteira",
+    cta: "Observe",
+    proibido: [],
+  } as never;
+  const script = buildScriptPack(pack);
+
+  assert.equal(script.scenes[1]?.text, "Um suspiro isolado não conta a história inteira.");
+  assert.match(script.fullText, /inteira\. Antes de tentar corrigir/);
+});

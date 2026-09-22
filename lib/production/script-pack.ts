@@ -62,6 +62,11 @@ export function restorePortugueseAccents(text: string): string {
   return portugueseCorrections.reduce((corrected, [pattern, replacement]) => corrected.replace(pattern, replacement), text);
 }
 
+/** Fecha a frase quando falta pontuacao terminal, evitando emendar cenas no texto falado. */
+export function ensureSentenceEnd(text: string): string {
+  return /[.!?]\s*$/.test(text) ? text : `${text}.`;
+}
+
 export function buildScriptPack(pack: ContextPack): ScriptPack {
   const scenes = [
     {
@@ -73,7 +78,7 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
     {
       order: 2,
       purpose: "identificacao",
-      text: restorePortugueseAccents(pack.pauta),
+      text: ensureSentenceEnd(restorePortugueseAccents(pack.pauta)),
       direction: "Cássia em plano médio, olhar para a camera, tom calmo e curioso.",
     },
     {
@@ -101,7 +106,7 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
     avatarId: pack.avatarId,
     durationSeconds: { min: 25, max: 40 },
     scenes,
-    fullText: scenes.map((scene) => scene.text).join(" "),
+    fullText: scenes.map((scene) => ensureSentenceEnd(scene.text)).join(" "),
     cta: pack.cta,
     deliveryNotes: [
       "Falar em primeira pessoa quando fizer sentido.",
@@ -168,7 +173,7 @@ export function buildManualScriptRevision(script: ScriptPack, edits: ScriptScene
     if (!text || !direction) throw new Error(`Cena ${scene.order} precisa de texto e direcao.`);
     return { ...scene, text, direction };
   });
-  const fullText = scenes.map((scene) => scene.text).join(" ");
+  const fullText = scenes.map((scene) => ensureSentenceEnd(scene.text)).join(" ");
   const changed = scenes.some((scene, index) => (
     scene.text !== script.scenes[index]?.text || scene.direction !== script.scenes[index]?.direction
   ));
@@ -210,7 +215,7 @@ export function buildRevisedScript(script: ScriptPack, note: string): ScriptPack
     }));
   }
   const orderedScenes = scenes.map((scene, index) => ({ ...scene, order: index + 1 }));
-  const fullText = orderedScenes.map((scene) => scene.text).join(" ");
+  const fullText = orderedScenes.map((scene) => ensureSentenceEnd(scene.text)).join(" ");
   const textChanged = fullText !== script.fullText
     || orderedScenes.some((scene, index) => scene.direction !== script.scenes[index]?.direction);
 
