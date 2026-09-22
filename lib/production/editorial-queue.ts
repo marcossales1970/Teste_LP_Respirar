@@ -30,7 +30,10 @@ export async function updateEditorialStatus(itemId: string, status: EditorialSta
   const calendar = JSON.parse(await readFile(calendarPath, "utf8")) as EditorialCalendar;
   const item = calendar.items.find((entry) => entry.id === itemId);
   if (!item) throw new Error(`Item editorial nao encontrado: ${itemId}`);
-  item.status = status;
+  if (item.status !== status) {
+    item.status = status;
+    item.status_history = [...(item.status_history ?? []), { status, at: new Date().toISOString() }];
+  }
   await writeFile(calendarPath, JSON.stringify(calendar, null, 2) + "\n", "utf8");
   return item;
 }

@@ -23,6 +23,7 @@ export type CalendarItem = {
   restricoes: string[];
   status: string;
   priority: string;
+  status_history?: Array<{ status: string; at: string }>;
   production_mode?: ProductionMode;
   production_mode_source?: ProductionModeSource;
   production_mode_locked?: boolean;
