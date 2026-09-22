@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { getBrandCatalog, structureKindFor } from "../lib/production/brand-profile";
+import { getBrandCatalog, selectSceneVariant, structureKindFor } from "../lib/production/brand-profile";
 import { buildContextPack, type CalendarItem } from "../lib/production/context-pack";
 import { recommendedProductionModeForType } from "../lib/production/production-mode-strategy";
 
@@ -23,7 +23,8 @@ calendar.items.forEach((item, index) => {
 
   const pack = buildContextPack(item, index);
   const mode = item.production_mode ?? recommendedProductionModeForType(item.type).mode;
-  const beats = profile.structures[item.type][structureKindFor(mode)];
+  const variant = selectSceneVariant(item.type, structureKindFor(mode), item);
+  const beats = variant.beats;
   const linhas = [
     `# Brief de copy — ${item.id}`,
     "",
@@ -36,9 +37,11 @@ calendar.items.forEach((item, index) => {
     `- Brief do alvo: ${pack.gatilho}`,
     `- Política de CTA: ${item.cta_policy}`,
     "",
-    "## Estrutura obrigatória das cenas",
+    `## Estrutura obrigatória das cenas (variante \`${variant.id}\`)`,
     "",
     ...beats.map((beat, i) => `${i + 1}. \`${beat.purpose}\` (${beat.source === "copy" ? "a escrever" : beat.source === "pauta" ? "vem da pauta" : "apresentação da marca"}) — visual: ${profile.visual.sceneBriefs[beat.purpose]}`),
+    "",
+    `A ordem das cenas varia entre itens da fila: este item usa a variante \`${variant.id}\`. Escreva cada fala de forma que funcione em qualquer posicao, sem repetir a ideia de outra cena.`,
     "",
     "## Fatos autorizados (só o que está aqui pode virar afirmação)",
     "",

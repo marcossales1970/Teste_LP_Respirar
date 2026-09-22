@@ -15,6 +15,12 @@ export type SceneBeat = {
   source: "intro" | "pauta" | "copy";
 };
 
+/** Variante de estrutura de cenas. Mais de uma por celula evita fadiga de formato na fila. */
+export type SceneVariant = {
+  id: string;
+  beats: SceneBeat[];
+};
+
 export type BrandProfile = {
   id: string;
   name: string;
@@ -39,7 +45,7 @@ export type BrandProfile = {
     avoid: string[];
     sceneBriefs: Record<string, string>;
   };
-  structures: Record<EditorialFunction, Record<StructureKind, SceneBeat[]>>;
+  structures: Record<EditorialFunction, Record<StructureKind, SceneVariant[]>>;
   beatDefaults: Record<string, string>;
   closings: Record<EditorialFunction, { text: string; cta: string }>;
   captions: Record<EditorialFunction, { template: string }>;
@@ -87,4 +93,24 @@ export function structureKindFor(productionMode: string | undefined): StructureK
   return getBrandCatalog().profile.guards.presenterKinds.includes(productionMode ?? "")
     ? "presenter"
     : "faceless";
+}
+
+/**
+ * Escolhe a variante de estrutura do item. Alterna por dia e slot para que pecas
+ * consecutivas nao abram do mesmo jeito.
+ * @param type funcao editorial do item
+ * @param kind formato de entrega
+ * @param item item da fila, com dia e slot
+ * @returns a variante escolhida
+ */
+export function selectSceneVariant(
+  type: EditorialFunction,
+  kind: StructureKind,
+  item: { day?: number; slot?: number },
+): SceneVariant {
+  const variantes = getBrandCatalog().profile.structures[type][kind];
+  if (!variantes?.length) throw new Error(`Sem estrutura de cenas para ${type} no formato ${kind}.`);
+  const posicao = ((item.day ?? 1) - 1) * 2 + ((item.slot ?? 1) - 1);
+
+  return variantes[Math.abs(posicao) % variantes.length] as SceneVariant;
 }

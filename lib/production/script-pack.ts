@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ContextPack } from "./context-pack";
-import { getBrandCatalog, structureKindFor, type SceneBeat, type StructureKind } from "./brand-profile";
+import { getBrandCatalog, selectSceneVariant, structureKindFor, type SceneBeat, type StructureKind } from "./brand-profile";
 import { recommendedProductionModeForType } from "./production-mode-strategy";
 import { assertScriptQuality } from "./script-guards";
 
@@ -31,6 +31,7 @@ export type ScriptPack = {
   pendingReviewNotes?: string[];
   productionMode?: string;
   structureKind?: StructureKind;
+  structureVariant?: string;
   caption?: string;
   warnings?: string[];
 };
@@ -128,8 +129,8 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
   const { profile } = getBrandCatalog();
   const productionMode = pack.production_mode ?? recommendedProductionModeForType(pack.type).mode;
   const kind = structureKindFor(productionMode);
-  const beats = profile.structures[pack.type][kind];
-  if (!beats?.length) throw new Error(`Sem estrutura de cenas para ${pack.type} no formato ${kind}.`);
+  const variant = selectSceneVariant(pack.type, kind, pack);
+  const beats = variant.beats;
 
   const copy = readCopyPack(pack.id);
   const scenes = beats.map((beat, index) => ({
@@ -161,6 +162,7 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
     avatarId: pack.avatarId,
     productionMode,
     structureKind: kind,
+    structureVariant: variant.id,
     durationSeconds: { min: 25, max: 40 },
     scenes,
     fullText,

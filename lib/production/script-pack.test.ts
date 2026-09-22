@@ -182,3 +182,19 @@ test("never repeats the pauta as the caption question", () => {
   assert.equal(caption.split("Por onde você está respirando agora?").length - 1, 1);
   assert.match(caption, /Você já tinha reparado nisso na sua rotina\?/);
 });
+
+test("alternates the scene order between consecutive items", () => {
+  const base = {
+    id: "rotacao", type: "alc", target: "suspiro-ar-alc", avatarId: "avatar-1",
+    pauta: "Um suspiro isolado não conta a história inteira", cta: "Observe", proibido: [],
+    production_mode: "agnes_video",
+  };
+  const dia1a = buildScriptPack({ ...base, day: 1, slot: 1 } as never);
+  const dia1b = buildScriptPack({ ...base, day: 1, slot: 2 } as never);
+  const dia2a = buildScriptPack({ ...base, day: 2, slot: 1 } as never);
+
+  assert.notEqual(dia1a.structureVariant, dia1b.structureVariant, "duas pecas do mesmo dia não podem abrir igual");
+  assert.notEqual(dia1a.structureVariant, dia2a.structureVariant);
+  assert.equal(dia1a.scenes[0]?.purpose, "gancho");
+  assert.equal(dia1b.scenes[0]?.purpose, "desenvolvimento");
+});

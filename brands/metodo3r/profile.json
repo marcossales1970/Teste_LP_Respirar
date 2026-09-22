@@ -113,114 +113,291 @@
     "alc": {
       "presenter": [
         {
-          "purpose": "apresentacao",
-          "source": "intro"
+          "id": "intro-direto",
+          "beats": [
+            {
+              "purpose": "apresentacao",
+              "source": "intro"
+            },
+            {
+              "purpose": "identificacao",
+              "source": "pauta"
+            },
+            {
+              "purpose": "observacao",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         },
         {
-          "purpose": "identificacao",
-          "source": "pauta"
-        },
-        {
-          "purpose": "observacao",
-          "source": "copy"
-        },
-        {
-          "purpose": "fechamento",
-          "source": "copy"
+          "id": "intro-observacao-primeiro",
+          "beats": [
+            {
+              "purpose": "apresentacao",
+              "source": "intro"
+            },
+            {
+              "purpose": "observacao",
+              "source": "copy"
+            },
+            {
+              "purpose": "identificacao",
+              "source": "pauta"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         }
       ],
       "faceless": [
         {
-          "purpose": "gancho",
-          "source": "pauta"
+          "id": "pergunta-primeiro",
+          "beats": [
+            {
+              "purpose": "gancho",
+              "source": "pauta"
+            },
+            {
+              "purpose": "desenvolvimento",
+              "source": "copy"
+            },
+            {
+              "purpose": "contexto",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         },
         {
-          "purpose": "desenvolvimento",
-          "source": "copy"
+          "id": "cena-primeiro",
+          "beats": [
+            {
+              "purpose": "desenvolvimento",
+              "source": "copy"
+            },
+            {
+              "purpose": "gancho",
+              "source": "pauta"
+            },
+            {
+              "purpose": "contexto",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         },
         {
-          "purpose": "contexto",
-          "source": "copy"
-        },
-        {
-          "purpose": "fechamento",
-          "source": "copy"
+          "id": "pergunta-contexto-meio",
+          "beats": [
+            {
+              "purpose": "gancho",
+              "source": "pauta"
+            },
+            {
+              "purpose": "contexto",
+              "source": "copy"
+            },
+            {
+              "purpose": "desenvolvimento",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         }
       ]
     },
     "aut": {
       "presenter": [
         {
-          "purpose": "apresentacao",
-          "source": "intro"
+          "id": "intro-pauta-autoridade",
+          "beats": [
+            {
+              "purpose": "apresentacao",
+              "source": "intro"
+            },
+            {
+              "purpose": "identificacao",
+              "source": "pauta"
+            },
+            {
+              "purpose": "autoridade",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         },
         {
-          "purpose": "identificacao",
-          "source": "pauta"
-        },
-        {
-          "purpose": "autoridade",
-          "source": "copy"
-        },
-        {
-          "purpose": "fechamento",
-          "source": "copy"
+          "id": "intro-autoridade-pauta",
+          "beats": [
+            {
+              "purpose": "apresentacao",
+              "source": "intro"
+            },
+            {
+              "purpose": "autoridade",
+              "source": "copy"
+            },
+            {
+              "purpose": "identificacao",
+              "source": "pauta"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         }
       ],
       "faceless": [
         {
-          "purpose": "gancho",
-          "source": "pauta"
+          "id": "pergunta-primeiro",
+          "beats": [
+            {
+              "purpose": "gancho",
+              "source": "pauta"
+            },
+            {
+              "purpose": "desenvolvimento",
+              "source": "copy"
+            },
+            {
+              "purpose": "autoridade",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         },
         {
-          "purpose": "desenvolvimento",
-          "source": "copy"
-        },
-        {
-          "purpose": "autoridade",
-          "source": "copy"
-        },
-        {
-          "purpose": "fechamento",
-          "source": "copy"
+          "id": "cena-primeiro",
+          "beats": [
+            {
+              "purpose": "desenvolvimento",
+              "source": "copy"
+            },
+            {
+              "purpose": "gancho",
+              "source": "pauta"
+            },
+            {
+              "purpose": "autoridade",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         }
       ]
     },
     "pro": {
       "presenter": [
         {
-          "purpose": "apresentacao",
-          "source": "intro"
+          "id": "intro-pauta-caminho",
+          "beats": [
+            {
+              "purpose": "apresentacao",
+              "source": "intro"
+            },
+            {
+              "purpose": "identificacao",
+              "source": "pauta"
+            },
+            {
+              "purpose": "caminho",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         },
         {
-          "purpose": "identificacao",
-          "source": "pauta"
-        },
-        {
-          "purpose": "caminho",
-          "source": "copy"
-        },
-        {
-          "purpose": "fechamento",
-          "source": "copy"
+          "id": "intro-caminho-pauta",
+          "beats": [
+            {
+              "purpose": "apresentacao",
+              "source": "intro"
+            },
+            {
+              "purpose": "caminho",
+              "source": "copy"
+            },
+            {
+              "purpose": "identificacao",
+              "source": "pauta"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         }
       ],
       "faceless": [
         {
-          "purpose": "gancho",
-          "source": "pauta"
+          "id": "pergunta-primeiro",
+          "beats": [
+            {
+              "purpose": "gancho",
+              "source": "pauta"
+            },
+            {
+              "purpose": "desenvolvimento",
+              "source": "copy"
+            },
+            {
+              "purpose": "caminho",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         },
         {
-          "purpose": "desenvolvimento",
-          "source": "copy"
-        },
-        {
-          "purpose": "caminho",
-          "source": "copy"
-        },
-        {
-          "purpose": "fechamento",
-          "source": "copy"
+          "id": "cena-primeiro",
+          "beats": [
+            {
+              "purpose": "desenvolvimento",
+              "source": "copy"
+            },
+            {
+              "purpose": "gancho",
+              "source": "pauta"
+            },
+            {
+              "purpose": "caminho",
+              "source": "copy"
+            },
+            {
+              "purpose": "fechamento",
+              "source": "copy"
+            }
+          ]
         }
       ]
     }
