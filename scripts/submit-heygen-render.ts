@@ -4,7 +4,8 @@ import { createHeyGenVideo, getHeyGenConfig, runHeyGenRenderPreflight } from "..
 import { assertActiveAvatarId } from "../lib/production/target-catalog";
 import { lintScriptHealth } from "../lib/production/health-lint";
 import { assertPortugueseTextQuality } from "../lib/production/text-quality";
-import { updateEditorialStatus } from "../lib/production/editorial-queue";
+import { readEditorialCalendar, updateEditorialStatus } from "../lib/production/editorial-queue";
+import { checkHeyGenGate } from "../lib/production/render-gate";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../lib/production/render-job";
 import type { ScriptPack } from "../lib/production/script-pack";
 
@@ -80,6 +81,20 @@ for (const script of scripts) {
   const existingRender = await readRenderJob(script.id);
   if (existingRender && existingRender.status !== "failed") {
     console.log(`skip ${script.id}: render ${existingRender.status} (${existingRender.heygenVideoId})`);
+    continue;
+  }
+
+  const calendar = await readEditorialCalendar();
+  const item = calendar.items.find((entry) => entry.id === script.id);
+  const gate = checkHeyGenGate({
+    type: item?.type ?? script.type,
+    productionMode: item?.production_mode,
+    productionModeSource: item?.production_mode_source,
+    productionModeLocked: item?.production_mode_locked,
+    scriptStructureKind: script.structureKind,
+  });
+  if (!gate.ok) {
+    console.log(`FORA DO PADRAO ${script.id}: ${gate.reason}`);
     continue;
   }
 

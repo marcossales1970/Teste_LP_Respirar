@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { createHeyGenVideo, getHeyGenConfig, maskIdentifier, missingHeyGenConfig, runHeyGenRenderPreflight } from "../../lib/heygen";
 import { approveContextPack, type CalendarItem, type ContextPack, type ProductionMode, writeContextPack } from "../../lib/production/context-pack";
 import { lintScriptHealth } from "../../lib/production/health-lint";
+import { assertHeyGenGate } from "../../lib/production/render-gate";
 import { updateEditorialProductionMode, updateEditorialStatus } from "../../lib/production/editorial-queue";
 import { effectiveProductionMode, productionModeSourceText, recommendedProductionModeForType } from "../../lib/production/production-mode-strategy";
 import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
@@ -225,6 +226,17 @@ async function submitHeyGenForScript(formData: FormData) {
   if (script.status !== "approved") throw new Error(`Roteiro ainda nao aprovado: ${itemId}`);
   const existingRender = await readRenderJob(itemId);
   if (existingRender && existingRender.status !== "failed") throw new Error(`Render ja enviado: ${itemId}`);
+  const calendar = readJson<Calendar>(path.join(contentRoot(), "13-calendario-lancamento-30-dias.json"), {
+    campaign: "", batch_size: 0, distribution: {}, items: [],
+  });
+  const item = calendar.items.find((entry) => entry.id === itemId);
+  assertHeyGenGate({
+    type: item?.type ?? script.type,
+    productionMode: item?.production_mode,
+    productionModeSource: item?.production_mode_source,
+    productionModeLocked: item?.production_mode_locked,
+    scriptStructureKind: script.structureKind,
+  });
   const health = lintScriptHealth(script);
   if (!health.ok) throw new Error(`Health lint bloqueou ${itemId}: ${health.findings.map((finding) => finding.message).join("; ")}`);
   const config = getHeyGenConfig();
