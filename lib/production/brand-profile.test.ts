@@ -48,10 +48,10 @@ test("maps production mode to delivery format", () => {
 
 test("keeps the closed-vowel spelling of the practice Cássia speaks about", () => {
   // A grafia e a unica alavanca sobre o audio: o sintetizador le o texto que esta aqui.
-  // "Iôga" marca a vogal fechada; "Yoga" deixava a leitura em aberto (podendo sair ióga
+  // "Yôga" marca a vogal fechada; "Yoga" deixava a leitura em aberto (podendo sair ióga
   // ou a pronuncia inglesa), e a fala de identidade e gravada em todo video com avatar.
   const falado = `${profile.presenter.introduction} ${profile.presenter.credentials}`;
 
-  assert.match(falado, /Iôga e Breathwork/);
+  assert.match(falado, /Yôga e Breathwork/);
   assert.doesNotMatch(falado, /Yoga/);
 });
