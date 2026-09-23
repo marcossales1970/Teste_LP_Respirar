@@ -37,7 +37,7 @@ test("reports missing Agnes API key", () => {
 test("builds safe Agnes prompt from an approved script scene", () => {
   const prompt = buildSceneVisualPrompt(script, script.scenes[0]);
 
-  assert.match(prompt, /Metodo 3R/);
+  assert.match(prompt, /Método 3R/);
   assert.match(prompt, /Plano medio/);
   assert.doesNotMatch(prompt, /Observe sua respiracao/);
   assert.match(prompt, /Do not render any spoken words/);

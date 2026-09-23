@@ -1,4 +1,8 @@
-# Método 3R — Landing Page
+# Forja System
+
+Estúdio de conteúdo multi-cliente. O motor de produção (fila editorial, roteiros, gates humanos, render, publicação e medição de esforço × resultado) é dirigido por um perfil por projeto em `brands/`. O primeiro projeto é o **Método 3R**, em `brands/metodo3r/`.
+
+## Método 3R — Landing Page
 
 Landing page em Next.js 15 (App Router) para captação de interessados em avaliação e reeducação respiratória. Os leads são validados no servidor e persistidos em PostgreSQL pelo Supabase.
 

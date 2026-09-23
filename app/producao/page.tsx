@@ -335,9 +335,9 @@ export default async function ProductionDashboard({
   return (
     <main className="ops-shell">
       <header className="ops-topbar">
-        <Link href="/" className="ops-brand" aria-label={`${brand.name} - início`}>
-          <span className="ops-brand-mark" aria-hidden="true">3R</span>
-          <span>{brand.name}<small>Estúdio de conteúdo</small></span>
+        <Link href="/" className="ops-brand" aria-label="Forja System - início">
+          <span className="ops-brand-mark" aria-hidden="true">FS</span>
+          <span>Forja System<small>Estúdio de conteúdo</small></span>
         </Link>
         <nav aria-label="Fluxo de producao">
           <a className="is-current" href="#fila"><span aria-hidden="true">01</span>Producao</a>
@@ -362,7 +362,7 @@ export default async function ProductionDashboard({
 
       <section className="ops-hero">
         <div>
-          <h1>{brand.name} · Central de Produção</h1>
+          <h1>Central de Produção</h1>
           <p>
             Escolha uma pauta e acompanhe cada etapa até a publicação.
           </p>

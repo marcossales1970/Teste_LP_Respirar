@@ -65,7 +65,7 @@ export function missingAgnesConfig(config = getAgnesConfig()): string[] {
 
 export function buildSceneVisualPrompt(script: ScriptPack, scene: ScriptPack["scenes"][number]): string {
   return [
-    `Editorial documentary health photograph for Metodo 3R, scene purpose: ${scene.purpose}.`,
+    `${getBrandCatalog().profile.visual.promptPrefix}, scene purpose: ${scene.purpose}.`,
     `Show ${sceneVisualBrief(scene)}.`,
     `Scene direction for tone only: ${scene.direction}`,
     "Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image.",

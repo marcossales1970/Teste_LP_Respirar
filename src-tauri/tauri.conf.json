@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Metodo 3R",
+  "productName": "Forja System",
   "version": "1.0.3",
   "identifier": "br.com.metodo3r.producao",
   "build": {
@@ -12,7 +12,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Metodo 3R - Central de producao",
+        "title": "Forja System - Central de Produção",
         "url": "index.html",
         "width": 1440,
         "height": 920,

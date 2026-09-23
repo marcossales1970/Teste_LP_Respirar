@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getProductionTarget, selectRotatedAvatar, type EditorialFunction } from "./target-catalog";
 import { recommendedProductionModeForType } from "./production-mode-strategy";
+import { activeBrandId } from "./brand-profile";
 import { brandPaths } from "./brand-profile";
 
 export type ProductionMode = "avatar" | "agnes_video" | "agnes_animation" | "static_carousel";
@@ -87,7 +88,7 @@ export function buildContextPack(item: CalendarItem, itemIndex = 0): ContextPack
   return {
     id: item.id,
     generatedAt: new Date().toISOString(),
-    brandId: process.env.BRAND_ID?.trim() || "metodo3r",
+    brandId: activeBrandId(),
     production_mode: item.production_mode ?? recommendedProductionModeForType(item.type).mode,
     day: item.day,
     slot: item.slot,
