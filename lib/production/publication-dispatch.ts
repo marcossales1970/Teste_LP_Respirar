@@ -258,7 +258,10 @@ export function publicationDispatchPayload(
       selectedImage: item.selectedImage,
       alternateImages: item.alternateImages,
       qaNotes: item.qaNotes,
-      durationSeconds: item.durationSeconds,
+      // O bridge declara `durationSeconds` como inteiro. O artefato do render traz 30.92, e a
+      // fracao faz a ponte responder 422 antes de criar o post: a conversao acontece aqui,
+      // na fronteira, em vez de deixar o dado do pipeline chegar invalido do outro lado.
+      durationSeconds: item.durationSeconds === undefined ? undefined : Math.round(item.durationSeconds),
     },
     schedule: {
       platforms: request.platforms,

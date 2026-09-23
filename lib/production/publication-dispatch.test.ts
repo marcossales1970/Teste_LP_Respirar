@@ -131,3 +131,22 @@ test("the manifest label is internal: publishing it would leak a slug and a revi
   assert.match(defaultPublicationCaption(rotulo), /tecnica-generica-aut/);
   assert.equal(publicationCaptionFor("Legenda aprovada", rotulo), "Legenda aprovada");
 });
+
+test("rounds the fractional render duration the bridge refuses", () => {
+  const manifest: PublicationManifest = {
+    version: 1,
+    project: "metodo3r",
+    brand: "metodo3r",
+    presenter: "Cassia Saito",
+    language: "pt-BR",
+    generatedAt: "2026-09-10T00:00:00.000Z",
+    humanGate: REQUIRED_HUMAN_GATE,
+    items: [{ ...item, durationSeconds: 30.92 }],
+  };
+
+  const payload = publicationDispatchPayload(manifest, { ...item, durationSeconds: 30.92 }, request, "chave");
+  const enviado = (payload.item as { durationSeconds: number }).durationSeconds;
+
+  assert.equal(enviado, 31);
+  assert.equal(Number.isInteger(enviado), true);
+});
