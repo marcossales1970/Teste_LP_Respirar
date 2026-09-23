@@ -19,8 +19,10 @@
   "voice": {
     "provider": "heygen",
     "envVar": "HEYGEN_DEFAULT_VOICE_ID",
-    "policy": "Sempre a voz da apresentadora. Legenda queimada no vídeo em todos os formatos, porque o feed é assistido sem som por padrão.",
-    "consentRecordedAt": null
+    "isPresentersVoice": true,
+    "confirmedBy": "proprietária da marca",
+    "policy": "Voz da própria Cássia em todos os formatos com áudio, confirmada pela proprietária. Legenda queimada no vídeo em todos os formatos, porque o feed é assistido sem som por padrão: quem assiste decide se ouve.",
+    "consentRecordedAt": "2026-09-22"
   },
   "tone": {
     "voice": "educativa, responsável, clara e sem promessas clínicas",
