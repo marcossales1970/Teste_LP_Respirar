@@ -18,7 +18,7 @@
       "target": "autopercepcao-alc",
       "type": "alc",
       "publico": "autopercepcao",
-      "pauta": "Você já observou sua respiração sem tentar mudá-la?",
+      "pauta": "Você já observou sua respiração sem tentar mudá-la? Você já sentiu sua respiração?",
       "gancho_direcao": "derivado do calendário fonte",
       "objetivo": "gerar identificação e observação sem venda",
       "cta": "Observe",
@@ -42,7 +42,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Por alguns segundos, não faça nada.",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d01-v02",
@@ -77,7 +79,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Quantas vezes você suspirou hoje?",
+      "cta_curto": "Observe durante o dia"
     },
     {
       "id": "launch-d02-v01",
@@ -111,7 +115,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "E sua respiração quando você fica muito concentrado?",
+      "cta_curto": "Observe no trabalho"
     },
     {
       "id": "launch-d02-v02",
@@ -146,7 +152,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Antes da técnica, eu quero uma informação.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d03-v01",
@@ -181,7 +189,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Nariz ou boca? Não mude ainda.",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d03-v02",
@@ -216,7 +226,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Olhe seus ombros antes da próxima inspiração.",
+      "cta_curto": "Observe sem corrigir"
     },
     {
       "id": "launch-d04-v01",
@@ -251,7 +263,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Suspirar não significa que você respira errado.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d04-v02",
@@ -286,7 +300,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Caminhe um pouco e observe isto.",
+      "cta_curto": "Teste na próxima caminhada"
     },
     {
       "id": "launch-d05-v01",
@@ -321,7 +337,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Respirar melhor não é simplesmente puxar mais ar.",
+      "cta_curto": "Compartilhe"
     },
     {
       "id": "launch-d05-v02",
@@ -356,7 +374,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Nariz ou boca é só o começo da pergunta.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d06-v01",
@@ -390,7 +410,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Terminou a reunião e soltou aquele suspiro?",
+      "cta_curto": "Observe o contexto"
     },
     {
       "id": "launch-d06-v02",
@@ -425,7 +447,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Onde você vê sua respiração acontecendo?",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d07-v01",
@@ -460,7 +484,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Não avalie movimento com a régua do repouso.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d07-v02",
@@ -495,7 +521,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Sua via respiratória muda quando você se move?",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d08-v01",
@@ -530,7 +558,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Quando aparece aquela vontade de puxar um ar grande?",
+      "cta_curto": "Perceba quando acontece"
     },
     {
       "id": "launch-d08-v02",
@@ -565,7 +595,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Eu não observo apenas o ar.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d09-v01",
@@ -600,7 +632,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "A mesma técnica serve para todo mundo?",
+      "cta_curto": "Compartilhe"
     },
     {
       "id": "launch-d09-v02",
@@ -634,7 +668,10 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Eu não observo sua respiração só quando você está parado.",
+      "cta_curto": "Salve",
+      "nota_revisao": "não entendi"
     },
     {
       "id": "launch-d10-v01",
@@ -669,7 +706,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Subiu uma escada? Antes de julgar, observe.",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d10-v02",
@@ -703,7 +742,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Autopercepção não é caça ao defeito.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d11-v01",
@@ -738,7 +779,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Onde sua respiração parece se mover mais?",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d11-v02",
@@ -773,7 +816,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Postura importa. Mas não conta a história inteira.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d12-v01",
@@ -808,7 +853,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Uma boa técnica fora de contexto continua fora de contexto.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d12-v02",
@@ -844,7 +891,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Eu não começo ensinando um exercício.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d13-v01",
@@ -879,7 +928,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Terminou o esforço. O que sua respiração faz agora?",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d13-v02",
@@ -914,7 +965,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Sua respiração não precisa se comportar igual o tempo inteiro.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d14-v01",
@@ -948,7 +1001,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Respiração e estado corporal conversam.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d14-v02",
@@ -984,7 +1039,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "O suspiro é uma pista. Não é um diagnóstico.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d15-v01",
@@ -1018,7 +1075,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Depois de horas focado, onde está sua respiração?",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d15-v02",
@@ -1052,7 +1111,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "O contexto muda a pergunta que eu faço.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d16-v01",
@@ -1086,7 +1147,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "O que acontece com sua respiração sob pressão?",
+      "cta_curto": "Observe sem controlar"
     },
     {
       "id": "launch-d16-v02",
@@ -1122,7 +1185,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Uma avaliação respiratória também olha para movimento.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d17-v01",
@@ -1157,7 +1222,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Onde você respira no meio de uma frase?",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d17-v02",
@@ -1192,7 +1259,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Não basta perguntar nariz ou boca. Eu quero saber quando.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d18-v01",
@@ -1226,7 +1295,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Você conhece técnicas. E o seu padrão cotidiano?",
+      "cta_curto": "Compartilhe"
     },
     {
       "id": "launch-d18-v02",
@@ -1262,7 +1333,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Eu observo a entrada do ar, mas não paro nela.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d19-v01",
@@ -1296,7 +1369,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Perceba sua respiração quando o dia termina.",
+      "cta_curto": "Observe à noite"
     },
     {
       "id": "launch-d19-v02",
@@ -1331,7 +1406,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Saber avaliar também é saber quando encaminhar.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d20-v01",
@@ -1366,7 +1443,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Você sabe onde respira durante uma conversa?",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d20-v02",
@@ -1401,7 +1480,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Respirar bem alguns minutos parado não conta o dia inteiro.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d21-v01",
@@ -1435,7 +1516,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Pranayama é prática. Seu cotidiano é outra observação. (Breathwork/Pranayamas)",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d21-v02",
@@ -1470,7 +1553,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Conhecer muitas técnicas não responde a esta pergunta.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d22-v01",
@@ -1505,7 +1590,10 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "O suspiro apareceu depois de quê?",
+      "cta_curto": "Observe",
+      "nota_revisao": "Por que suspiros…"
     },
     {
       "id": "launch-d22-v02",
@@ -1541,7 +1629,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Se sua dúvida aparece em movimento, eu quero compreender esse contexto.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d23-v01",
@@ -1576,7 +1666,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Falar também organiza quando você inspira e expira.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d23-v02",
@@ -1612,7 +1704,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Sua respiração precisa ser entendida dentro da sua rotina.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d24-v01",
@@ -1646,7 +1740,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Respiração não é uma fotografia congelada.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d24-v02",
@@ -1681,7 +1777,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Às vezes uma informação importante aparece fora da sessão.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d25-v01",
@@ -1716,7 +1814,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "O vídeo ensina o exercício. Mas conhece você?",
+      "cta_curto": "Compartilhe"
     },
     {
       "id": "launch-d25-v02",
@@ -1750,7 +1850,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Nem toda diferença precisa ser corrigida.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d26-v01",
@@ -1785,7 +1887,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Avaliação não precisa começar com um problema.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d26-v02",
@@ -1821,7 +1925,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "A via respiratória é uma informação dentro de um mapa maior.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d27-v01",
@@ -1856,7 +1962,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Quando sua boca entra na respiração?",
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d27-v02",
@@ -1890,7 +1998,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Uma mudança na respiração não explica tudo sozinha.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d28-v01",
@@ -1925,7 +2035,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Respiração é parte da investigação, não resposta para tudo.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d28-v02",
@@ -1960,7 +2072,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Eu não quero saber apenas como você respira. Quero saber quando muda.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d29-v01",
@@ -1995,7 +2109,9 @@
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Falta de ar não tem uma única causa.",
+      "cta_curto": "Compartilhe/acompanhe"
     },
     {
       "id": "launch-d29-v02",
@@ -2031,7 +2147,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "Meu trabalho não substitui uma investigação adequada.",
+      "cta_curto": "Link na bio → LP"
     },
     {
       "id": "launch-d30-v01",
@@ -2065,7 +2183,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "A prática termina. A respiração cotidiana continua.",
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d30-v02",
@@ -2100,7 +2220,9 @@
       "priority": "high",
       "production_mode": "avatar",
       "production_mode_source": "auto",
-      "production_mode_locked": false
+      "production_mode_locked": false,
+      "gancho_sugerido": "O que acontece ao longo do dia também importa na avaliação.",
+      "cta_curto": "Link na bio → LP"
     }
   ]
 }

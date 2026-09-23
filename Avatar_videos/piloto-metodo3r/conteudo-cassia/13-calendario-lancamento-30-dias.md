@@ -24,10 +24,12 @@ phase: descoberta
 target: autopercepcao-alc
 type: alc
 publico: autopercepcao
-pauta: Você já observou sua respiração sem tentar mudá-la?
+pauta: Você já observou sua respiração sem tentar mudá-la? Você já sentiu sua respiração?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Por alguns segundos, não faça nada.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -56,8 +58,10 @@ type: alc
 publico: suspiro-ar
 pauta: Você suspira várias vezes sem perceber?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Quantas vezes você suspirou hoje?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe durante o dia
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -87,8 +91,10 @@ type: alc
 publico: trabalho-foco
 pauta: Você prende a respiração quando se concentra?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: E sua respiração quando você fica muito concentrado?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe no trabalho
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -117,8 +123,10 @@ type: aut
 publico: tecnica-generica
 pauta: Técnica respiratória e avaliação não são a mesma coisa
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Antes da técnica, eu quero uma informação.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -148,8 +156,10 @@ type: alc
 publico: nasal-oral
 pauta: Por onde você está respirando agora?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Nariz ou boca? Não mude ainda.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -179,8 +189,10 @@ type: alc
 publico: postura-movimento
 pauta: Seus ombros sobem quando você respira?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Olhe seus ombros antes da próxima inspiração.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe sem corrigir
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -210,8 +222,10 @@ type: aut
 publico: suspiro-ar
 pauta: Um suspiro isolado não conta a história inteira
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Suspirar não significa que você respira errado.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -241,8 +255,10 @@ type: alc
 publico: movimento-exercicio
 pauta: O que acontece com sua respiração quando começa a caminhar?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Caminhe um pouco e observe isto.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Teste na próxima caminhada
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -272,8 +288,10 @@ type: alc
 publico: tecnica-generica
 pauta: Respirar mais fundo nem sempre é o primeiro passo
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Respirar melhor não é simplesmente puxar mais ar.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Compartilhe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -303,8 +321,10 @@ type: aut
 publico: nasal-oral
 pauta: Via respiratória é informação, não diagnóstico
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Nariz ou boca é só o começo da pergunta.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -334,8 +354,10 @@ type: alc
 publico: trabalho-foco
 pauta: O que muda na sua respiração durante uma reunião longa?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Terminou a reunião e soltou aquele suspiro?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe o contexto
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -364,8 +386,10 @@ type: alc
 publico: postura-movimento
 pauta: Onde o seu corpo se movimenta quando você respira?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Onde você vê sua respiração acontecendo?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -395,8 +419,10 @@ type: aut
 publico: movimento-exercicio
 pauta: Respiração em repouso e em movimento são situações diferentes
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Não avalie movimento com a régua do repouso.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -426,8 +452,10 @@ type: alc
 publico: nasal-oral
 pauta: Você respira da mesma forma em repouso e em movimento?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Sua via respiratória muda quando você se move?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -457,8 +485,10 @@ type: alc
 publico: suspiro-ar
 pauta: Em quais situações aparece vontade de puxar mais ar?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Quando aparece aquela vontade de puxar um ar grande?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Perceba quando acontece
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -488,8 +518,10 @@ type: aut
 publico: postura-movimento
 pauta: Respirar também é movimento
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Eu não observo apenas o ar.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -519,8 +551,10 @@ type: alc
 publico: tecnica-generica
 pauta: Uma técnica que funciona para alguém precisa funcionar para você?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: A mesma técnica serve para todo mundo?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Compartilhe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -549,9 +583,12 @@ target: trabalho-foco-aut
 type: aut
 publico: trabalho-foco
 pauta: Por que observar a respiração em contexto é diferente de observar parado
+nota_revisao: não entendi
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Eu não observo sua respiração só quando você está parado.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -580,8 +617,10 @@ type: alc
 publico: movimento-exercicio
 pauta: O que observar quando a respiração muda numa escada?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Subiu uma escada? Antes de julgar, observe.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -611,8 +650,10 @@ type: aut
 publico: autopercepcao
 pauta: Observar não significa procurar um problema
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Autopercepção não é caça ao defeito.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -641,8 +682,10 @@ type: alc
 publico: postura-movimento
 pauta: Peito, costelas e abdômen participam da respiração de formas diferentes
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Onde sua respiração parece se mover mais?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -672,8 +715,10 @@ type: aut
 publico: postura-movimento
 pauta: Por que postura sozinha não explica uma respiração
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Postura importa. Mas não conta a história inteira.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -703,8 +748,10 @@ type: aut
 publico: tecnica-generica
 pauta: Por que contexto deve vir antes da escolha de uma técnica
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Uma boa técnica fora de contexto continua fora de contexto.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -734,8 +781,10 @@ type: pro
 publico: tecnica-generica
 pauta: Por que o Método 3R não começa por uma receita pronta
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Eu não começo ensinando um exercício.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -766,8 +815,10 @@ type: alc
 publico: movimento-exercicio
 pauta: Como sua respiração se reorganiza depois do esforço?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Terminou o esforço. O que sua respiração faz agora?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -797,8 +848,10 @@ type: aut
 publico: movimento-exercicio
 pauta: A demanda do corpo muda e a respiração acompanha o contexto
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Sua respiração não precisa se comportar igual o tempo inteiro.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -828,8 +881,10 @@ type: aut
 publico: tensao-pressao
 pauta: Respiração e estado corporal não funcionam isoladamente
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Respiração e estado corporal conversam.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -858,8 +913,10 @@ type: pro
 publico: suspiro-ar
 pauta: Como o suspiro entra numa avaliação individual
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: O suspiro é uma pista. Não é um diagnóstico.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -890,8 +947,10 @@ type: alc
 publico: trabalho-foco
 pauta: O que observar após muitas horas no computador
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Depois de horas focado, onde está sua respiração?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -920,8 +979,10 @@ type: aut
 publico: trabalho-foco
 pauta: Por que tarefa, postura e respiração precisam ser compreendidas juntas
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: O contexto muda a pergunta que eu faço.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -950,8 +1011,10 @@ type: alc
 publico: tensao-pressao
 pauta: Sua respiração muda quando a pressão aumenta?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: O que acontece com sua respiração sob pressão?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe sem controlar
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -980,8 +1043,10 @@ type: pro
 publico: postura-movimento
 pauta: Como o movimento do corpo entra na avaliação
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Uma avaliação respiratória também olha para movimento.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1012,8 +1077,10 @@ type: aut
 publico: fala-voz
 pauta: Fala e respiração precisam dividir o mesmo tempo
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Onde você respira no meio de uma frase?
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1043,8 +1110,10 @@ type: aut
 publico: nasal-oral
 pauta: Por que importa saber quando a via respiratória muda
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Não basta perguntar nariz ou boca. Eu quero saber quando.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1074,8 +1143,10 @@ type: alc
 publico: yoga-breathwork
 pauta: Você pratica respiração, mas como respira fora da prática?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Você conhece técnicas. E o seu padrão cotidiano?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Compartilhe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1104,8 +1175,10 @@ type: pro
 publico: nasal-oral
 pauta: Como a via respiratória entra na avaliação individual
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Eu observo a entrada do ar, mas não paro nela.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1136,8 +1209,10 @@ type: alc
 publico: sono-desacelerar
 pauta: Sua respiração parece diferente quando o dia desacelera?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Perceba sua respiração quando o dia termina.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe à noite
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1166,8 +1241,10 @@ type: aut
 publico: desconforto-investigado
 pauta: Uma avaliação responsável precisa reconhecer seus próprios limites
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Saber avaliar também é saber quando encaminhar.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1197,8 +1274,10 @@ type: alc
 publico: fala-voz
 pauta: Você percebe sua respiração enquanto fala?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Você sabe onde respira durante uma conversa?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1228,8 +1307,10 @@ type: pro
 publico: trabalho-foco
 pauta: Como a rotina profissional entra na avaliação respiratória
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Respirar bem alguns minutos parado não conta o dia inteiro.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1259,8 +1340,10 @@ type: aut
 publico: yoga-breathwork
 pauta: Técnica deliberada e padrão respiratório espontâneo são coisas diferentes
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Pranayama é prática. Seu cotidiano é outra observação. (Breathwork/Pranayamas)
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1289,8 +1372,10 @@ type: pro
 publico: yoga-breathwork
 pauta: Por que conhecer várias técnicas não substitui compreender seu padrão
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Conhecer muitas técnicas não responde a esta pergunta.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1319,9 +1404,12 @@ target: suspiro-ar-alc
 type: alc
 publico: suspiro-ar
 pauta: Suspiro depois de foco ou reunião: por que observar o contexto
+nota_revisao: Por que suspiros…
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: O suspiro apareceu depois de quê?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1351,8 +1439,10 @@ type: pro
 publico: movimento-exercicio
 pauta: Como movimento pode fazer parte de uma avaliação individual
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Se sua dúvida aparece em movimento, eu quero compreender esse contexto.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1383,8 +1473,10 @@ type: aut
 publico: fala-voz
 pauta: Por que falar altera a organização temporal da respiração
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Falar também organiza quando você inspira e expira.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1414,8 +1506,10 @@ type: pro
 publico: fala-voz
 pauta: Por que quem usa muito a voz também deve explicar sua rotina
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Sua respiração precisa ser entendida dentro da sua rotina.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1446,8 +1540,10 @@ type: aut
 publico: sono-desacelerar
 pauta: O padrão respiratório não precisa ficar idêntico o dia inteiro
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Respiração não é uma fotografia congelada.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1476,8 +1572,10 @@ type: pro
 publico: sono-desacelerar
 pauta: Por que perguntas sobre descanso fazem parte da conversa inicial
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Às vezes uma informação importante aparece fora da sessão.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1507,8 +1605,10 @@ type: alc
 publico: tecnica-generica
 pauta: Copiar um exercício respiratório da internet: qual informação está faltando?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: O vídeo ensina o exercício. Mas conhece você?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Compartilhe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1538,8 +1638,10 @@ type: aut
 publico: autopercepcao
 pauta: Por que perceber variação não significa encontrar uma alteração
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Nem toda diferença precisa ser corrigida.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1568,8 +1670,10 @@ type: pro
 publico: autopercepcao
 pauta: Você precisa ter uma queixa para conhecer seu padrão respiratório?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Avaliação não precisa começar com um problema.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1599,8 +1703,10 @@ type: pro
 publico: nasal-oral
 pauta: O que acontece depois de observar nariz ou boca
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: A via respiratória é uma informação dentro de um mapa maior.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1631,8 +1737,10 @@ type: alc
 publico: nasal-oral
 pauta: Em quais momentos você percebe que começa a respirar pela boca?
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Quando sua boca entra na respiração?
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Observe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1662,8 +1770,10 @@ type: aut
 publico: tensao-pressao
 pauta: Por que evitar explicações de causa única em respiração
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Uma mudança na respiração não explica tudo sozinha.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1692,8 +1802,10 @@ type: aut
 publico: desconforto-investigado
 pauta: Nem todo desconforto respiratório deve ser interpretado pela forma de respirar
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Respiração é parte da investigação, não resposta para tudo.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1723,8 +1835,10 @@ type: pro
 publico: tensao-pressao
 pauta: Por que a avaliação pergunta em quais situações sua respiração muda
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Eu não quero saber apenas como você respira. Quero saber quando muda.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1754,8 +1868,10 @@ type: alc
 publico: desconforto-investigado
 pauta: Nem todo desconforto respiratório tem a mesma explicação
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Falta de ar não tem uma única causa.
 objetivo: gerar identificação e observação sem venda
 cta: Observe
+cta_curto: Compartilhe/acompanhe
 cta_policy: non_commercial
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1785,8 +1901,10 @@ type: pro
 publico: desconforto-investigado
 pauta: Qual é o papel complementar da avaliação respiratória
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: Meu trabalho não substitui uma investigação adequada.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1817,8 +1935,10 @@ type: aut
 publico: yoga-breathwork
 pauta: O que observar fora das práticas formais de respiração
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: A prática termina. A respiração cotidiana continua.
 objetivo: ensinar distinção concreta
 cta: Salve
+cta_curto: Salve
 cta_policy: educational
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
@@ -1847,8 +1967,10 @@ type: pro
 publico: sono-desacelerar
 pauta: Como hábitos e contextos entram no mapa individual
 gancho_direcao: derivado do calendário fonte
+gancho_sugerido: O que acontece ao longo do dia também importa na avaliação.
 objetivo: apresentar avaliação e direcionar para cadastro na LP
 cta: Se quiser entender melhor como funciona a avaliação, acesse o link na bio e preencha seus dados.
+cta_curto: Link na bio → LP
 cta_policy: conversion_lp
 source_base_files:
   - 01-identidade-e-tom-de-voz.md
