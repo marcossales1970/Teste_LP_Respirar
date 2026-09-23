@@ -1,8 +1,8 @@
-# 07 - Limites e Alegacoes
+# 07 - Limites e Alegações
 
 ## PROHIBITED
 
-Diagnostico, garantia, cura, substituicao de atendimento medico, causa unica, suspiro como diagnostico, exercicio universal, medo, voce respira errado, isso causa sua ansiedade, isso causa sua falta de ar, resultado garantido, caso real inventado.
+Diagnóstico, garantia, cura, substituição de atendimento médico, causa única, suspiro como diagnóstico, exercício universal, medo, você respira errado, isso causa sua ansiedade, isso causa sua falta de ar, resultado garantido, caso real inventado.
 
 ## APPROVED_BRAND
 

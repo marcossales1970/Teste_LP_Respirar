@@ -2,12 +2,12 @@
 
 ## ALCANCE - alc
 
-25 a 40s. Identificacao, curiosidade, observacao. Nao vender.
+25 a 40s. Identificação, curiosidade, observação. Não vender.
 
 ## AUTORIDADE - aut
 
-35 a 60s. Ensinar distincao e demonstrar raciocinio. Nao virar pitch.
+35 a 60s. Ensinar distinção e demonstrar raciocínio. Não virar pitch.
 
 ## PROMOCIONAL - pro
 
-30 a 45s. Apresentar avaliacao e direcionar para link na bio -> LP -> formulario.
+30 a 45s. Apresentar avaliação e direcionar para link na bio -> LP -> formulário.

@@ -1,5 +1,5 @@
-# 04 - Dores, Cenas e Situacoes
+# 04 - Dores, Cenas e Situações
 
 ## EDITORIAL_PROPOSAL
 
-Cenas: trabalho e foco, pressao, suspiros, movimento, nasal/oral, postura, desaceleracao, tecnicas genericas, fala/voz, yoga/breathwork, autopercepcao e desconforto investigado. Nao tratar como caso real.
+Cenas: trabalho e foco, pressão, suspiros, movimento, nasal/oral, postura, desaceleração, técnicas genéricas, fala/voz, yoga/breathwork, autopercepção e desconforto investigado. Não tratar como caso real.

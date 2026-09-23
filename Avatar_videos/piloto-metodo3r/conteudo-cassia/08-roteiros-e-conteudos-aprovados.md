@@ -1,5 +1,5 @@
-# 08 - Roteiros e Conteudos Aprovados
+# 08 - Roteiros e Conteúdos Aprovados
 
 ## NEEDS_CASSIA_VALIDATION
 
-Roteiros piloto em ../roteiros.md precisam de validacao de Cassia antes de render.
+Roteiros piloto em ../roteiros.md precisam de validação de Cássia antes de render.

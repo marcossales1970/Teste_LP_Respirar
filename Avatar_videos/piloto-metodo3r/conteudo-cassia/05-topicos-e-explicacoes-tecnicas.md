@@ -1,5 +1,5 @@
-# 05 - Topicos e Explicacoes Tecnicas
+# 05 - Tópicos e Explicações Técnicas
 
 ## TECHNICAL_REFERENCE
 
-Padrao respiratorio envolve ritmo, profundidade aparente, pausas, suspiros, coordenacao toracoabdominal, via respiratoria e musculatura acessoria. Nao existe marcador visual unico para diagnostico. Tecnica e avaliacao sao coisas diferentes.
+Padrão respiratório envolve ritmo, profundidade aparente, pausas, suspiros, coordenação toracoabdominal, via respiratória e musculatura acessória. Não existe marcador visual único para diagnóstico. Técnica e avaliação são coisas diferentes.
