@@ -7,6 +7,8 @@ Dia 14, slot 1 · função editorial **AUT** · modo **avatar** · alvo `tensao-
 - Pauta (o gancho, já definido no calendário): Respiração e estado corporal não funcionam isoladamente
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Diferencie sinal percebido, contexto de pressão e conclusão clínica.
+- Gancho sugerido pela revisão editorial: Respiração e estado corporal conversam.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

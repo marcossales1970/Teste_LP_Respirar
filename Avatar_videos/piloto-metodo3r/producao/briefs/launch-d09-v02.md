@@ -7,7 +7,10 @@ Dia 9, slot 2 · função editorial **AUT** · modo **avatar** · alvo `trabalho
 - Pauta (o gancho, já definido no calendário): Por que observar a respiração em contexto é diferente de observar parado
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Explique como foco, tensão e padrão respiratório podem ser observados sem concluir uma causa.
+- Gancho sugerido pela revisão editorial: Eu não observo sua respiração só quando você está parado.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
+- ATENÇÃO, pendência da revisão nesta pauta: (nao entendi)
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)
 

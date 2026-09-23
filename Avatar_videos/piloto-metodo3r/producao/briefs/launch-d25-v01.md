@@ -7,6 +7,8 @@ Dia 25, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `te
 - Pauta (o gancho, já definido no calendário): Copiar um exercício respiratório da internet: qual informação está faltando?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Antes de copiar uma técnica respiratória, observe o que seu corpo já está fazendo.
+- Gancho sugerido pela revisão editorial: O vídeo ensina o exercício. Mas conhece você?
+- Chamada curta revisada: Compartilhe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-primeiro`)

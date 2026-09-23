@@ -7,6 +7,8 @@ Dia 15, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `tr
 - Pauta (o gancho, já definido no calendário): O que observar após muitas horas no computador
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Observe se a respiração muda quando você tenta manter o foco no trabalho.
+- Gancho sugerido pela revisão editorial: Depois de horas focado, onde está sua respiração?
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `cena-primeiro`)

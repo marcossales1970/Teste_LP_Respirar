@@ -7,6 +7,8 @@ Dia 20, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `fa
 - Pauta (o gancho, já definido no calendário): Você percebe sua respiração enquanto fala?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Observe como fala, pausas e respiração se organizam, sem rotular o padrão.
+- Gancho sugerido pela revisão editorial: Você sabe onde respira durante uma conversa?
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-contexto-meio`)

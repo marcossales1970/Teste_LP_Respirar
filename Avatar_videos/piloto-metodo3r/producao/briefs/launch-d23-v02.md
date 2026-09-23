@@ -7,6 +7,8 @@ Dia 23, slot 2 · função editorial **PRO** · modo **avatar** · alvo `fala-vo
 - Pauta (o gancho, já definido no calendário): Por que quem usa muito a voz também deve explicar sua rotina
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Apresente como fala e voz podem integrar a conversa e a observação do padrão respiratório.
+- Gancho sugerido pela revisão editorial: Sua respiração precisa ser entendida dentro da sua rotina.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

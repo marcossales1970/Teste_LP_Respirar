@@ -7,6 +7,8 @@ Dia 8, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `sus
 - Pauta (o gancho, já definido no calendário): Em quais situações aparece vontade de puxar mais ar?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: A necessidade frequente de suspirar pode ser percebida sem presumir o motivo.
+- Gancho sugerido pela revisão editorial: Quando aparece aquela vontade de puxar um ar grande?
+- Chamada curta revisada: Perceba quando acontece
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-contexto-meio`)

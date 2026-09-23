@@ -7,6 +7,8 @@ Dia 11, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `po
 - Pauta (o gancho, já definido no calendário): Peito, costelas e abdômen participam da respiração de formas diferentes
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Postura e respiração mudam juntas durante o dia, sem que uma imagem isolada explique tudo.
+- Gancho sugerido pela revisão editorial: Onde sua respiração parece se mover mais?
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-contexto-meio`)

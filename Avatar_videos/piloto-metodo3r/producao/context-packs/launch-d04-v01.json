@@ -1,6 +1,6 @@
 {
   "id": "launch-d04-v01",
-  "generatedAt": "2026-09-22T23:35:18.801Z",
+  "generatedAt": "2026-09-23T00:12:36.976Z",
   "brandId": "metodo3r",
   "production_mode": "avatar",
   "day": 4,
@@ -10,6 +10,8 @@
   "phase": "descoberta",
   "publico": "suspiro-ar",
   "pauta": "Um suspiro isolado não conta a história inteira",
+  "ganchoSugerido": "Suspirar não significa que você respira errado.",
+  "ctaCurto": "Salve",
   "tese": "ensinar distinção concreta",
   "cta": "Salve",
   "ctaPolicy": "educational",

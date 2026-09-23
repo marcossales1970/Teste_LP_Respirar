@@ -7,6 +7,8 @@ Dia 5, slot 2 · função editorial **AUT** · modo **avatar** · alvo `nasal-or
 - Pauta (o gancho, já definido no calendário): Via respiratória é informação, não diagnóstico
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Explique que via respiratória, contexto e conforto precisam ser considerados juntos.
+- Gancho sugerido pela revisão editorial: Nariz ou boca é só o começo da pergunta.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

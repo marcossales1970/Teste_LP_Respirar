@@ -4,9 +4,11 @@ Dia 1, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `aut
 
 ## O que esta peça precisa fazer
 
-- Pauta (o gancho, já definido no calendário): Você já observou sua respiração sem tentar mudá-la?
+- Pauta (o gancho, já definido no calendário): Você já observou sua respiração sem tentar mudá-la? Você já sentiu sua respiração?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Você não precisa corrigir a respiração para começar a percebê-la.
+- Gancho sugerido pela revisão editorial: Por alguns segundos, não faça nada.
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-primeiro`)

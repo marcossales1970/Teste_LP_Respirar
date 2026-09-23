@@ -7,6 +7,8 @@ Dia 7, slot 2 · função editorial **ALC** · modo **agnes_video** · alvo `nas
 - Pauta (o gancho, já definido no calendário): Você respira da mesma forma em repouso e em movimento?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Perceber quando o ar passa pelo nariz ou pela boca é observação, não correção automática.
+- Gancho sugerido pela revisão editorial: Sua via respiratória muda quando você se move?
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `cena-primeiro`)

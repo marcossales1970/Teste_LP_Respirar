@@ -7,6 +7,8 @@ Dia 11, slot 2 · função editorial **AUT** · modo **avatar** · alvo `postura
 - Pauta (o gancho, já definido no calendário): Por que postura sozinha não explica uma respiração
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Demonstre movimentos de tórax, abdômen e costelas sem inferir diagnóstico.
+- Gancho sugerido pela revisão editorial: Postura importa. Mas não conta a história inteira.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

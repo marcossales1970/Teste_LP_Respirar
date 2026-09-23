@@ -7,6 +7,8 @@ Dia 29, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `de
 - Pauta (o gancho, já definido no calendário): Nem todo desconforto respiratório tem a mesma explicação
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Desconforto respiratório merece contexto e, em sinais de alerta, atendimento de saúde.
+- Gancho sugerido pela revisão editorial: Falta de ar não tem uma única causa.
+- Chamada curta revisada: Compartilhe/acompanhe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-contexto-meio`)

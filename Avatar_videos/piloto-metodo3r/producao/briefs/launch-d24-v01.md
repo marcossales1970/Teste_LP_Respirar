@@ -7,6 +7,8 @@ Dia 24, slot 1 · função editorial **AUT** · modo **avatar** · alvo `sono-de
 - Pauta (o gancho, já definido no calendário): O padrão respiratório não precisa ficar idêntico o dia inteiro
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Diferencie uma observação respiratória segura de uma prescrição universal para dormir.
+- Gancho sugerido pela revisão editorial: Respiração não é uma fotografia congelada.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

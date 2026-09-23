@@ -7,6 +7,8 @@ Dia 23, slot 1 · função editorial **AUT** · modo **avatar** · alvo `fala-vo
 - Pauta (o gancho, já definido no calendário): Por que falar altera a organização temporal da respiração
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Ensine uma observação simples da coordenação entre frase, pausa e entrada de ar.
+- Gancho sugerido pela revisão editorial: Falar também organiza quando você inspira e expira.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

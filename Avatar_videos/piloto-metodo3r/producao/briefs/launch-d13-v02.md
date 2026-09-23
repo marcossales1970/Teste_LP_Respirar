@@ -7,6 +7,8 @@ Dia 13, slot 2 · função editorial **AUT** · modo **avatar** · alvo `movimen
 - Pauta (o gancho, já definido no calendário): A demanda do corpo muda e a respiração acompanha o contexto
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Ensine a distinguir esforço esperado de um sinal que merece investigação profissional.
+- Gancho sugerido pela revisão editorial: Sua respiração não precisa se comportar igual o tempo inteiro.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

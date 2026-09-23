@@ -7,6 +7,8 @@ Dia 27, slot 2 · função editorial **AUT** · modo **avatar** · alvo `tensao-
 - Pauta (o gancho, já definido no calendário): Por que evitar explicações de causa única em respiração
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Diferencie sinal percebido, contexto de pressão e conclusão clínica.
+- Gancho sugerido pela revisão editorial: Uma mudança na respiração não explica tudo sozinha.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

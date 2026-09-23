@@ -7,6 +7,8 @@ Dia 19, slot 2 · função editorial **AUT** · modo **avatar** · alvo `desconf
 - Pauta (o gancho, já definido no calendário): Uma avaliação responsável precisa reconhecer seus próprios limites
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Explique limites entre conteúdo educativo, avaliação respiratória e investigação médica.
+- Gancho sugerido pela revisão editorial: Saber avaliar também é saber quando encaminhar.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

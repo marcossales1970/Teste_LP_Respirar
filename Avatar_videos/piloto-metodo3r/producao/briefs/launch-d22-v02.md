@@ -7,6 +7,8 @@ Dia 22, slot 2 · função editorial **PRO** · modo **avatar** · alvo `movimen
 - Pauta (o gancho, já definido no calendário): Como movimento pode fazer parte de uma avaliação individual
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Mostre como a avaliação observa resposta ao movimento e recuperação no contexto individual.
+- Gancho sugerido pela revisão editorial: Se sua dúvida aparece em movimento, eu quero compreender esse contexto.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

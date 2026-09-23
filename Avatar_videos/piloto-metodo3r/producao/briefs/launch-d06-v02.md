@@ -7,6 +7,8 @@ Dia 6, slot 2 · função editorial **ALC** · modo **agnes_video** · alvo `pos
 - Pauta (o gancho, já definido no calendário): Onde o seu corpo se movimenta quando você respira?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Postura e respiração mudam juntas durante o dia, sem que uma imagem isolada explique tudo.
+- Gancho sugerido pela revisão editorial: Onde você vê sua respiração acontecendo?
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-contexto-meio`)

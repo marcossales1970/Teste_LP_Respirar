@@ -1,6 +1,6 @@
 {
   "id": "launch-d03-v02",
-  "generatedAt": "2026-09-22T23:35:18.782Z",
+  "generatedAt": "2026-09-23T00:12:36.939Z",
   "brandId": "metodo3r",
   "production_mode": "agnes_video",
   "day": 3,
@@ -10,6 +10,8 @@
   "phase": "descoberta",
   "publico": "postura-movimento",
   "pauta": "Seus ombros sobem quando você respira?",
+  "ganchoSugerido": "Olhe seus ombros antes da próxima inspiração.",
+  "ctaCurto": "Observe sem corrigir",
   "tese": "gerar identificação e observação sem venda",
   "cta": "Observe",
   "ctaPolicy": "non_commercial",

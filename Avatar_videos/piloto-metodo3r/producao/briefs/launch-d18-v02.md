@@ -7,6 +7,8 @@ Dia 18, slot 2 · função editorial **PRO** · modo **avatar** · alvo `nasal-o
 - Pauta (o gancho, já definido no calendário): Como a via respiratória entra na avaliação individual
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Apresente como a via respiratória é observada numa avaliação individual.
+- Gancho sugerido pela revisão editorial: Eu observo a entrada do ar, mas não paro nela.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

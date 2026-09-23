@@ -7,6 +7,8 @@ Dia 25, slot 2 · função editorial **AUT** · modo **avatar** · alvo `autoper
 - Pauta (o gancho, já definido no calendário): Por que perceber variação não significa encontrar uma alteração
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Ensine a diferença entre perceber um padrão e atribuir a ele um diagnóstico.
+- Gancho sugerido pela revisão editorial: Nem toda diferença precisa ser corrigida.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

@@ -7,6 +7,8 @@ Dia 24, slot 2 · função editorial **PRO** · modo **avatar** · alvo `sono-de
 - Pauta (o gancho, já definido no calendário): Por que perguntas sobre descanso fazem parte da conversa inicial
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Mostre quando compreender o padrão individual pode orientar práticas, sem prometer tratar insônia.
+- Gancho sugerido pela revisão editorial: Às vezes uma informação importante aparece fora da sessão.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

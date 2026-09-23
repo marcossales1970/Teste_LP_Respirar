@@ -7,6 +7,8 @@ Dia 15, slot 2 · função editorial **AUT** · modo **avatar** · alvo `trabalh
 - Pauta (o gancho, já definido no calendário): Por que tarefa, postura e respiração precisam ser compreendidas juntas
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Explique como foco, tensão e padrão respiratório podem ser observados sem concluir uma causa.
+- Gancho sugerido pela revisão editorial: O contexto muda a pergunta que eu faço.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

@@ -7,6 +7,8 @@ Dia 30, slot 1 · função editorial **AUT** · modo **avatar** · alvo `yoga-br
 - Pauta (o gancho, já definido no calendário): O que observar fora das práticas formais de respiração
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Diferencie prática guiada, auto-observação e indicação individual responsável.
+- Gancho sugerido pela revisão editorial: A prática termina. A respiração cotidiana continua.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

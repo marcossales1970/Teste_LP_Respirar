@@ -7,6 +7,8 @@ Dia 28, slot 2 · função editorial **PRO** · modo **avatar** · alvo `tensao-
 - Pauta (o gancho, já definido no calendário): Por que a avaliação pergunta em quais situações sua respiração muda
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Apresente a avaliação como forma de observar respiração, postura e contexto sem receita genérica.
+- Gancho sugerido pela revisão editorial: Eu não quero saber apenas como você respira. Quero saber quando muda.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

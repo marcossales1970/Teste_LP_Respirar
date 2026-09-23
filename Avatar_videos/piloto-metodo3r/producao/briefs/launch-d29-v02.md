@@ -7,6 +7,8 @@ Dia 29, slot 2 · função editorial **PRO** · modo **avatar** · alvo `desconf
 - Pauta (o gancho, já definido no calendário): Qual é o papel complementar da avaliação respiratória
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Apresente a avaliação respiratória apenas quando não houver sinal de urgência e sem substituir cuidado médico.
+- Gancho sugerido pela revisão editorial: Meu trabalho não substitui uma investigação adequada.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

@@ -7,6 +7,8 @@ Dia 5, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `tec
 - Pauta (o gancho, já definido no calendário): Respirar mais fundo nem sempre é o primeiro passo
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Antes de copiar uma técnica respiratória, observe o que seu corpo já está fazendo.
+- Gancho sugerido pela revisão editorial: Respirar melhor não é simplesmente puxar mais ar.
+- Chamada curta revisada: Compartilhe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-contexto-meio`)

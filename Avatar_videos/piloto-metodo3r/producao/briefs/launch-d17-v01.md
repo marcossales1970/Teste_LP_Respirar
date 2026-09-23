@@ -7,6 +7,8 @@ Dia 17, slot 1 · função editorial **AUT** · modo **avatar** · alvo `fala-vo
 - Pauta (o gancho, já definido no calendário): Fala e respiração precisam dividir o mesmo tempo
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Ensine uma observação simples da coordenação entre frase, pausa e entrada de ar.
+- Gancho sugerido pela revisão editorial: Onde você respira no meio de uma frase?
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

@@ -7,6 +7,8 @@ Dia 14, slot 2 · função editorial **PRO** · modo **avatar** · alvo `suspiro
 - Pauta (o gancho, já definido no calendário): Como o suspiro entra numa avaliação individual
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Conecte a percepção recorrente de suspiro a uma avaliação individual, sem diagnóstico ou promessa.
+- Gancho sugerido pela revisão editorial: O suspiro é uma pista. Não é um diagnóstico.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

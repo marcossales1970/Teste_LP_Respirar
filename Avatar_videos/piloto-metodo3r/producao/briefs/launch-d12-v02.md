@@ -7,6 +7,8 @@ Dia 12, slot 2 · função editorial **PRO** · modo **avatar** · alvo `tecnica
 - Pauta (o gancho, já definido no calendário): Por que o Método 3R não começa por uma receita pronta
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Mostre por que avaliação individual vem antes de recomendar uma prática respiratória.
+- Gancho sugerido pela revisão editorial: Eu não começo ensinando um exercício.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

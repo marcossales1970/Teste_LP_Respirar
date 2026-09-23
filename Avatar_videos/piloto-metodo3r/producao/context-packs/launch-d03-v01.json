@@ -1,6 +1,6 @@
 {
   "id": "launch-d03-v01",
-  "generatedAt": "2026-09-22T23:35:18.757Z",
+  "generatedAt": "2026-09-23T00:12:36.892Z",
   "brandId": "metodo3r",
   "production_mode": "agnes_video",
   "day": 3,
@@ -10,6 +10,8 @@
   "phase": "descoberta",
   "publico": "nasal-oral",
   "pauta": "Por onde você está respirando agora?",
+  "ganchoSugerido": "Nariz ou boca? Não mude ainda.",
+  "ctaCurto": "Observe",
   "tese": "gerar identificação e observação sem venda",
   "cta": "Observe",
   "ctaPolicy": "non_commercial",

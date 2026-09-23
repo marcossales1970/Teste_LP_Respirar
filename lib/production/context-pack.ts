@@ -23,6 +23,9 @@ export type CalendarItem = {
   restricoes: string[];
   status: string;
   priority: string;
+  gancho_sugerido?: string;
+  cta_curto?: string;
+  nota_revisao?: string;
   status_history?: Array<{ status: string; at: string }>;
   production_mode?: ProductionMode;
   production_mode_source?: ProductionModeSource;
@@ -41,6 +44,9 @@ export type ContextPack = {
   phase: string;
   publico: string;
   pauta: string;
+  ganchoSugerido?: string;
+  ctaCurto?: string;
+  notaRevisao?: string;
   tese: string;
   cta: string;
   ctaPolicy: string;
@@ -89,6 +95,9 @@ export function buildContextPack(item: CalendarItem, itemIndex = 0): ContextPack
     phase: item.phase,
     publico: item.publico,
     pauta: item.pauta,
+    ganchoSugerido: item.gancho_sugerido,
+    ctaCurto: item.cta_curto,
+    notaRevisao: item.nota_revisao,
     tese: item.objetivo,
     cta: item.cta,
     ctaPolicy: item.cta_policy,

@@ -32,6 +32,7 @@ export type ScriptPack = {
   productionMode?: string;
   structureKind?: StructureKind;
   structureVariant?: string;
+  ctaCurto?: string;
   caption?: string;
   warnings?: string[];
 };
@@ -168,6 +169,7 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
     fullText,
     caption: buildCaption(pack, fullText, copy),
     cta: pack.cta,
+    ctaCurto: pack.ctaCurto,
     deliveryNotes: profile.tone.deliveryNotes,
     prohibited: pack.proibido,
     nextGate: "human_script_review",

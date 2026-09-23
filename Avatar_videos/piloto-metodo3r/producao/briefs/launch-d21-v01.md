@@ -7,6 +7,8 @@ Dia 21, slot 1 · função editorial **AUT** · modo **avatar** · alvo `yoga-br
 - Pauta (o gancho, já definido no calendário): Técnica deliberada e padrão respiratório espontâneo são coisas diferentes
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Diferencie prática guiada, auto-observação e indicação individual responsável.
+- Gancho sugerido pela revisão editorial: Pranayama é prática. Seu cotidiano é outra observação. (Breathwork/Pranayamas)
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

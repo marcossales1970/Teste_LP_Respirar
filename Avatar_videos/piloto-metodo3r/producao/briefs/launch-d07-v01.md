@@ -7,6 +7,8 @@ Dia 7, slot 1 · função editorial **AUT** · modo **avatar** · alvo `moviment
 - Pauta (o gancho, já definido no calendário): Respiração em repouso e em movimento são situações diferentes
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Ensine a distinguir esforço esperado de um sinal que merece investigação profissional.
+- Gancho sugerido pela revisão editorial: Não avalie movimento com a régua do repouso.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

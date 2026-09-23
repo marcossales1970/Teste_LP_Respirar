@@ -7,6 +7,8 @@ Dia 26, slot 2 · função editorial **PRO** · modo **avatar** · alvo `nasal-o
 - Pauta (o gancho, já definido no calendário): O que acontece depois de observar nariz ou boca
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Apresente como a via respiratória é observada numa avaliação individual.
+- Gancho sugerido pela revisão editorial: A via respiratória é uma informação dentro de um mapa maior.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

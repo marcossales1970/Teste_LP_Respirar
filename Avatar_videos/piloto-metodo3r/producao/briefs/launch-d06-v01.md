@@ -7,6 +7,8 @@ Dia 6, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `tra
 - Pauta (o gancho, já definido no calendário): O que muda na sua respiração durante uma reunião longa?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Observe se a respiração muda quando você tenta manter o foco no trabalho.
+- Gancho sugerido pela revisão editorial: Terminou a reunião e soltou aquele suspiro?
+- Chamada curta revisada: Observe o contexto
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `cena-primeiro`)

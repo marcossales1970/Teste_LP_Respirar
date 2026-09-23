@@ -7,6 +7,8 @@ Dia 8, slot 2 · função editorial **AUT** · modo **avatar** · alvo `postura-
 - Pauta (o gancho, já definido no calendário): Respirar também é movimento
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Demonstre movimentos de tórax, abdômen e costelas sem inferir diagnóstico.
+- Gancho sugerido pela revisão editorial: Eu não observo apenas o ar.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

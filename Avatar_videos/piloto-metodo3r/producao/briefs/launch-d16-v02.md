@@ -7,6 +7,8 @@ Dia 16, slot 2 · função editorial **PRO** · modo **avatar** · alvo `postura
 - Pauta (o gancho, já definido no calendário): Como o movimento do corpo entra na avaliação
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Explique como biomecânica e postura entram no mapa respiratório individual.
+- Gancho sugerido pela revisão editorial: Uma avaliação respiratória também olha para movimento.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

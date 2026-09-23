@@ -7,6 +7,8 @@ Dia 16, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `te
 - Pauta (o gancho, já definido no calendário): Sua respiração muda quando a pressão aumenta?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Tensão em pescoço, ombros ou tórax é um convite à observação, não um diagnóstico.
+- Gancho sugerido pela revisão editorial: O que acontece com sua respiração sob pressão?
+- Chamada curta revisada: Observe sem controlar
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-primeiro`)

@@ -7,6 +7,8 @@ Dia 28, slot 1 · função editorial **AUT** · modo **avatar** · alvo `desconf
 - Pauta (o gancho, já definido no calendário): Nem todo desconforto respiratório deve ser interpretado pela forma de respirar
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Explique limites entre conteúdo educativo, avaliação respiratória e investigação médica.
+- Gancho sugerido pela revisão editorial: Respiração é parte da investigação, não resposta para tudo.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

@@ -7,6 +7,8 @@ Dia 20, slot 2 · função editorial **PRO** · modo **avatar** · alvo `trabalh
 - Pauta (o gancho, já definido no calendário): Como a rotina profissional entra na avaliação respiratória
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Mostre por que uma avaliação individual ajuda a compreender mudanças respiratórias durante o trabalho.
+- Gancho sugerido pela revisão editorial: Respirar bem alguns minutos parado não conta o dia inteiro.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-caminho-pauta`)

@@ -7,6 +7,8 @@ Dia 9, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `tec
 - Pauta (o gancho, já definido no calendário): Uma técnica que funciona para alguém precisa funcionar para você?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Antes de copiar uma técnica respiratória, observe o que seu corpo já está fazendo.
+- Gancho sugerido pela revisão editorial: A mesma técnica serve para todo mundo?
+- Chamada curta revisada: Compartilhe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `cena-primeiro`)

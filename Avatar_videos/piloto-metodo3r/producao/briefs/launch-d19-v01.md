@@ -7,6 +7,8 @@ Dia 19, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `so
 - Pauta (o gancho, já definido no calendário): Sua respiração parece diferente quando o dia desacelera?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Perceba o padrão respiratório ao desacelerar, sem prometer que uma técnica resolverá o sono.
+- Gancho sugerido pela revisão editorial: Perceba sua respiração quando o dia termina.
+- Chamada curta revisada: Observe à noite
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-primeiro`)

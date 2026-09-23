@@ -7,6 +7,8 @@ Dia 10, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `mo
 - Pauta (o gancho, já definido no calendário): O que observar quando a respiração muda numa escada?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Observe como a respiração e a recuperação mudam com o movimento ou exercício.
+- Gancho sugerido pela revisão editorial: Subiu uma escada? Antes de julgar, observe.
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-primeiro`)

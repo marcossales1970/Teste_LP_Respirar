@@ -7,6 +7,8 @@ Dia 26, slot 1 · função editorial **PRO** · modo **avatar** · alvo `autoper
 - Pauta (o gancho, já definido no calendário): Você precisa ter uma queixa para conhecer seu padrão respiratório?
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
 - Brief do alvo: Mostre como percepções da rotina ajudam a construir um mapa respiratório individual.
+- Gancho sugerido pela revisão editorial: Avaliação não precisa começar com um problema.
+- Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-caminho`)

@@ -7,7 +7,10 @@ Dia 22, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `su
 - Pauta (o gancho, já definido no calendário): Suspiro depois de foco ou reunião: por que observar o contexto
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: A necessidade frequente de suspirar pode ser percebida sem presumir o motivo.
+- Gancho sugerido pela revisão editorial: O suspiro apareceu depois de quê?
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
+- ATENÇÃO, pendência da revisão nesta pauta: (Por que suspiros…)
 
 ## Estrutura obrigatória das cenas (variante `pergunta-primeiro`)
 

@@ -7,6 +7,8 @@ Dia 4, slot 2 · função editorial **ALC** · modo **agnes_video** · alvo `mov
 - Pauta (o gancho, já definido no calendário): O que acontece com sua respiração quando começa a caminhar?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Observe como a respiração e a recuperação mudam com o movimento ou exercício.
+- Gancho sugerido pela revisão editorial: Caminhe um pouco e observe isto.
+- Chamada curta revisada: Teste na próxima caminhada
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `cena-primeiro`)

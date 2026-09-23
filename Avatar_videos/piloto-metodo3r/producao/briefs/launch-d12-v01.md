@@ -7,6 +7,8 @@ Dia 12, slot 1 · função editorial **AUT** · modo **avatar** · alvo `tecnica
 - Pauta (o gancho, já definido no calendário): Por que contexto deve vir antes da escolha de uma técnica
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Explique por que observar o padrão vem antes de escolher uma técnica.
+- Gancho sugerido pela revisão editorial: Uma boa técnica fora de contexto continua fora de contexto.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-pauta-autoridade`)

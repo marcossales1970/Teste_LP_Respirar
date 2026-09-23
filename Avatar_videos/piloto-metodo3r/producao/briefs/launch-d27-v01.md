@@ -7,6 +7,8 @@ Dia 27, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `na
 - Pauta (o gancho, já definido no calendário): Em quais momentos você percebe que começa a respirar pela boca?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Perceber quando o ar passa pelo nariz ou pela boca é observação, não correção automática.
+- Gancho sugerido pela revisão editorial: Quando sua boca entra na respiração?
+- Chamada curta revisada: Observe
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `cena-primeiro`)

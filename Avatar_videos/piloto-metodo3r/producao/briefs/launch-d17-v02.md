@@ -7,6 +7,8 @@ Dia 17, slot 2 · função editorial **AUT** · modo **avatar** · alvo `nasal-o
 - Pauta (o gancho, já definido no calendário): Por que importa saber quando a via respiratória muda
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Explique que via respiratória, contexto e conforto precisam ser considerados juntos.
+- Gancho sugerido pela revisão editorial: Não basta perguntar nariz ou boca. Eu quero saber quando.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

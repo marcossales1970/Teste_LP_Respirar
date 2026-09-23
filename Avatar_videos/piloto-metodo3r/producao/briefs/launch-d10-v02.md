@@ -7,6 +7,8 @@ Dia 10, slot 2 · função editorial **AUT** · modo **avatar** · alvo `autoper
 - Pauta (o gancho, já definido no calendário): Observar não significa procurar um problema
 - Objetivo: ensinar distinção concreta
 - Brief do alvo: Ensine a diferença entre perceber um padrão e atribuir a ele um diagnóstico.
+- Gancho sugerido pela revisão editorial: Autopercepção não é caça ao defeito.
+- Chamada curta revisada: Salve
 - Política de CTA: educational
 
 ## Estrutura obrigatória das cenas (variante `intro-autoridade-pauta`)

@@ -7,6 +7,8 @@ Dia 1, slot 2 · função editorial **ALC** · modo **agnes_video** · alvo `sus
 - Pauta (o gancho, já definido no calendário): Você suspira várias vezes sem perceber?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: A necessidade frequente de suspirar pode ser percebida sem presumir o motivo.
+- Gancho sugerido pela revisão editorial: Quantas vezes você suspirou hoje?
+- Chamada curta revisada: Observe durante o dia
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `cena-primeiro`)

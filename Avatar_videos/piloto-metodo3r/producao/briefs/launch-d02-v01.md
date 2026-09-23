@@ -7,6 +7,8 @@ Dia 2, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `tra
 - Pauta (o gancho, já definido no calendário): Você prende a respiração quando se concentra?
 - Objetivo: gerar identificação e observação sem venda
 - Brief do alvo: Observe se a respiração muda quando você tenta manter o foco no trabalho.
+- Gancho sugerido pela revisão editorial: E sua respiração quando você fica muito concentrado?
+- Chamada curta revisada: Observe no trabalho
 - Política de CTA: non_commercial
 
 ## Estrutura obrigatória das cenas (variante `pergunta-contexto-meio`)
