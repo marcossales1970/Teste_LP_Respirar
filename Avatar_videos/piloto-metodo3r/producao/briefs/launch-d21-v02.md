@@ -6,7 +6,7 @@ Dia 21, slot 2 · função editorial **PRO** · modo **avatar** · alvo `yoga-br
 
 - Pauta (o gancho, já definido no calendário): Por que conhecer várias técnicas não substitui compreender seu padrão
 - Objetivo: apresentar avaliação e direcionar para cadastro na LP
-- Brief do alvo: Conecte a experiência em Yôga e Breathwork à avaliação responsável, sem prometer efeito clínico.
+- Brief do alvo: Conecte a experiência em Iôga e Breathwork à avaliação responsável, sem prometer efeito clínico.
 - Gancho sugerido pela revisão editorial: Conhecer muitas técnicas não responde a esta pergunta.
 - Chamada curta revisada: Link na bio → LP
 - Política de CTA: conversion_lp

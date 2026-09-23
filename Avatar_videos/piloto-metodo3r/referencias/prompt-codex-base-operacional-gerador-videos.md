@@ -208,7 +208,7 @@ Cássia Saito.
 
 Apresentação aprovada:
 
-“Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork.”
+“Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Iôga e Breathwork.”
 
 Método:
 

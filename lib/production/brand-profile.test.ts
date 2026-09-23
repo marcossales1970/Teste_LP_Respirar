@@ -46,12 +46,12 @@ test("maps production mode to delivery format", () => {
   assert.equal(structureKindFor(undefined), "faceless");
 });
 
-test("keeps the closed-vowel spelling of the practice Cássia speaks about", () => {
-  // A grafia e a unica alavanca sobre o audio: o sintetizador le o texto que esta aqui.
-  // "Yôga" marca a vogal fechada; "Yoga" deixava a leitura em aberto (podendo sair ióga
-  // ou a pronuncia inglesa), e a fala de identidade e gravada em todo video com avatar.
+test("keeps the spelling the voice pronounces with the closed vowel", () => {
+  // O lexico da voz pronuncia "Yoga", "Yôga" e "Ioga" com o "o" aberto; so "Iôga" escapa
+  // dele e sai com a vogal fechada. Como a fala de identidade e gravada em todo video com
+  // avatar, esta e a forma que precisa estar no perfil.
   const falado = `${profile.presenter.introduction} ${profile.presenter.credentials}`;
 
-  assert.match(falado, /Yôga e Breathwork/);
-  assert.doesNotMatch(falado, /Yoga/);
+  assert.match(falado, /especialista em Iôga e Breathwork/);
+  assert.doesNotMatch(falado, /Yoga|Yôga/);
 });

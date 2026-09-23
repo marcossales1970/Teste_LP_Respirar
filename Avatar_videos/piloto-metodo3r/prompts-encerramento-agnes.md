@@ -67,7 +67,7 @@
 
   ### Prompt para Agnes AI
 
-  Crie um vídeo vertical premium de encerramento para uma marca brasileira de educação respiratória e Yoga.
+  Crie um vídeo vertical premium de encerramento para uma marca brasileira de educação respiratória e Iôga.
 
   Duração exata: 5 segundos.
   Formato: 9:16 vertical, 1080x1920.
