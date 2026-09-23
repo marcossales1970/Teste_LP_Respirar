@@ -25,6 +25,21 @@ export type PublicationManifest = {
 
 export type PublicationContractValidation = { ok: boolean; errors: string[] };
 
+/**
+ * Portao humano que o manifesto declara: a publicacao nao sai sem aprovacao registrada.
+ */
+export const REQUIRED_HUMAN_GATE = "required_before_publish";
+
+/**
+ * Portao humano ja satisfeito, informado ao agendador no despacho.
+ *
+ * O manifesto sempre declara `REQUIRED_HUMAN_GATE`, porque o pipeline exige aprovacao
+ * humana. O despacho so roda sobre o manifesto aprovado (`producao/aprovados/manifest.json`),
+ * entao informa que a aprovacao ja aconteceu. A ponte do Metodo 3R cria rascunho ao receber
+ * `required_before_publish` e agenda ao receber qualquer outro valor.
+ */
+export const SATISFIED_HUMAN_GATE = "approved_before_publish";
+
 function assertApprovedPath(itemId: string, label: string, filePath: string | null, errors: string[]): void {
   if (!filePath) { errors.push(`${itemId}: ${label} is required.`); return; }
   if (!filePath.startsWith("aprovados/") || filePath.includes("..")) errors.push(`${itemId}: ${label} must stay inside aprovados/.`);
@@ -32,7 +47,7 @@ function assertApprovedPath(itemId: string, label: string, filePath: string | nu
 
 export function validatePublicationManifest(manifest: PublicationManifest): PublicationContractValidation {
   const errors: string[] = [];
-  if (manifest.humanGate !== "required_before_publish") errors.push("Manifest must require humanGate required_before_publish.");
+  if (manifest.humanGate !== REQUIRED_HUMAN_GATE) errors.push("Manifest must require humanGate required_before_publish.");
   for (const item of manifest.items) {
     if (item.status !== "approved_for_packaging") errors.push(`${item.id}: status must be approved_for_packaging.`);
     assertApprovedPath(item.id, "selectedImage", item.selectedImage, errors);

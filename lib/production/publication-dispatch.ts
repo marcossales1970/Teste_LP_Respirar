@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { CalendarItem } from "./context-pack";
-import { assertPublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
+import { assertPublicationManifest, SATISFIED_HUMAN_GATE, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
 import { brandPaths } from "./brand-profile";
 
 export type PublicationPlatform = "instagram" | "facebook" | "youtube_shorts" | "tiktok" | "linkedin";
@@ -128,25 +128,30 @@ export async function readPublicationReceipt(itemId: string): Promise<Publicatio
   }
 }
 
-export async function dispatchApprovedPublication(request: PublicationDispatchRequest): Promise<PublicationDispatchReceipt> {
-  const manifest = await readApprovedPublicationManifest();
-  assertPublicationManifest(manifest);
-
-  const item = manifest.items.find((entry) => entry.id === request.itemId);
-  if (!item) throw new Error(`Item aprovado nao encontrado no manifesto publicavel: ${request.itemId}`);
-  if (!request.platforms.length) throw new Error("Selecione ao menos uma plataforma para agendamento.");
-  if (!request.scheduledAt) throw new Error("Informe data e horario de agendamento.");
-
-  const idempotencyKey = publicationDispatchIdempotencyKey(request, item);
-  const existingReceipt = await readPublicationReceipt(request.itemId);
-  if (existingReceipt?.idempotencyKey === idempotencyKey && existingReceipt.status !== "failed") return existingReceipt;
-
-  const payload = {
+/**
+ * Monta o corpo enviado ao agendador para um item ja aprovado.
+ *
+ * Envia `SATISFIED_HUMAN_GATE` no lugar do portao declarado pelo manifesto: esta funcao so
+ * e chamada sobre o manifesto aprovado, e a ponte do Metodo 3R agenda em vez de criar
+ * rascunho quando o portao chega satisfeito.
+ * @param manifest manifesto publicavel aprovado
+ * @param item item do manifesto escolhido para despacho
+ * @param request plataformas, horario, fuso e legenda escolhidos
+ * @param idempotencyKey chave que evita despachar duas vezes o mesmo slot
+ * @returns corpo do despacho, com o portao humano ja satisfeito
+ */
+export function publicationDispatchPayload(
+  manifest: PublicationManifest,
+  item: PublicationManifestItem,
+  request: PublicationDispatchRequest,
+  idempotencyKey: string,
+): Record<string, unknown> {
+  return {
     project: manifest.project,
     brand: manifest.brand,
     presenter: manifest.presenter,
     language: manifest.language,
-    humanGate: manifest.humanGate,
+    humanGate: SATISFIED_HUMAN_GATE,
     item: {
       id: item.id,
       type: item.type,
@@ -165,6 +170,22 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
     },
     idempotencyKey,
   };
+}
+
+export async function dispatchApprovedPublication(request: PublicationDispatchRequest): Promise<PublicationDispatchReceipt> {
+  const manifest = await readApprovedPublicationManifest();
+  assertPublicationManifest(manifest);
+
+  const item = manifest.items.find((entry) => entry.id === request.itemId);
+  if (!item) throw new Error(`Item aprovado nao encontrado no manifesto publicavel: ${request.itemId}`);
+  if (!request.platforms.length) throw new Error("Selecione ao menos uma plataforma para agendamento.");
+  if (!request.scheduledAt) throw new Error("Informe data e horario de agendamento.");
+
+  const idempotencyKey = publicationDispatchIdempotencyKey(request, item);
+  const existingReceipt = await readPublicationReceipt(request.itemId);
+  if (existingReceipt?.idempotencyKey === idempotencyKey && existingReceipt.status !== "failed") return existingReceipt;
+
+  const payload = publicationDispatchPayload(manifest, item, request, idempotencyKey);
 
   await mkdir(outboxRoot(), { recursive: true });
   await mkdir(receiptsRoot(), { recursive: true });

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
-import type { PublicationManifestItem } from "./publication-contract";
+import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, publicationDispatchPayload, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
+import { REQUIRED_HUMAN_GATE, SATISFIED_HUMAN_GATE, validatePublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
 
 const item: PublicationManifestItem = {
   id: "launch-d01-v02",
@@ -57,4 +57,23 @@ test("still reads a camelCase scheduler and derives the status url when absent",
 
   assert.equal(lido.externalPostId, "abc");
   assert.equal(soId.externalStatusUrl, "/api/v1/posts/abc");
+});
+
+test("dispatch tells the scheduler the human gate is satisfied, so it schedules instead of drafting", () => {
+  const manifest: PublicationManifest = {
+    version: 1,
+    project: "metodo3r",
+    brand: "metodo3r",
+    presenter: "Cassia Saito",
+    language: "pt-BR",
+    generatedAt: "2026-09-10T00:00:00.000Z",
+    humanGate: REQUIRED_HUMAN_GATE,
+    items: [item],
+  };
+
+  const payload = publicationDispatchPayload(manifest, item, request, publicationDispatchIdempotencyKey(request, item));
+
+  assert.equal(payload.humanGate, SATISFIED_HUMAN_GATE);
+  assert.notEqual(payload.humanGate, REQUIRED_HUMAN_GATE);
+  assert.equal(validatePublicationManifest(manifest).ok, true);
 });
