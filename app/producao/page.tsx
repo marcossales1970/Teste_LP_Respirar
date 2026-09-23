@@ -63,8 +63,24 @@ const productionModeOptions: Array<{ value: ProductionMode; label: string; help:
 function productionModeLabel(mode: ProductionMode | undefined) {
   return productionModeOptions.find((option) => option.value === (mode ?? "avatar"))?.label ?? "Avatar Cássia";
 }
+const statusNames: Record<string, string> = {
+  planned: "Planejada",
+  context_ready: "Context Pack pronto",
+  script_ready: "Roteiro pronto",
+  approved: "Aprovada",
+  render_preflight_passed: "Preflight aprovado",
+  render_submitted: "Em render",
+  render_processing: "Renderizando",
+  render_completed: "Render concluído",
+  human_qa: "Em revisão final",
+  packaged: "Pacotada",
+  scheduled: "Agendada",
+  published: "Publicada",
+  blocked: "Bloqueada",
+};
+
 function statusLabel(item: CalendarItem) {
-  return item.status;
+  return statusNames[item.status] ?? item.status;
 }
 
 function typeName(type: CalendarItem["type"]) {
@@ -406,8 +422,6 @@ export default async function ProductionDashboard({
           </nav>
           <div className="ops-list">
             {fila.map((item) => {
-              const modeStrategy = recommendedProductionModeForType(item.type);
-              const mode = effectiveProductionMode(item);
               return (
                 <Link
                   key={item.id}
@@ -417,9 +431,6 @@ export default async function ProductionDashboard({
                   <span className="ops-row-index">D{String(item.day).padStart(2, "0")} · V{item.slot}</span>
                   <strong>{item.pauta}</strong>
                   <small><b>{typeName(item.type)}</b>{statusLabel(item)}{item.day <= Math.ceil(calendar.batch_size / 2) ? " · lote 1" : ""}</small>
-                  <em className="ops-production-hint">
-                    {productionModeLabel(mode)} - {modeStrategy.queueHint}
-                  </em>
                 </Link>
               );
             })}
