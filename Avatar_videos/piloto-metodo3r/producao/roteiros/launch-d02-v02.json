@@ -3,7 +3,7 @@
   "generatedAt": "2026-09-23T00:12:36.880Z",
   "revision": 1,
   "sourceContextPack": "producao/context-packs/launch-d02-v02.json",
-  "status": "awaiting_human_review",
+  "status": "approved",
   "type": "aut",
   "target": "tecnica-generica-aut",
   "avatarId": "5689347f2f7d4c1cb313ea37aae2b98c",
@@ -41,7 +41,7 @@
     }
   ],
   "fullText": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Uma técnica é uma ferramenta. A avaliação é o que mostra qual ferramenta faz sentido para o seu caso, e isso vem antes de qualquer exercício. Técnica respiratória e avaliação não são a mesma coisa. Salve este vídeo para voltar a essa observação quando precisar.",
-  "caption": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Yoga e Breathwork. No Método 3R, eu começo pela observação. Uma técnica é uma ferramenta. A avaliação é o que mostra qual ferramenta faz sentido para o seu caso, e isso vem antes de qualquer exercício. Técnica respiratória e avaliação não são a mesma coisa. Salve este vídeo para voltar a essa observação quando precisar.\n\nSalve",
+  "caption": "Eu sou Cássia Saito, profissional da saúde e do movimento, especialista em Iôga e Breathwork. No Método 3R, eu começo pela observação. Uma técnica é uma ferramenta. A avaliação é o que mostra qual ferramenta faz sentido para o seu caso, e isso vem antes de qualquer exercício. Técnica respiratória e avaliação não são a mesma coisa. Salve este vídeo para voltar a essa observação quando precisar.\n\nSalve",
   "cta": "Salve",
   "ctaCurto": "Salve",
   "deliveryNotes": [
@@ -56,6 +56,11 @@
     "não prescrever técnica universal",
     "revisão humana antes de render"
   ],
-  "nextGate": "human_script_review",
-  "warnings": []
+  "nextGate": "heygen_render_preparation",
+  "warnings": [],
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-09-23T12:47:03.283Z",
+    "approvedBy": "human"
+  }
 }

@@ -84,6 +84,25 @@ export function defaultPublicationCaption(item: Pick<PublicationManifestItem, "t
   return [item.title, note].filter(Boolean).join("\n\n");
 }
 
+/**
+ * Escolhe a legenda que o formulario de envio pre-preenche.
+ *
+ * O manifesto guarda um rotulo interno (titulo do item mais a nota de revisao), que nao
+ * serve para publicar: o titulo e um identificador como `tecnica-generica-aut`, e a nota e
+ * texto de trabalho. A legenda publicavel vive no roteiro; sem roteiro, cai para o rotulo,
+ * porque enviar campo vazio e pior do que enviar um texto a corrigir.
+ * @param scriptCaption legenda escrita no roteiro do item, quando existir
+ * @param item item do manifesto aprovado
+ * @returns a legenda a mostrar no formulario
+ */
+export function publicationCaptionFor(
+  scriptCaption: string | null | undefined,
+  item: Pick<PublicationManifestItem, "title"> & { qaNotes?: string[] },
+): string {
+  const doRoteiro = (scriptCaption ?? "").trim();
+  return doRoteiro || defaultPublicationCaption(item);
+}
+
 function padDatePart(value: number): string {
   return String(value).padStart(2, "0");
 }

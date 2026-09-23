@@ -13,7 +13,7 @@ import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
-import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, dispatchApprovedPublication, readPublicationReceipt, type PublicationDispatchReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
+import { defaultPublicationScheduleLocalValue, dispatchApprovedPublication, publicationCaptionFor, readPublicationReceipt, type PublicationDispatchReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
 import { listPublicationReceipts, publicationState, syncPublicationStatuses, type PublicationState } from "../../lib/production/publication-status";
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
 
@@ -1035,7 +1035,7 @@ export default async function ProductionDashboard({
                       <label><input type="checkbox" name="platforms" value="tiktok" /> TikTok</label>
                       <label><input type="checkbox" name="platforms" value="linkedin" /> LinkedIn</label>
                     </div>
-                    <textarea name="caption" rows={4} defaultValue={defaultPublicationCaption(approvedPilot)} placeholder="Legenda aprovada para publicação" />
+                    <textarea name="caption" rows={4} defaultValue={publicationCaptionFor(selectedScript?.caption, approvedPilot)} placeholder="Legenda aprovada para publicação" />
                     <button className="ops-button" type="submit">Enviar para Social Content AI</button>
                   </form>
                 </div>

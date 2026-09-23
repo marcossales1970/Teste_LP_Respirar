@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, publicationDispatchPayload, publicationPostsBase, publicationScheduledAtUtc, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
+import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationCaptionFor, publicationDispatchIdempotencyKey, publicationDispatchPayload, publicationPostsBase, publicationScheduledAtUtc, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
 import { REQUIRED_HUMAN_GATE, SATISFIED_HUMAN_GATE, validatePublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
 
 const item: PublicationManifestItem = {
@@ -115,4 +115,19 @@ test("the dispatched payload carries the UTC instant, not the local wall clock",
 
   assert.equal(agendamento, "2026-10-23T12:00:00.000Z");
   assert.notEqual(agendamento, "2026-10-23T09:00");
+});
+
+test("the publish form prefers the caption written in the script", () => {
+  const doRoteiro = "Eu sou Cássia Saito, especialista em Iôga e Breathwork.";
+
+  assert.equal(publicationCaptionFor(doRoteiro, item), doRoteiro);
+  assert.equal(publicationCaptionFor("   ", item), defaultPublicationCaption(item));
+  assert.equal(publicationCaptionFor(null, item), defaultPublicationCaption(item));
+});
+
+test("the manifest label is internal: publishing it would leak a slug and a review note", () => {
+  const rotulo = { title: "tecnica-generica-aut", qaNotes: ["Vídeo assistido integralmente e aprovado para agendamento."] };
+
+  assert.match(defaultPublicationCaption(rotulo), /tecnica-generica-aut/);
+  assert.equal(publicationCaptionFor("Legenda aprovada", rotulo), "Legenda aprovada");
 });
