@@ -344,13 +344,18 @@ const ROTULO_PUBLICACAO: Record<PublicationState, string> = {
  * Mostra o instante agendado no fuso escolhido para aquele envio.
  *
  * O recibo guarda o instante em UTC, porque e isso que o agendador recebe; quem le precisa
- * ver a hora local que foi escolhida no formulario.
+ * ver a hora local escolhida no formulario. Recibos gravados antes da conversao para UTC
+ * guardam hora de parede sem fuso: ela ja esta no fuso do envio, entao e mostrada como esta,
+ * em vez de ser lida como instante absoluto no fuso de quem renderiza a pagina.
  * @param recibo recibo do despacho
  * @returns data e hora locais, como `23/10 09:00`
  */
 function formatarAgendamento(recibo: PublicationDispatchReceipt): string {
-  const quando = new Date(recibo.scheduledAt);
-  if (Number.isNaN(quando.getTime())) return recibo.scheduledAt;
+  const valor = String(recibo.scheduledAt ?? "");
+  const partes = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(valor);
+  if (partes && !/(?:Z|[+-]\d{2}:?\d{2})$/.test(valor)) return `${partes[3]}/${partes[2]} ${partes[4]}:${partes[5]}`;
+  const quando = new Date(valor);
+  if (Number.isNaN(quando.getTime())) return valor;
   return new Intl.DateTimeFormat("pt-BR", {
     timeZone: recibo.timezone || "America/Sao_Paulo",
     day: "2-digit",
