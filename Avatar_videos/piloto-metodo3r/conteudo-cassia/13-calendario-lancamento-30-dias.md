@@ -582,8 +582,7 @@ phase: descoberta
 target: trabalho-foco-aut
 type: aut
 publico: trabalho-foco
-pauta: Por que observar a respiração em contexto é diferente de observar parado
-nota_revisao: não entendi
+pauta: Por que observar a respiração em contexto é diferente de observar parado (nao entendi)
 gancho_direcao: derivado do calendário fonte
 gancho_sugerido: Eu não observo sua respiração só quando você está parado.
 objetivo: ensinar distinção concreta
@@ -1403,8 +1402,7 @@ phase: conversão
 target: suspiro-ar-alc
 type: alc
 publico: suspiro-ar
-pauta: Suspiro depois de foco ou reunião: por que observar o contexto
-nota_revisao: Por que suspiros…
+pauta: Suspiro depois de foco ou reunião: por que observar o contexto (Por que suspiros…)
 gancho_direcao: derivado do calendário fonte
 gancho_sugerido: O suspiro apareceu depois de quê?
 objetivo: gerar identificação e observação sem venda

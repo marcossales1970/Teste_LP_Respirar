@@ -644,7 +644,7 @@
       "target": "trabalho-foco-aut",
       "type": "aut",
       "publico": "trabalho-foco",
-      "pauta": "Por que observar a respiração em contexto é diferente de observar parado",
+      "pauta": "Por que observar a respiração em contexto é diferente de observar parado (nao entendi)",
       "gancho_direcao": "derivado do calendário fonte",
       "objetivo": "ensinar distinção concreta",
       "cta": "Salve",
@@ -670,8 +670,7 @@
       "production_mode_source": "auto",
       "production_mode_locked": false,
       "gancho_sugerido": "Eu não observo sua respiração só quando você está parado.",
-      "cta_curto": "Salve",
-      "nota_revisao": "não entendi"
+      "cta_curto": "Salve"
     },
     {
       "id": "launch-d10-v01",
@@ -1565,7 +1564,7 @@
       "target": "suspiro-ar-alc",
       "type": "alc",
       "publico": "suspiro-ar",
-      "pauta": "Suspiro depois de foco ou reunião: por que observar o contexto",
+      "pauta": "Suspiro depois de foco ou reunião: por que observar o contexto (Por que suspiros…)",
       "gancho_direcao": "derivado do calendário fonte",
       "objetivo": "gerar identificação e observação sem venda",
       "cta": "Observe",
@@ -1592,8 +1591,7 @@
       "production_mode_source": "auto",
       "production_mode_locked": false,
       "gancho_sugerido": "O suspiro apareceu depois de quê?",
-      "cta_curto": "Observe",
-      "nota_revisao": "Por que suspiros…"
+      "cta_curto": "Observe"
     },
     {
       "id": "launch-d22-v02",

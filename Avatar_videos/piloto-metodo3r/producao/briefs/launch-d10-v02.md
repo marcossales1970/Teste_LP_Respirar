@@ -22,12 +22,12 @@ A ordem das cenas varia entre itens da fila: este item usa a variante `intro-aut
 
 ## Fatos autorizados (só o que está aqui pode virar afirmação)
 
-- `01-identidade-e-tom-de-voz.md`: Cassia Saito. Metodo 3R. Respirar, Reeducar, Restaurar. Antes de corrigir, observar. Antes de reeducar, compreender. Respirar e automatico. Respirar bem nem sempre e. Tom sereno, proximo, profissional, concreto, humano e
-- `07-limites-e-alegacoes.md`: Diagnostico, garantia, cura, substituicao de atendimento medico, causa unica, suspiro como diagnostico, exercicio universal, medo, voce respira errado, isso causa sua ansiedade, isso causa sua falta de ar, resultado gara
-- `10-publicos-e-pautas.md`: Publicos oficiais: trabalho-foco, tensao-pressao, suspiro-ar, movimento-exercicio, nasal-oral, postura-movimento, sono-desacelerar, tecnica-generica, fala-voz, yoga-breathwork, autopercepcao, desconforto-investigado. Nao
-- `11-contrato-alc-aut-pro.md`: 25 a 40s. Identificacao, curiosidade, observacao. Nao vender. 35 a 60s. Ensinar distincao e demonstrar raciocinio. Nao virar pitch. 30 a 45s. Apresentar avaliacao e direcionar para link na bio -> LP -> formulario.
-- `12-regras-de-recuperacao.md`: Fluxo: target -> pauta -> recuperar conteudo -> context pack -> roteiro -> validacao -> revisao humana. Context pack: TARGET, TIPO, PUBLICO, PAUTA, TESE, FATOS_AUTORIZADOS, DISTINCOES_TECNICAS, CENAS_APROVADAS, VOCABULAR
-- `04-dores-cenas-e-situacoes.md`: Cenas: trabalho e foco, pressao, suspiros, movimento, nasal/oral, postura, desaceleracao, tecnicas genericas, fala/voz, yoga/breathwork, autopercepcao e desconforto investigado. Nao tratar como caso real.
+- `01-identidade-e-tom-de-voz.md`: Cássia Saito. Método 3R. Respirar, Reeducar, Restaurar. Antes de corrigir, observar. Antes de reeducar, compreender. Respirar é automático. Respirar bem nem sempre é. Tom sereno, próximo, profissional, concreto, humano e
+- `07-limites-e-alegacoes.md`: Diagnóstico, garantia, cura, substituição de atendimento médico, causa única, suspiro como diagnóstico, exercício universal, medo, você respira errado, isso causa sua ansiedade, isso causa sua falta de ar, resultado gara
+- `10-publicos-e-pautas.md`: Públicos oficiais: trabalho-foco, tensao-pressao, suspiro-ar, movimento-exercicio, nasal-oral, postura-movimento, sono-desacelerar, tecnica-generica, fala-voz, yoga-breathwork, autopercepcao, desconforto-investigado. Não
+- `11-contrato-alc-aut-pro.md`: 25 a 40s. Identificação, curiosidade, observação. Não vender. 35 a 60s. Ensinar distinção e demonstrar raciocínio. Não virar pitch. 30 a 45s. Apresentar avaliação e direcionar para link na bio -> LP -> formulário.
+- `12-regras-de-recuperacao.md`: Fluxo: target -> pauta -> recuperar conteúdo -> context pack -> roteiro -> validação -> revisão humana. Context pack: TARGET, TIPO, PUBLICO, PAUTA, TESE, FATOS_AUTORIZADOS, DISTINCOES_TECNICAS, CENAS_APROVADAS, VOCABULAR
+- `04-dores-cenas-e-situacoes.md`: Cenas: trabalho e foco, pressão, suspiros, movimento, nasal/oral, postura, desaceleração, técnicas genéricas, fala/voz, yoga/breathwork, autopercepção e desconforto investigado. Não tratar como caso real.
 
 ## Limites desta peça
 

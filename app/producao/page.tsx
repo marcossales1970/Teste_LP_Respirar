@@ -288,6 +288,8 @@ async function saveManualScriptRevision(formData: FormData) {
   redirect(`/producao?item=${itemId}&script=manual-revision-saved`);
 }
 
+export const metadata = { title: "Forja - Central de Produção" };
+
 export default async function ProductionDashboard({
   searchParams,
 }: {
@@ -362,7 +364,7 @@ export default async function ProductionDashboard({
 
       <section className="ops-hero">
         <div>
-          <h1>Central de Produção</h1>
+          <h1>Forja - Central de Produção</h1>
           <p>
             Escolha uma pauta e acompanhe cada etapa até a publicação.
           </p>
