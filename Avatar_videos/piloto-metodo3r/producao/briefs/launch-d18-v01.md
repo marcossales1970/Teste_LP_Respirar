@@ -6,7 +6,7 @@ Dia 18, slot 1 · função editorial **ALC** · modo **agnes_video** · alvo `yo
 
 - Pauta (o gancho, já definido no calendário): Você pratica respiração, mas como respira fora da prática?
 - Objetivo: gerar identificação e observação sem venda
-- Brief do alvo: Nem toda prática de Yoga ou Breathwork serve igualmente para toda pessoa e contexto.
+- Brief do alvo: Nem toda prática de Iôga ou Breathwork serve igualmente para toda pessoa e contexto.
 - Gancho sugerido pela revisão editorial: Você conhece técnicas. E o seu padrão cotidiano?
 - Chamada curta revisada: Compartilhe
 - Política de CTA: non_commercial
