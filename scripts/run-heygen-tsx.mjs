@@ -11,6 +11,9 @@ const result = spawnSync(process.execPath, ["--use-system-ca", tsxCli, ...proces
   env: {
     ...process.env,
     NODE_EXTRA_CA_CERTS: process.env.NODE_EXTRA_CA_CERTS || caPath,
+    // Passada na linha de comando a flag nao alcanca o processo filho do tsx;
+    // por variavel de ambiente ela propaga, e o certificado do tunel tambem passa a valer.
+    NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --use-system-ca`.trim(),
   },
   stdio: "inherit",
 });
