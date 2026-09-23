@@ -257,3 +257,21 @@
   font: inherit;
   cursor: pointer;
 }
+
+/* Hierarquia por etapa: a etapa atual chama, as concluidas e pendentes se aquietam. */
+.ops-next { border-left: 4px solid var(--ops-accent); }
+.ops-next-gate { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+.ops-next-link { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--ops-accent); color: #fff; text-decoration: none; }
+
+.ops-stage-state { padding: 2px 8px; border-radius: 999px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.ops-stage.is-done .ops-stage-state { background: #e3efe7; color: #2c5a44; }
+.ops-stage.is-current .ops-stage-state { background: #f6efdc; color: #7a5a12; }
+.ops-stage.is-pending .ops-stage-state { background: #eef1ee; color: var(--ops-muted); }
+.ops-stage.is-current { border-left: 4px solid var(--ops-accent); }
+.ops-stage.is-pending { opacity: 0.72; }
+
+.ops-filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+.ops-filters a { padding: 4px 10px; border: 1px solid var(--ops-line); border-radius: 999px; font-size: 12px; text-decoration: none; color: var(--ops-muted); }
+.ops-filters a.is-active { background: var(--ops-accent); border-color: var(--ops-accent); color: #fff; }
+
+.ops-config summary { cursor: pointer; font-weight: 600; }
