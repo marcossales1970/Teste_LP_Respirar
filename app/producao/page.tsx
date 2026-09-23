@@ -13,7 +13,8 @@ import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
-import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, dispatchApprovedPublication, readPublicationReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
+import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, dispatchApprovedPublication, readPublicationReceipt, type PublicationDispatchReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
+import { listPublicationReceipts, publicationState, syncPublicationStatuses, type PublicationState } from "../../lib/production/publication-status";
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
 
 type Calendar = {
@@ -284,6 +285,21 @@ async function sendToPublicationScheduler(formData: FormData) {
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&publication=${receipt.status}`);
 }
+async function sincronizarPublicacao() {
+  "use server";
+
+  let resultado: string;
+  try {
+    const relatorio = await syncPublicationStatuses();
+    resultado = `ok:${relatorio.recibosLidos}:${relatorio.publicados}`;
+  } catch (error) {
+    // Um agendador fora do ar nao pode derrubar a pagina inteira: a falha vira aviso.
+    resultado = `erro:${error instanceof Error ? error.message : String(error)}`;
+  }
+
+  revalidatePath("/producao");
+  redirect(`/producao?sync=${encodeURIComponent(resultado)}`);
+}
 async function requestChanges(formData: FormData) {
   "use server";
 
@@ -316,14 +332,49 @@ async function saveManualScriptRevision(formData: FormData) {
   redirect(`/producao?item=${itemId}&script=manual-revision-saved`);
 }
 
+const ROTULO_PUBLICACAO: Record<PublicationState, string> = {
+  publicado: "Publicado",
+  agendado: "Agendado",
+  falhou: "Falhou",
+  na_fila: "Na fila local",
+  sem_envio: "Sem envio",
+};
+
+/**
+ * Mostra o instante agendado no fuso escolhido para aquele envio.
+ *
+ * O recibo guarda o instante em UTC, porque e isso que o agendador recebe; quem le precisa
+ * ver a hora local que foi escolhida no formulario.
+ * @param recibo recibo do despacho
+ * @returns data e hora locais, como `23/10 09:00`
+ */
+function formatarAgendamento(recibo: PublicationDispatchReceipt): string {
+  const quando = new Date(recibo.scheduledAt);
+  if (Number.isNaN(quando.getTime())) return recibo.scheduledAt;
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: recibo.timezone || "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(quando);
+}
+
 export const metadata = { title: "Forja - Central de Produção" };
 
 export default async function ProductionDashboard({
   searchParams,
 }: {
-  searchParams?: Promise<{ item?: string; tipo?: string }>;
+  searchParams?: Promise<{ item?: string; tipo?: string; sync?: string }>;
 }) {
   const params = await searchParams;
+  // O botao de sincronizar volta por parametro: sem isso o operador nao sabe se rodou.
+  const syncPedido = params?.sync ? String(params.sync) : null;
+  const syncAviso = syncPedido
+    ? syncPedido.startsWith("ok:")
+      ? { falhou: false, detalhe: `Recibos conferidos: ${syncPedido.split(":")[1] ?? "0"} · publicados nesta rodada: ${syncPedido.split(":")[2] ?? "0"}` }
+      : { falhou: true, detalhe: syncPedido.slice("erro:".length) }
+    : null;
   const brandId = activeBrandId();
   const brand = getBrandCatalog(brandId).profile;
   const projects = listBrandProjects();
@@ -344,6 +395,14 @@ export default async function ProductionDashboard({
     { rotulo: "Em render", valor: calendar.items.filter((item) => item.status.startsWith("render")).length },
     { rotulo: "Agendadas", valor: calendar.items.filter((item) => item.status === "scheduled" || item.status === "published").length },
   ];
+  const reciboPorItem = new Map(listPublicationReceipts().map((recibo) => [recibo.itemId, recibo]));
+  const recibos = [...reciboPorItem.values()];
+  const resumoPublicacao = {
+    publicados: recibos.filter((recibo) => publicationState(recibo) === "publicado").length,
+    agendados: recibos.filter((recibo) => publicationState(recibo) === "agendado").length,
+    falhas: recibos.filter((recibo) => publicationState(recibo) === "falhou").length,
+    semEnvio: calendar.items.filter((item) => !reciboPorItem.has(item.id)).length,
+  };
   const approvedPilot = approved.items?.find((entry) => entry.id === selected?.id);
   const publicationReceipt = selected ? await readPublicationReceipt(selected.id) : null;
   const heygenConfig = getHeyGenConfig();
@@ -416,6 +475,59 @@ export default async function ProductionDashboard({
             <div key={linha.rotulo}><small>{linha.rotulo}</small><span>{linha.valor}</span></div>
           ))}
         </div>
+      </section>
+
+      <section className="ops-card" id="publicacoes">
+        <div className="ops-section-head">
+          <div>
+            <h2>Publicação</h2>
+            <p>O que já saiu, o que está agendado e o que falhou — sem abrir o Social Content AI.</p>
+          </div>
+          <form action={sincronizarPublicacao}>
+            <button className="ops-button-secondary" type="submit">Sincronizar agora</button>
+          </form>
+        </div>
+
+        {syncAviso ? (
+          <div className={syncAviso.falhou ? "ops-action-bar ops-action-danger" : "ops-action-bar ops-action-success"}>
+            <strong>{syncAviso.falhou ? "Não foi possível sincronizar." : "Status sincronizado com o agendador."}</strong>
+            <small>{syncAviso.detalhe}</small>
+          </div>
+        ) : null}
+
+        <div className="ops-status-panel" aria-label="Resumo da publicação">
+          <div><small>Publicados</small><span>{resumoPublicacao.publicados}</span></div>
+          <div><small>Agendados</small><span>{resumoPublicacao.agendados}</span></div>
+          <div><small>Falhas</small><span>{resumoPublicacao.falhas}</span></div>
+          <div><small>Sem envio</small><span>{resumoPublicacao.semEnvio}</span></div>
+        </div>
+
+        {recibos.length ? (
+          <div className="ops-list">
+            {recibos.map((recibo) => {
+              const item = calendar.items.find((entrada) => entrada.id === recibo.itemId);
+              return (
+                <Link
+                  key={recibo.itemId}
+                  href={`/producao?item=${recibo.itemId}`}
+                  className={`ops-row${selected?.id === recibo.itemId ? " is-active" : ""}`}
+                >
+                  <span className="ops-row-index">{formatarAgendamento(recibo)}</span>
+                  <strong>{item?.pauta ?? recibo.itemId}</strong>
+                  <small>
+                    <b>{ROTULO_PUBLICACAO[publicationState(recibo)]}</b>
+                    {item ? ` · ${typeName(item.type)}` : ""}
+                    {` · ${recibo.platforms.join(", ")}`}
+                    {recibo.externalPostId ? ` · ${recibo.externalPostId.slice(0, 8)}` : ""}
+                    {recibo.failureReason ? ` · ${recibo.failureReason}` : ""}
+                  </small>
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
+          <p>Nenhum item enviado ao agendador ainda. Aprove um item no fluxo e envie pela etapa final.</p>
+        )}
       </section>
 
       <section className="ops-grid" id="fila">
