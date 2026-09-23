@@ -79,7 +79,7 @@ restricoes:
   - não prescrever técnica universal
   - revisão humana antes de render
 status: blocked
-motivo_bloqueio: planejado como Video Agnes mas renderizado como avatar; ja havia sido enviado ao agendador. Retirado do fluxo em 2026-09-23: nao sera usado.
+motivo_bloqueio: planejado como Video Agnes mas renderizado como avatar; ja havia sido enviado ao agendador. Retirado do fluxo em 2026-09-23: nao sera usado. Consta como publicado no agendador desde 2026-09-22, o que foi registrado no recibo.
 priority: high
 
 ### Dia 2 - Vídeo 1

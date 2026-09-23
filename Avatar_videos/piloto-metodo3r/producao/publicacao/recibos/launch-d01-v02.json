@@ -1,18 +1,26 @@
 {
-  "id": "launch-d01-v02-3b24041874c7",
+  "id": "launch-d01-v02-f6bb29df23bb",
   "itemId": "launch-d01-v02",
-  "status": "queued",
-  "provider": "local-outbox",
-  "idempotencyKey": "3b24041874c7e6c8b30f5991054921319df9bfad97b7f8cb1cba4306d34fa910",
-  "scheduledAt": "2026-09-16T09:00:00-03:00",
+  "status": "sent",
+  "provider": "social-content-ai",
+  "idempotencyKey": "f6bb29df23bb2027ec039afb93ea47531f92677a3108a140f42d199775ddcb24",
+  "scheduledAt": "2026-09-18T19:05:00",
   "timezone": "America/Sao_Paulo",
   "platforms": [
-    "instagram",
-    "youtube_shorts"
+    "instagram"
   ],
-  "caption": "Video v10 aprovado para agendamento. Publicacao teste via outbox local.",
+  "caption": "Você suspira várias vezes sem perceber? Antes de tentar corrigir, experimente apenas perceber como sua respiração está agora. Um sinal isolado não conta a história inteira — o contexto também importa.\n\nQual situação costuma fazer você notar seus suspiros?",
   "manifestPath": "producao/aprovados/manifest.json",
   "payloadPath": "publicacao/outbox/launch-d01-v02.json",
   "createdAt": "2026-09-15T23:25:24.824Z",
-  "updatedAt": "2026-09-15T23:25:24.824Z"
+  "updatedAt": "2026-09-23T13:17:59.096Z",
+  "externalId": "e2273a66-c7b8-438c-937b-6a3de49204c6",
+  "providerStatus": "published",
+  "platformStatus": [
+    {
+      "platform": "instagram_login",
+      "status": "published"
+    }
+  ],
+  "publishedAt": "2026-09-22T18:43:28.223701Z"
 }
