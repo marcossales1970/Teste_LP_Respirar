@@ -1,12 +1,11 @@
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import path from "node:path";
-import { brandPaths } from "../lib/production/brand-profile";
-import { readEditorialCalendar, updateEditorialStatus } from "../lib/production/editorial-queue";
-import type { PublicationDispatchReceipt } from "../lib/production/publication-dispatch";
+import { existsSync, readFileSync } from "node:fs";
+import { syncPublicationStatuses } from "../lib/production/publication-status";
 
 /**
- * Fecha o loop de publicacao: le o status de cada post no agendador e grava de volta
- * no recibo, incluindo o erro por plataforma. Quando o post sai, a fila acompanha.
+ * Fecha o loop de publicacao pela linha de comando.
+ *
+ * A leitura do status e a gravacao de volta vivem em
+ * `lib/production/publication-status.ts`, compartilhadas com o painel do dashboard.
  * Exige o tunel da VPS aberto e as chaves do agendador no .env.local.
  */
 
@@ -26,68 +25,16 @@ function loadEnv() {
 
 loadEnv();
 
-const webhook = process.env.SOCIAL_CONTENT_WEBHOOK_URL?.trim() ?? "";
-const base = (process.env.SOCIAL_CONTENT_BASE_URL?.trim() || webhook.replace(/\/api\/v1\/.*$/, "")).replace(/\/+$/, "");
-if (!base) throw new Error("Configure SOCIAL_CONTENT_WEBHOOK_URL no .env.local; o tunel da VPS precisa estar aberto.");
-const token = process.env.SOCIAL_CONTENT_API_KEY?.trim();
-
-type PostPlataforma = { platform?: string; status?: string; publish_error?: string };
-type PostStatus = { status?: string; published_at?: string | null; platform_posts?: PostPlataforma[] };
-
-const apenas = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
+const apenas = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
 const seco = process.argv.includes("--dry-run");
-const receiptsRoot = path.join(brandPaths().productionRoot, "publicacao", "recibos");
-if (!existsSync(receiptsRoot)) throw new Error(`Sem recibos em ${receiptsRoot}`);
 
-const linhas: string[] = [];
-let publicados = 0;
+const relatorio = await syncPublicationStatuses({ only: apenas, dryRun: seco });
 
-for (const nome of readdirSync(receiptsRoot).filter((entrada) => entrada.endsWith(".json"))) {
-  const arquivo = path.join(receiptsRoot, nome);
-  const recibo = JSON.parse(readFileSync(arquivo, "utf8")) as PublicationDispatchReceipt;
-  if (apenas && recibo.itemId !== apenas) continue;
-
-  const postId = recibo.externalPostId ?? recibo.externalId;
-  if (!postId) {
-    linhas.push(`  ${recibo.itemId}: sem id do agendador (recibo ${recibo.provider}); pulando`);
-    continue;
-  }
-
-  const resposta = await fetch(`${base}/api/v1/posts/${postId}`, {
-    headers: token ? { authorization: `Bearer ${token}` } : {},
-  });
-  if (!resposta.ok) {
-    linhas.push(`  ${recibo.itemId}: agendador respondeu HTTP ${resposta.status}`);
-    continue;
-  }
-
-  const post = await resposta.json() as PostStatus;
-  const erro = (post.platform_posts ?? []).map((plataforma) => plataforma.publish_error).find(Boolean);
-  linhas.push(`  ${recibo.itemId}: ${post.status ?? "sem status"}${erro ? ` | erro: ${erro}` : ""}`);
-
-  if (seco) continue;
-  recibo.providerStatus = post.status;
-  recibo.platformStatus = (post.platform_posts ?? []).map((plataforma) => ({
-    platform: plataforma.platform,
-    status: plataforma.status,
-    publishError: plataforma.publish_error || undefined,
-  }));
-  if (post.published_at) recibo.publishedAt = post.published_at;
-  recibo.updatedAt = new Date().toISOString();
-  writeFileSync(arquivo, JSON.stringify(recibo, null, 2) + "\n", "utf8");
-
-  if (post.status === "published") {
-    const fila = await readEditorialCalendar();
-    const item = fila.items.find((entrada) => entrada.id === recibo.itemId);
-    if (item?.status === "blocked") {
-      linhas.push(`  ${recibo.itemId}: publicado no agendador, mas retirado do fluxo; status da fila preservado`);
-    } else {
-      await updateEditorialStatus(recibo.itemId, "published");
-    }
-    publicados += 1;
-  }
+console.log(`recibos lidos: ${relatorio.recibosLidos} | publicados nesta rodada: ${relatorio.publicados}`);
+for (const entrada of relatorio.entradas) {
+  const situacao = entrada.providerStatus ?? "sem status";
+  const observacao = entrada.note ? ` | ${entrada.note}` : "";
+  const erro = entrada.publishError ? ` | erro: ${entrada.publishError}` : "";
+  console.log(`  ${entrada.itemId}: ${situacao}${observacao}${erro}`);
 }
-
-console.log(`recibos lidos: ${readdirSync(receiptsRoot).filter((entrada) => entrada.endsWith(".json")).length} | publicados nesta rodada: ${publicados}`);
-linhas.forEach((linha) => console.log(linha));
 if (seco) console.log("\n--dry-run: nada foi gravado.");
