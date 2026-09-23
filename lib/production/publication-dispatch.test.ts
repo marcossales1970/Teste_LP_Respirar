@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, publicationDispatchPayload, publicationPostsBase, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
+import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, publicationDispatchPayload, publicationPostsBase, publicationScheduledAtUtc, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
 import { REQUIRED_HUMAN_GATE, SATISFIED_HUMAN_GATE, validatePublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
 
 const item: PublicationManifestItem = {
@@ -88,4 +88,31 @@ test("a changed caption gets a new idempotency key, because the bridge fingerpri
 test("derives the posts base from the configured import endpoint", () => {
   assert.equal(publicationPostsBase("https://localhost:8443/api/v1/posts/imports/metodo3r/"), "https://localhost:8443/api/v1/posts/");
   assert.equal(publicationPostsBase("https://exemplo.test/webhook"), null);
+});
+
+test("converts the chosen local time to the UTC instant the scheduler expects", () => {
+  assert.equal(publicationScheduledAtUtc("2026-10-23T09:00", "America/Sao_Paulo"), "2026-10-23T12:00:00.000Z");
+  assert.equal(publicationScheduledAtUtc("2026-01-15T09:00", "America/New_York"), "2026-01-15T14:00:00.000Z");
+  assert.equal(publicationScheduledAtUtc("2026-07-15T09:00", "America/New_York"), "2026-07-15T13:00:00.000Z");
+  assert.equal(publicationScheduledAtUtc("2026-09-16T09:00:00-03:00", "America/Sao_Paulo"), "2026-09-16T12:00:00.000Z");
+  assert.throws(() => publicationScheduledAtUtc("23/10/2026 09:00", "America/Sao_Paulo"));
+});
+
+test("the dispatched payload carries the UTC instant, not the local wall clock", () => {
+  const manifest: PublicationManifest = {
+    version: 1,
+    project: "metodo3r",
+    brand: "metodo3r",
+    presenter: "Cassia Saito",
+    language: "pt-BR",
+    generatedAt: "2026-09-10T00:00:00.000Z",
+    humanGate: REQUIRED_HUMAN_GATE,
+    items: [item],
+  };
+
+  const payload = publicationDispatchPayload(manifest, item, { ...request, scheduledAt: "2026-10-23T09:00" }, "chave");
+  const agendamento = (payload.schedule as { scheduledAt: string }).scheduledAt;
+
+  assert.equal(agendamento, "2026-10-23T12:00:00.000Z");
+  assert.notEqual(agendamento, "2026-10-23T09:00");
 });

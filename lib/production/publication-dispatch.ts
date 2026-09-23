@@ -118,6 +118,60 @@ export function publicationPostsBase(endpoint: string): string | null {
 }
 
 /**
+ * Mede o deslocamento de um fuso em relacao a UTC no instante informado.
+ * @param utcMs instante em milissegundos desde a epoch
+ * @param timeZone fuso IANA, como `America/Sao_Paulo`
+ * @returns deslocamento em milissegundos (negativo a oeste de Greenwich)
+ */
+function zoneOffsetMs(utcMs: number, timeZone: string): number {
+  const formatador = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hour12: false,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+  const partes = Object.fromEntries(formatador.formatToParts(new Date(utcMs)).map((parte) => [parte.type, parte.value]));
+  const comoUtc = Date.UTC(
+    Number(partes.year),
+    Number(partes.month) - 1,
+    Number(partes.day),
+    Number(partes.hour) % 24,
+    Number(partes.minute),
+    Number(partes.second),
+  );
+  return comoUtc - utcMs;
+}
+
+/**
+ * Converte a data escolhida no dashboard para o instante UTC que o agendador espera.
+ *
+ * O campo `scheduledAt` do formulario e hora de parede local (`2026-10-23T09:00`) e o fuso
+ * viaja separado. O bridge guarda o valor como veio e documenta esse campo como UTC, entao
+ * enviar a hora local crua publicava tres horas antes do escolhido em Sao Paulo.
+ * @param localValue data e hora locais sem fuso, como o formulario envia
+ * @param timeZone fuso IANA escolhido para o agendamento
+ * @returns o mesmo instante em ISO 8601 com `Z`
+ */
+export function publicationScheduledAtUtc(localValue: string, timeZone: string): string {
+  const valor = localValue.trim();
+  // Um valor que ja traz fuso (ou `Z`) e um instante absoluto: respeitamos o que veio, em vez
+  // de aplicar o campo `timezone` por cima.
+  if (/(?:Z|[+-]\d{2}:?\d{2})$/.test(valor)) return new Date(valor).toISOString();
+  const encontrado = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(valor);
+  if (!encontrado) throw new Error(`Horario de agendamento invalido: ${localValue}`);
+  const [, ano, mes, dia, hora, minuto, segundo = "0"] = encontrado;
+  const comoSeFosseUtc = Date.UTC(Number(ano), Number(mes) - 1, Number(dia), Number(hora), Number(minuto), Number(segundo));
+  // O deslocamento depende do instante, entao a primeira estimativa corrige o caso comum e a
+  // segunda resolve a virada de horario de verao.
+  const primeiraEstimativa = comoSeFosseUtc - zoneOffsetMs(comoSeFosseUtc, timeZone);
+  return new Date(comoSeFosseUtc - zoneOffsetMs(primeiraEstimativa, timeZone)).toISOString();
+}
+
+/**
  * Calcula a chave que identifica um despacho e impede o envio repetido do mesmo conteudo.
  *
  * A ponte identifica a requisicao pelo corpo inteiro: reutilizar a chave com um corpo
@@ -189,7 +243,7 @@ export function publicationDispatchPayload(
     },
     schedule: {
       platforms: request.platforms,
-      scheduledAt: request.scheduledAt,
+      scheduledAt: publicationScheduledAtUtc(request.scheduledAt, request.timezone),
       timezone: request.timezone,
       caption: request.caption,
     },
@@ -207,6 +261,7 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
   if (!request.scheduledAt) throw new Error("Informe data e horario de agendamento.");
 
   const idempotencyKey = publicationDispatchIdempotencyKey(request, item);
+  const agendadoParaUtc = publicationScheduledAtUtc(request.scheduledAt, request.timezone);
   const existingReceipt = await readPublicationReceipt(request.itemId);
   if (existingReceipt?.idempotencyKey === idempotencyKey && existingReceipt.status !== "failed") return existingReceipt;
 
@@ -225,7 +280,7 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
     status: endpoint ? "sent" : "queued",
     provider: endpoint ? "social-content-ai" : "local-outbox",
     idempotencyKey,
-    scheduledAt: request.scheduledAt,
+    scheduledAt: agendadoParaUtc,
     timezone: request.timezone,
     platforms: request.platforms,
     caption: request.caption,
@@ -250,7 +305,7 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
             "content-type": "application/json",
             ...(process.env.SOCIAL_CONTENT_API_KEY ? { authorization: `Bearer ${process.env.SOCIAL_CONTENT_API_KEY}` } : {}),
           },
-          body: JSON.stringify({ caption: request.caption, scheduled_at: request.scheduledAt }),
+          body: JSON.stringify({ caption: request.caption, scheduled_at: agendadoParaUtc }),
         });
         if (!response.ok) throw new Error(`Social Content respondeu ${response.status} ao editar o post ja enviado`);
         receipt.externalPostId = postExistente;
