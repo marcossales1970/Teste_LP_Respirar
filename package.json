@@ -26,7 +26,8 @@
     "test": "tsx --test lib/**/*.test.ts",
     "desktop:dev": "tauri dev",
     "desktop:prepare": "npm run build && node scripts/prepare-desktop.mjs",
-    "desktop:build": "npm run desktop:prepare && tauri build"
+    "desktop:build": "npm run desktop:prepare && tauri build",
+    "ledger:instagram": "tsx scripts/fetch-instagram-insights.ts"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.11.4",
