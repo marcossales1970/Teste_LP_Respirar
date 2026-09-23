@@ -365,12 +365,61 @@ function formatarAgendamento(recibo: PublicationDispatchReceipt): string {
   }).format(quando);
 }
 
+/**
+ * Data local do agendamento, no formato `AAAA-MM-DD`, para agrupar no calendario.
+ *
+ * Recibo antigo guarda hora de parede sem fuso: a data ja esta escrita nele e nao deve ser
+ * reinterpretada no fuso de quem renderiza a pagina.
+ * @param recibo recibo do despacho
+ * @returns a data local do agendamento
+ */
+function diaDoRecibo(recibo: PublicationDispatchReceipt): string {
+  const valor = String(recibo.scheduledAt ?? "");
+  if (!/(?:Z|[+-]\d{2}:?\d{2})$/.test(valor)) return valor.slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: recibo.timezone || "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(valor));
+}
+
+/**
+ * Hora local do agendamento, para a lista que abre sobre o dia no calendario.
+ * @param recibo recibo do despacho
+ * @returns a hora local em `HH:MM`
+ */
+function horaDoRecibo(recibo: PublicationDispatchReceipt): string {
+  const valor = String(recibo.scheduledAt ?? "");
+  const semFuso = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(valor);
+  if (semFuso && !/(?:Z|[+-]\d{2}:?\d{2})$/.test(valor)) return `${semFuso[4]}:${semFuso[5]}`;
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: recibo.timezone || "America/Sao_Paulo",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(valor));
+}
+
+/**
+ * Mes corrente no fuso da operacao, usado quando o calendario abre sem mes escolhido.
+ * @returns o mes em `AAAA-MM`
+ */
+function mesCorrente(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+  })
+    .format(new Date())
+    .slice(0, 7);
+}
+
 export const metadata = { title: "Forja - Central de Produção" };
 
 export default async function ProductionDashboard({
   searchParams,
 }: {
-  searchParams?: Promise<{ item?: string; tipo?: string; sync?: string }>;
+  searchParams?: Promise<{ item?: string; tipo?: string; sync?: string; publicacao?: string; mes?: string }>;
 }) {
   const params = await searchParams;
   // O botao de sincronizar volta por parametro: sem isso o operador nao sabe se rodou.
@@ -408,6 +457,26 @@ export default async function ProductionDashboard({
     falhas: recibos.filter((recibo) => publicationState(recibo) === "falhou").length,
     semEnvio: calendar.items.filter((item) => !reciboPorItem.has(item.id)).length,
   };
+  const modoPublicacao = params?.publicacao === "calendario" ? "calendario" : "lista";
+  const mesPublicacao = /^\d{4}-\d{2}$/.test(String(params?.mes ?? "")) ? String(params?.mes) : mesCorrente();
+  const porDia = new Map<string, PublicationDispatchReceipt[]>();
+  for (const recibo of [...recibos].sort((a, b) => horaDoRecibo(a).localeCompare(horaDoRecibo(b)))) {
+    const dia = diaDoRecibo(recibo);
+    porDia.set(dia, [...(porDia.get(dia) ?? []), recibo]);
+  }
+  const [anoPublicacao, mesNumero] = mesPublicacao.split("-").map(Number);
+  const diasNoMes = new Date(Date.UTC(anoPublicacao, mesNumero, 0)).getUTCDate();
+  const diasVaziosAntes = (new Date(Date.UTC(anoPublicacao, mesNumero - 1, 1)).getUTCDay() + 6) % 7;
+  const celulasDoMes: Array<number | null> = [
+    ...Array.from({ length: diasVaziosAntes }, () => null),
+    ...Array.from({ length: diasNoMes }, (_, indice) => indice + 1),
+  ];
+  const hojeLocal = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const mesDeslocado = (delta: number) => {
+    const base = new Date(Date.UTC(anoPublicacao, mesNumero - 1 + delta, 1));
+    return `${base.getUTCFullYear()}-${String(base.getUTCMonth() + 1).padStart(2, "0")}`;
+  };
+  const rotuloDoMes = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(anoPublicacao, mesNumero - 1, 1)));
   const approvedPilot = approved.items?.find((entry) => entry.id === selected?.id);
   const publicationReceipt = selected ? await readPublicationReceipt(selected.id) : null;
   const heygenConfig = getHeyGenConfig();
@@ -488,9 +557,20 @@ export default async function ProductionDashboard({
             <h2>Publicação</h2>
             <p>O que já saiu, o que está agendado e o que falhou — sem abrir o Social Content AI.</p>
           </div>
-          <form action={sincronizarPublicacao}>
-            <button className="ops-button-secondary" type="submit">Sincronizar agora</button>
-          </form>
+          <div className="ops-publication-tools">
+            <nav className="ops-filters" aria-label="Modo de visualização">
+              <Link href="/producao?publicacao=lista" className={modoPublicacao === "lista" ? "is-active" : ""}>Lista</Link>
+              <Link
+                href={`/producao?publicacao=calendario&mes=${mesPublicacao}`}
+                className={modoPublicacao === "calendario" ? "is-active" : ""}
+              >
+                Calendário
+              </Link>
+            </nav>
+            <form action={sincronizarPublicacao}>
+              <button className="ops-button-secondary" type="submit">Sincronizar agora</button>
+            </form>
+          </div>
         </div>
 
         {syncAviso ? (
@@ -507,7 +587,52 @@ export default async function ProductionDashboard({
           <div><small>Sem envio</small><span>{resumoPublicacao.semEnvio}</span></div>
         </div>
 
-        {recibos.length ? (
+        {modoPublicacao === "calendario" ? (
+          <div className="ops-calendar">
+            <div className="ops-calendar-bar">
+              <Link href={`/producao?publicacao=calendario&mes=${mesDeslocado(-1)}`} aria-label="Mês anterior">‹</Link>
+              <strong>{rotuloDoMes}</strong>
+              <Link href={`/producao?publicacao=calendario&mes=${mesDeslocado(1)}`} aria-label="Próximo mês">›</Link>
+            </div>
+            <div className="ops-calendar-week">
+              {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((nome) => <span key={nome}>{nome}</span>)}
+            </div>
+            <div className="ops-calendar-grid">
+              {celulasDoMes.map((dia, indice) => {
+                if (dia === null) return <div key={`vazio-${indice}`} className="ops-day is-empty" aria-hidden="true" />;
+                const chave = `${mesPublicacao}-${String(dia).padStart(2, "0")}`;
+                const doDia = porDia.get(chave) ?? [];
+                return (
+                  <div key={chave} className={`ops-day${doDia.length ? " has-items" : ""}${chave === hojeLocal ? " is-today" : ""}`}>
+                    <span className="ops-day-number">{dia}</span>
+                    {doDia.length ? (
+                      <>
+                        <span className="ops-day-marks" aria-hidden="true">
+                          {doDia.map((recibo) => <i key={recibo.itemId} className={`ops-state-${publicationState(recibo)}`} />)}
+                        </span>
+                        <div className="ops-day-items">
+                          <strong>{dia} · {rotuloDoMes}</strong>
+                          {doDia.map((recibo) => {
+                            const item = calendar.items.find((entrada) => entrada.id === recibo.itemId);
+                            return (
+                              <Link key={recibo.itemId} href={`/producao?item=${recibo.itemId}`}>
+                                <span>{horaDoRecibo(recibo)} · {item?.pauta ?? recibo.itemId}</span>
+                                <small>{ROTULO_PUBLICACAO[publicationState(recibo)]} · {recibo.platforms.join(", ")}</small>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+            <p className="ops-calendar-foot">
+              Passe o mouse sobre um dia com ponto para abrir os itens daquele dia.
+            </p>
+          </div>
+        ) : recibos.length ? (
           <div className="ops-list">
             {recibos.map((recibo) => {
               const item = calendar.items.find((entrada) => entrada.id === recibo.itemId);

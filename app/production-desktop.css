@@ -275,3 +275,272 @@
 .ops-filters a.is-active { background: var(--ops-accent); border-color: var(--ops-accent); color: #fff; }
 
 .ops-config summary { cursor: pointer; font-weight: 600; }
+
+/*
+ * Ajuste por largura da COLUNA, nao da janela.
+ *
+ * O rail fixo, a fila de 332px e a coluna lateral do card consomem espaco antes de o texto
+ * comecar: a 1100px de janela sobravam ~150px para o titulo do item, que quebrava em nove
+ * linhas. A regra por max-width so empilhava abaixo de 1050px, tarde demais. A container
+ * query resolve na origem, porque o card responde a largura do workspace que o contem.
+ */
+.ops-workspace {
+  container-type: inline-size;
+  container-name: ops-workspace;
+}
+
+@container ops-workspace (max-width: 640px) {
+  .ops-selected,
+  .ops-context-grid,
+  .ops-mode-form {
+    grid-template-columns: 1fr;
+  }
+  .ops-selected h2 {
+    max-width: none;
+  }
+  .ops-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container ops-workspace (max-width: 430px) {
+  .ops-meta,
+  .ops-definition {
+    grid-template-columns: 1fr;
+  }
+  .ops-meta div:nth-child(4) {
+    grid-column: auto;
+  }
+}
+
+/* Cabecalhos e hero precisam poder descer de linha antes de espremer o texto. */
+.ops-section-head {
+  flex-wrap: wrap;
+}
+
+.ops-hero {
+  flex-wrap: wrap;
+}
+
+.ops-status-panel {
+  flex-wrap: wrap;
+}
+
+/*
+ * Modo barra inferior: o rail some, mas o seletor de projeto continuava dentro da barra e
+ * colidia com a navegacao. Aqui a barra ganha duas linhas — projeto em cima, etapas embaixo.
+ */
+@media (max-width: 780px) {
+  .ops-shell {
+    padding-bottom: 132px;
+  }
+  .ops-topbar {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 8px 10px 10px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .ops-project {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #34483f;
+  }
+  .ops-project label {
+    display: none;
+  }
+  .ops-project select {
+    flex: 1;
+    min-width: 0;
+  }
+  .ops-project button {
+    white-space: nowrap;
+  }
+}
+
+/*
+ * Publicacao em dois modos: lista (estado de cada envio) e calendario (leitura por data).
+ *
+ * Cada dia marcado mostra um ponto por item, com a cor do estado, e a lista daquele dia abre
+ * no hover ou no foco pelo teclado. Sem JavaScript, para valer igual no navegador e no app.
+ */
+.ops-publication-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.ops-publication-tools .ops-filters {
+  margin: 0;
+  padding: 0;
+}
+
+.ops-calendar-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.ops-calendar-bar strong {
+  font-size: .95rem;
+}
+
+/* `capitalize` deixava "Setembro De 2026"; so a primeira letra deve subir. */
+.ops-calendar-bar strong::first-letter {
+  text-transform: uppercase;
+}
+
+.ops-calendar-bar a {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--ops-line);
+  border-radius: 999px;
+  color: var(--ops-muted);
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.ops-calendar-bar a:hover {
+  border-color: var(--ops-accent);
+  color: var(--ops-accent);
+}
+
+.ops-calendar-week,
+.ops-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.ops-calendar-week span {
+  padding: 6px 0 10px;
+  color: var(--ops-muted);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ops-calendar-grid {
+  border-top: 1px solid var(--ops-line);
+  border-left: 1px solid var(--ops-line);
+}
+
+.ops-day {
+  position: relative;
+  min-height: 76px;
+  padding: 8px 10px;
+  border-right: 1px solid var(--ops-line);
+  border-bottom: 1px solid var(--ops-line);
+  background: var(--ops-panel);
+}
+
+.ops-day.is-empty {
+  background: #f4f6f2;
+}
+
+.ops-day.has-items:hover {
+  background: #eef3ee;
+}
+
+.ops-day-number {
+  display: inline-grid;
+  min-width: 24px;
+  height: 24px;
+  place-items: center;
+  color: #51625a;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+.ops-day.is-today .ops-day-number {
+  border-radius: 999px;
+  background: var(--ops-accent);
+  color: #fff;
+}
+
+.ops-day-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.ops-day-marks i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ops-state-publicado { background: #2f7d54; }
+.ops-state-agendado { background: #c8971f; }
+.ops-state-falhou { background: #b4453a; }
+.ops-state-na_fila { background: #7a8580; }
+
+.ops-day-items {
+  display: none;
+  position: absolute;
+  z-index: 25;
+  top: calc(100% - 4px);
+  left: 6px;
+  min-width: 260px;
+  max-width: 340px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #1c2b25;
+  box-shadow: 0 16px 36px rgba(20, 35, 28, .3);
+}
+
+.ops-day:nth-last-child(-n+7) .ops-day-items {
+  top: auto;
+  bottom: calc(100% - 4px);
+}
+
+.ops-day:hover .ops-day-items,
+.ops-day:focus-within .ops-day-items {
+  display: grid;
+  gap: 10px;
+}
+
+.ops-day-items > strong {
+  color: #fff;
+  font-size: .74rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.ops-day-items a {
+  display: grid;
+  gap: 2px;
+  color: #eef3ef;
+  font-size: .82rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.ops-day-items a:hover span {
+  text-decoration: underline;
+}
+
+.ops-day-items small {
+  color: #b9c6c1;
+  font-size: .68rem;
+}
+
+.ops-calendar-foot {
+  margin: 10px 0 0;
+  color: var(--ops-muted);
+  font-size: .72rem;
+}
