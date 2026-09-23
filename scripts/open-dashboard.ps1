@@ -26,6 +26,24 @@ if (-not (Test-Path $ProjectRoot)) {
 # A flag abaixo usa o cofre do Windows, que tem as duas, e por isso cobre os dois casos.
 $NodeOptions = "$env:NODE_OPTIONS --use-system-ca"
 
+# O envio ao agendador sai por https://localhost:8443, que so existe com o tunel SSH para a
+# VPS aberto. Sem ele o botao de envio falha com "fetch failed". O atalho garante o tunel
+# antes de abrir o dashboard; o apelido `forja-vps` traz a chave dedicada do ~/.ssh/config.
+$TunnelPort = 8443
+if (-not (Get-NetTCPConnection -LocalPort $TunnelPort -State Listen -ErrorAction SilentlyContinue)) {
+  Start-Process -FilePath "ssh.exe" -WindowStyle Hidden -ArgumentList @(
+    "-N", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=30",
+    "-o", "ServerAliveCountMax=3", "-L", "${TunnelPort}:127.0.0.1:443", "forja-vps"
+  )
+  for ($attempt = 0; $attempt -lt 24; $attempt++) {
+    Start-Sleep -Milliseconds 250
+    if (Get-NetTCPConnection -LocalPort $TunnelPort -State Listen -ErrorAction SilentlyContinue) { break }
+  }
+  if (-not (Get-NetTCPConnection -LocalPort $TunnelPort -State Listen -ErrorAction SilentlyContinue)) {
+    Write-Host "Aviso: o tunel da VPS nao subiu; o envio ao agendador vai falhar."
+  }
+}
+
 if (-not (Test-Dashboard)) {
   Write-Host "Subindo o servidor do dashboard. A primeira carga pode levar ate 3 minutos..."
   $command = "cd /d `"$ProjectRoot`" && set NODE_OPTIONS=$NodeOptions&& .\node_modules\.bin\next.cmd dev -p 3000 > `"$LogPath`" 2>&1"
