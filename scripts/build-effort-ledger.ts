@@ -16,6 +16,8 @@ function ler<T>(file: string): T | null {
 
 const apenas = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const relatar = process.argv.includes("--report");
+/** Relatorio e leitura: so grava quando a intencao e construir, para nao sujar a arvore a cada consulta. */
+const construir = !relatar || process.argv.includes("--build");
 const { profile } = getBrandCatalog();
 const calendar = ler<{ items: CalendarItem[] }>(calendarPath());
 if (!calendar) throw new Error(`Calendario nao encontrado: ${calendarPath()}`);
@@ -41,12 +43,12 @@ for (const item of calendar.items) {
     metricNames: profile.metrics[item.type],
     now: agora,
   }, ler<EffortLedger>(file));
-  writeFileSync(file, JSON.stringify(ledger, null, 2) + "\n", "utf8");
-  ledgers.push(ledger);
+  if (construir) writeFileSync(file, JSON.stringify(ledger, null, 2) + "\n", "utf8");
+  ledgers.push(construir ? ledger : (ler<EffortLedger>(file) ?? ledger));
 }
 
 const pendentes = ledgers.filter((l) => Object.values(l.result).every((valor) => valor === null)).length;
-console.log(`ledgers gravados: ${ledgers.length} | aguardando resultado: ${pendentes}`);
+console.log(`${construir ? "ledgers gravados" : "ledgers lidos"}: ${ledgers.length} | aguardando resultado: ${pendentes}`);
 
 if (relatar) {
   console.log("\ngrupo".padEnd(38) + "itens  rev.med  lead(h)  rejeitados  com resultado");
