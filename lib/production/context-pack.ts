@@ -28,6 +28,7 @@ export type CalendarItem = {
   gancho_sugerido?: string;
   cta_curto?: string;
   nota_revisao?: string;
+  motivo_bloqueio?: string;
   status_history?: Array<{ status: string; at: string }>;
   production_mode?: ProductionMode;
   production_mode_source?: ProductionModeSource;

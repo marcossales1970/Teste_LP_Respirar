@@ -38,13 +38,14 @@
         "não prescrever técnica universal",
         "revisão humana antes de render"
       ],
-      "status": "render_submitted",
+      "status": "blocked",
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false,
       "gancho_sugerido": "Por alguns segundos, não faça nada.",
-      "cta_curto": "Observe"
+      "cta_curto": "Observe",
+      "motivo_bloqueio": "planejado como Video Agnes mas renderizado como avatar da apresentadora, com abertura da marca que a matriz nao permite para ALC. Retirado do fluxo em 2026-09-23: nao sera usado."
     },
     {
       "id": "launch-d01-v02",
@@ -75,13 +76,14 @@
         "não prescrever técnica universal",
         "revisão humana antes de render"
       ],
-      "status": "scheduled",
+      "status": "blocked",
       "priority": "high",
       "production_mode": "agnes_video",
       "production_mode_source": "auto",
       "production_mode_locked": false,
       "gancho_sugerido": "Quantas vezes você suspirou hoje?",
-      "cta_curto": "Observe durante o dia"
+      "cta_curto": "Observe durante o dia",
+      "motivo_bloqueio": "planejado como Video Agnes mas renderizado como avatar; ja havia sido enviado ao agendador. Retirado do fluxo em 2026-09-23: nao sera usado."
     },
     {
       "id": "launch-d02-v01",
@@ -117,7 +119,8 @@
       "production_mode_source": "auto",
       "production_mode_locked": false,
       "gancho_sugerido": "E sua respiração quando você fica muito concentrado?",
-      "cta_curto": "Observe no trabalho"
+      "cta_curto": "Observe no trabalho",
+      "motivo_bloqueio": "planejado como Video Agnes mas enviado ao avatar com id suspenso; o render falhou. Retirado do fluxo em 2026-09-23: nao sera usado."
     },
     {
       "id": "launch-d02-v02",

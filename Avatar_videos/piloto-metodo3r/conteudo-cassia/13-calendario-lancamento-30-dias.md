@@ -44,7 +44,8 @@ restricoes:
   - não usar causa única
   - não prescrever técnica universal
   - revisão humana antes de render
-status: planned
+status: blocked
+motivo_bloqueio: planejado como Video Agnes mas renderizado como avatar da apresentadora, com abertura da marca que a matriz nao permite para ALC. Retirado do fluxo em 2026-09-23: nao sera usado.
 priority: high
 
 ### Dia 1 - Vídeo 2
@@ -77,7 +78,8 @@ restricoes:
   - não usar causa única
   - não prescrever técnica universal
   - revisão humana antes de render
-status: planned
+status: blocked
+motivo_bloqueio: planejado como Video Agnes mas renderizado como avatar; ja havia sido enviado ao agendador. Retirado do fluxo em 2026-09-23: nao sera usado.
 priority: high
 
 ### Dia 2 - Vídeo 1
@@ -109,7 +111,8 @@ restricoes:
   - não usar causa única
   - não prescrever técnica universal
   - revisão humana antes de render
-status: planned
+status: blocked
+motivo_bloqueio: planejado como Video Agnes mas enviado ao avatar com id suspenso; o render falhou. Retirado do fluxo em 2026-09-23: nao sera usado.
 priority: high
 
 ### Dia 2 - Vídeo 2
