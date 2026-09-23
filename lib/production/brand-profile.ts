@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { EditorialFunction } from "./target-catalog";
 
@@ -76,9 +76,32 @@ export type BrandCatalog = { profile: BrandProfile; targets: TargetCatalog };
 
 let cache: BrandCatalog | null = null;
 
-/** Identificador da marca ativa. Um segundo profissional entra por aqui, sem tocar em codigo. */
+const activeBrandFile = () => path.join(process.cwd(), "brands", ".active");
+
+/**
+ * Identificador da marca ativa: BRAND_ID quando definido no ambiente, senao a escolha
+ * feita no seletor de projeto, senao o primeiro perfil instalado.
+ * @returns identificador da marca cujos caminhos e conteudo o pipeline usa
+ */
 export function activeBrandId(): string {
-  return process.env.BRAND_ID?.trim() || "metodo3r";
+  const doAmbiente = process.env.BRAND_ID?.trim();
+  if (doAmbiente) return doAmbiente;
+  try {
+    const escolhida = readFileSync(activeBrandFile(), "utf8").trim();
+    if (escolhida) return escolhida;
+  } catch (erro) {
+    if ((erro as NodeJS.ErrnoException).code !== "ENOENT") throw erro;
+  }
+  return listBrands()[0] ?? "metodo3r";
+}
+
+/**
+ * Troca a marca ativa, gravando a escolha do seletor de projeto.
+ * @param brandId marca instalada em brands/
+ */
+export function setActiveBrand(brandId: string): void {
+  if (!listBrands().includes(brandId)) throw new Error(`Marca nao instalada: ${brandId}`);
+  writeFileSync(activeBrandFile(), `${brandId}\n`, "utf8");
 }
 
 function readJson<T>(file: string): T {
@@ -151,8 +174,26 @@ export function brandPaths(brandId = activeBrandId()): BrandPaths {
 /** Lista as marcas instaladas, para o seletor de projeto do dashboard. */
 export function listBrands(): string[] {
   const raiz = path.join(process.cwd(), "brands");
+  if (!existsSync(raiz)) return [];
   return readdirSync(raiz, { withFileTypes: true })
     .filter((entrada) => entrada.isDirectory())
     .map((entrada) => entrada.name)
     .sort();
+}
+
+/**
+ * Lista os projetos instalados com o nome de exibicao, para o seletor do dashboard.
+ * Le o perfil de cada pasta sem passar pelo cache, que guarda apenas a marca ativa.
+ * @returns pares de identificador e nome, em ordem alfabetica
+ */
+export function listBrandProjects(): Array<{ id: string; name: string }> {
+  return listBrands().map((id) => {
+    try {
+      const perfil = JSON.parse(readFileSync(path.join(process.cwd(), "brands", id, "profile.json"), "utf8")) as { name?: string };
+      return { id, name: perfil.name ?? id };
+    } catch (erro) {
+      if ((erro as NodeJS.ErrnoException).code !== "ENOENT") throw erro;
+      return { id, name: id };
+    }
+  });
 }

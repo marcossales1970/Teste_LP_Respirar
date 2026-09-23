@@ -18,3 +18,5 @@ public/images/breathing-lp/.raw/
 .DS_Store
 Thumbs.db
 .aider*
+# escolha do seletor de projeto, estado local e nao conteudo
+brands/.active

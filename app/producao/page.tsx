@@ -13,7 +13,7 @@ import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJo
 import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
 import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, dispatchApprovedPublication, readPublicationReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
-import { brandPaths } from "../../lib/production/brand-profile";
+import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
 
 type Calendar = {
   campaign: string;
@@ -105,6 +105,14 @@ function hasCompletedAgnesAssets(script: ScriptPack | null, agnesJob: Awaited<Re
       && agnesJob.revision === script.revision
       && agnesJob.assets.length >= script.scenes.length,
   );
+}
+
+async function selectBrand(formData: FormData) {
+  "use server";
+
+  setActiveBrand(String(formData.get("brand") ?? ""));
+  revalidatePath("/producao");
+  redirect("/producao");
 }
 
 async function updateProductionMode(formData: FormData) {
@@ -286,6 +294,9 @@ export default async function ProductionDashboard({
   searchParams?: Promise<{ item?: string }>;
 }) {
   const params = await searchParams;
+  const brandId = activeBrandId();
+  const brand = getBrandCatalog(brandId).profile;
+  const projects = listBrandProjects();
   const calendar = readJson<Calendar>(path.join(contentRoot(), "13-calendario-lancamento-30-dias.json"), {
     campaign: "lancamento-metodo3r-30-dias",
     batch_size: 14,
@@ -324,9 +335,9 @@ export default async function ProductionDashboard({
   return (
     <main className="ops-shell">
       <header className="ops-topbar">
-        <Link href="/" className="ops-brand" aria-label="Metodo 3R - inicio">
+        <Link href="/" className="ops-brand" aria-label={`${brand.name} - início`}>
           <span className="ops-brand-mark" aria-hidden="true">3R</span>
-          <span>Metodo 3R<small>Estudio de conteudo</small></span>
+          <span>{brand.name}<small>Estúdio de conteúdo</small></span>
         </Link>
         <nav aria-label="Fluxo de producao">
           <a className="is-current" href="#fila"><span aria-hidden="true">01</span>Producao</a>
@@ -334,6 +345,15 @@ export default async function ProductionDashboard({
           <a href="#roteiro"><span aria-hidden="true">03</span>Roteiro</a>
           <a href="#publicacao"><span aria-hidden="true">04</span>Publicacao</a>
         </nav>
+        <form className="ops-project" action={selectBrand}>
+          <label htmlFor="brand">Projeto</label>
+          <select id="brand" name="brand" defaultValue={brandId}>
+            {projects.map((projeto) => (
+              <option key={projeto.id} value={projeto.id}>{projeto.name}</option>
+            ))}
+          </select>
+          <button type="submit">Trocar projeto</button>
+        </form>
         <div className="ops-system-state">
           <span aria-hidden="true" />
           Fluxo local ativo
@@ -342,9 +362,9 @@ export default async function ProductionDashboard({
 
       <section className="ops-hero">
         <div>
-          <h1>Central de producao</h1>
+          <h1>{brand.name} · Central de Produção</h1>
           <p>
-            Escolha uma pauta e acompanhe cada gate ate a publicacao.
+            Escolha uma pauta e acompanhe cada etapa até a publicação.
           </p>
         </div>
         <div className="ops-status-panel" aria-label="Resumo do fluxo">

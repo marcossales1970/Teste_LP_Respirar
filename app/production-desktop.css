@@ -220,3 +220,40 @@
   .ops-steps { overflow-x: auto; padding-bottom: 4px; }
   .ops-steps li { min-width: 96px; }
 }
+
+/* Seletor de projeto: define qual cliente o estudio esta produzindo. */
+.ops-project {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ops-line);
+}
+
+.ops-project label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ops-muted);
+}
+
+.ops-project select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--ops-line);
+  border-radius: 8px;
+  background: var(--ops-panel);
+  color: var(--ops-ink);
+  font: inherit;
+}
+
+.ops-project button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ops-accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
