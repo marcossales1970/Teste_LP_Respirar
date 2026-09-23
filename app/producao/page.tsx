@@ -8,7 +8,7 @@ import { approveContextPack, type CalendarItem, type ContextPack, type Productio
 import { lintScriptHealth } from "../../lib/production/health-lint";
 import { assertHeyGenGate } from "../../lib/production/render-gate";
 import { updateEditorialProductionMode, updateEditorialStatus } from "../../lib/production/editorial-queue";
-import { effectiveProductionMode, productionModeSourceText, recommendedProductionModeForType } from "../../lib/production/production-mode-strategy";
+import { approvedRenderStepLabel, effectiveProductionMode, isFacelessMode, productionModeSourceText, recommendedProductionModeForType, renderStageLabel } from "../../lib/production/production-mode-strategy";
 import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type ScriptPack, writeScriptPack } from "../../lib/production/script-pack";
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, rotationOrder } from "../../lib/production/target-catalog";
@@ -92,13 +92,13 @@ function typeName(type: CalendarItem["type"]) {
 
 function nextGate(item: CalendarItem) {
   const script = item ? readScriptStatus(item.id) : null;
-  if (script?.status === "approved") return "Preparar renderização HeyGen";
+  if (script?.status === "approved") return approvedRenderStepLabel(effectiveProductionMode(item));
   if (script) return "Revisão humana do roteiro";
   if (existsSync(path.join(contextPackRoot(), `${item.id}.json`))) return "Aprovar Context Pack e gerar roteiro";
   if (item.status === "planned") return "Gerar Context Pack";
   if (item.status === "context_ready") return "Gerar roteiro no dashboard";
   if (item.status === "script_ready") return "Revisão humana";
-  if (item.status === "approved") return "HeyGen + Agnes";
+  if (item.status === "approved") return approvedRenderStepLabel(effectiveProductionMode(item));
   return "Revisar status";
 }
 
@@ -493,6 +493,7 @@ export default async function ProductionDashboard({
   const completedAgnesAssets = hasCompletedAgnesAssets(selectedScript, agnesJob);
   const selectedTarget = selected ? getProductionTarget(selected.target) : null;
   const selectedMode = selected ? effectiveProductionMode(selected) : "avatar";
+  const formatoSemApresentador = isFacelessMode(selectedMode);
   const selectedModeStrategy = selected ? recommendedProductionModeForType(selected.type) : null;
   const currentStage = workflowStage(selected, hasContextPack, selectedScript);
   const estadoDe = (concluida: boolean, atual: boolean) => (concluida ? "is-done" : atual ? "is-current" : "is-pending");
@@ -505,7 +506,7 @@ export default async function ProductionDashboard({
     { label: "Pauta", anchor: "fila" },
     { label: "Context Pack", anchor: "context-pack" },
     { label: "Roteiro", anchor: "roteiro" },
-    { label: "HeyGen", anchor: "heygen" },
+    { label: renderStageLabel(selectedMode), anchor: "heygen" },
     { label: "Pacote final", anchor: "publicacao" },
   ];
 
@@ -870,25 +871,37 @@ export default async function ProductionDashboard({
                   ))}
                 </div>
                 {selectedScript.status === "approved" ? (
-                  <div className="ops-action-bar ops-action-success">
+                  <div className={`ops-action-bar ${formatoSemApresentador ? "" : "ops-action-success"}`}>
                     <strong>
-                      {renderJob
-                        ? `Renderizacao HeyGen: ${renderJob.status}.`
-                        : renderPreflight
-                          ? renderPreflight.status === "passed"
-                            ? "Preflight HeyGen aprovado. Render real pausado ate novo comando."
-                            : "Preflight HeyGen bloqueou o render real."
-                          : "Roteiro aprovado. Execute o preflight antes de qualquer render real."}
+                      {formatoSemApresentador
+                        ? "Formato sem apresentadora: a peça é montada com os assets do Agnes."
+                        : renderJob
+                          ? `Renderizacao HeyGen: ${renderJob.status}.`
+                          : renderPreflight
+                            ? renderPreflight.status === "passed"
+                              ? "Preflight HeyGen aprovado. Render real pausado ate novo comando."
+                              : "Preflight HeyGen bloqueou o render real."
+                            : "Roteiro aprovado. Execute o preflight antes de qualquer render real."}
                     </strong>
                     <code>
-                      {renderJob
-                        ? `video_id: ${renderJob.heygenVideoId}`
-                        : renderPreflight
-                          ? `wallet: ${renderPreflight.walletRemainingUsd ?? "?"} USD / minimo: ${renderPreflight.minimumWalletUsd} USD`
-                          : "render real pausado"}
+                      {formatoSemApresentador
+                        ? `assets Agnes: ${completedAgnesAssets ? `${agnesJob?.assets.length ?? 0} gerados` : "pendentes"}`
+                        : renderJob
+                          ? `video_id: ${renderJob.heygenVideoId}`
+                          : renderPreflight
+                            ? `wallet: ${renderPreflight.walletRemainingUsd ?? "?"} USD / minimo: ${renderPreflight.minimumWalletUsd} USD`
+                            : "render real pausado"}
                     </code>
-                    {renderPreflight?.reason ? <small>{renderPreflight.reason}</small> : null}
-                    {!renderJob ? (
+                    {!formatoSemApresentador && renderPreflight?.reason ? <small>{renderPreflight.reason}</small> : null}
+                    {formatoSemApresentador ? (
+                      <div>
+                        <p>
+                          O portão de modo recusa enviar este item ao HeyGen, porque o HeyGen renderiza a
+                          apresentadora falando. Alcance sai sem apresentadora: siga pela etapa Assets Agnes.
+                        </p>
+                        <a className="ops-next-link" href="#agnes">Ir para os assets Agnes</a>
+                      </div>
+                    ) : !renderJob ? (
                       renderPreflight?.status === "passed" ? (
                         <form action={submitHeyGenForScript}>
                           <input type="hidden" name="itemId" value={selected.id} />
@@ -947,7 +960,7 @@ export default async function ProductionDashboard({
               <summary>Configuração do render (HeyGen e Agnes) <span className="ops-stage-state">{rotuloDe(etapaDoRender, etapaDoRoteiro && !etapaDoRender)}</span></summary>
 <div className="ops-card" id="heygen">
               <div className="ops-section-head">
-                <h2>HeyGen</h2>
+                <h2>{renderStageLabel(selectedMode)}</h2>
                 <span>{missingHeyGen.length ? "config incompleta" : renderPreflight?.status ?? "preflight pendente"}</span>
               </div>
               <dl className="ops-definition">
