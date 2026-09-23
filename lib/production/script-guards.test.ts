@@ -95,3 +95,15 @@ test("blocks content repeated between any two scenes", () => {
 
   assert.ok(issues.some((issue) => issue.code === "repeated_scene_content" && issue.severity === "blocker"));
 });
+
+test("blocks a scene that opens pointing at something unnamed", () => {
+  const issues = checkScriptQuality({
+    ...base,
+    scenes: [
+      { order: 1, purpose: "gancho", text: "Seus ombros sobem quando você respira?" },
+      { order: 2, purpose: "contexto", text: "Esse sinal muda ao longo do dia, sem aviso." },
+    ],
+  });
+
+  assert.ok(issues.some((issue) => issue.code === "scene_opens_with_reference" && issue.severity === "blocker"));
+});

@@ -7,6 +7,7 @@ export type ScriptQualityIssue = {
     | "presenter_intro_in_faceless"
     | "closing_repeats_pauta"
     | "repeated_scene_content"
+    | "scene_opens_with_reference"
     | "orphan_pronoun"
     | "missing_visual_brief"
     | "faceless_carrying_conversion"
@@ -25,6 +26,9 @@ export type ScriptQualityInput = {
 };
 
 const PRONOMES = /\b(ela|ele|elas|eles)\b/i;
+
+/** Abertura de cena que aponta para algo sem nomear: o defeito que a guarda de pronome nao pegava. */
+const ABERTURA_REFERENCIAL = /^\s*(esse|essa|este|esta|isso|isto|ele|ela|eles|elas|aquele|aquela)\b/i;
 const ANTECEDENTES = /\b(respiração|padrão|sinal|suspiro|voz|postura|técnica|avaliação|contexto|corpo|movimento|pausa|ar|rotina)\b/i;
 
 /** Palavras de conteudo, para comparar repeticao sem depender de palavras vazias. */
@@ -80,6 +84,15 @@ export function checkScriptQuality(input: ScriptQualityInput): ScriptQualityIssu
           message: `Cenas ${primeira.order} e ${segunda.order} repetem conteudo (${comuns.join(", ")}).`,
         });
       }
+    });
+  });
+
+  scenes.forEach((scene) => {
+    if (!ABERTURA_REFERENCIAL.test(scene.text)) return;
+    issues.push({
+      code: "scene_opens_with_reference",
+      severity: "blocker",
+      message: `Cena ${scene.order} abre com referencia em vez de nomear o sujeito ("${scene.text.split(/\s+/)[0]}"). Diga de que se trata.`,
     });
   });
 
