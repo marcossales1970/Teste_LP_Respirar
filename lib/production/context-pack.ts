@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getProductionTarget, selectRotatedAvatar, type EditorialFunction } from "./target-catalog";
 import { recommendedProductionModeForType } from "./production-mode-strategy";
+import { brandPaths } from "./brand-profile";
 
 export type ProductionMode = "avatar" | "agnes_video" | "agnes_animation" | "static_carousel";
 export type ProductionModeSource = "auto" | "manual";
@@ -65,11 +66,11 @@ export type ContextPack = {
   };
 };
 
-const contentRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia");
-const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "context-packs");
+const contentRoot = () => brandPaths().contentRoot;
+const outputRoot = () => path.join(brandPaths().productionRoot, "context-packs");
 
 export function readBaseExcerpt(fileName: string, maxLines = 6): string {
-  const filePath = path.join(contentRoot, fileName);
+  const filePath = path.join(contentRoot(), fileName);
   if (!existsSync(filePath)) return "MATERIAL_INSUFICIENTE: arquivo nao encontrado.";
 
   return readFileSync(filePath, "utf8")
@@ -117,9 +118,9 @@ export function buildContextPack(item: CalendarItem, itemIndex = 0): ContextPack
 
 export async function writeContextPack(item: CalendarItem, itemIndex = 0): Promise<string> {
   const pack = buildContextPack(item, itemIndex);
-  await mkdir(outputRoot, { recursive: true });
+  await mkdir(outputRoot(), { recursive: true });
 
-  const destination = path.join(outputRoot, `${item.id}.json`);
+  const destination = path.join(outputRoot(), `${item.id}.json`);
   await writeFile(destination, JSON.stringify(pack, null, 2) + "\n", "utf8");
   return destination;
 }

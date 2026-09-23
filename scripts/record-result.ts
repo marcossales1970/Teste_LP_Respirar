@@ -3,9 +3,10 @@ import path from "node:path";
 import { getBrandCatalog } from "../lib/production/brand-profile";
 import type { CalendarItem } from "../lib/production/context-pack";
 import type { EffortLedger } from "../lib/production/effort-ledger";
+import { brandPaths } from "../lib/production/brand-profile";
 
-const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
-const calendarPath = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia", "13-calendario-lancamento-30-dias.json");
+const productionRoot = () => brandPaths().productionRoot;
+const calendarPath = () => brandPaths().calendar;
 const { profile } = getBrandCatalog();
 
 function argumento(nome: string): string | null {
@@ -17,8 +18,8 @@ const apenas = argumento("--only");
 const arquivo = argumento("--from");
 /** Valores vindos de --set metrica=valor, repetivel. Evita JSON no shell, onde aspas se perdem. */
 const sets = process.argv.reduce<string[]>((acc, arg, i) => (arg === "--set" && process.argv[i + 1] ? [...acc, process.argv[i + 1]] : acc), []);
-const calendar = JSON.parse(readFileSync(calendarPath, "utf8")) as { items: CalendarItem[] };
-const ledgerRoot = path.join(productionRoot, "ledger");
+const calendar = JSON.parse(readFileSync(calendarPath(), "utf8")) as { items: CalendarItem[] };
+const ledgerRoot = () => path.join(productionRoot(), "ledger");
 
 type Entrada = Record<string, Record<string, number>>;
 let entradas: Entrada;
@@ -42,7 +43,7 @@ const registrados: string[] = [];
 for (const [itemId, metricas] of Object.entries(entradas)) {
   const item = calendar.items.find((candidato) => candidato.id === itemId);
   if (!item) throw new Error(`Item nao encontrado na fila: ${itemId}`);
-  const file = path.join(ledgerRoot, `${itemId}.json`);
+  const file = path.join(ledgerRoot(), `${itemId}.json`);
   if (!existsSync(file)) throw new Error(`Ledger ausente para ${itemId}. Rode npm run ledger:build antes.`);
   const ledger = JSON.parse(readFileSync(file, "utf8")) as EffortLedger;
   const permitidas = profile.metrics[item.type];

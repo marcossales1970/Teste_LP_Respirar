@@ -5,6 +5,7 @@ import type { ContextPack } from "./context-pack";
 import { getBrandCatalog, selectSceneVariant, structureKindFor, type SceneBeat, type StructureKind } from "./brand-profile";
 import { recommendedProductionModeForType } from "./production-mode-strategy";
 import { assertScriptQuality } from "./script-guards";
+import { brandPaths } from "./brand-profile";
 
 export type ScriptPack = {
   id: string;
@@ -46,7 +47,7 @@ export type ScriptCopyPack = {
 
 export type ScriptSceneEdit = Pick<ScriptPack["scenes"][number], "order" | "text" | "direction">;
 
-const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "roteiros");
+const outputRoot = () => path.join(brandPaths().productionRoot, "roteiros");
 
 const portugueseCorrections: Array<[RegExp, string]> = [
   [/\bCassia\b/g, "Cássia"],
@@ -84,11 +85,11 @@ export function ensureSentenceEnd(text: string): string {
   return /[.!?]\s*$/.test(text) ? text : `${text}.`;
 }
 
-const copyRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "copias");
+const copyRoot = () => path.join(brandPaths().productionRoot, "copias");
 
 /** Le a copy autoral do item, quando existir. Ausencia nao e erro: cai nos padroes da marca. */
 export function readCopyPack(id: string): ScriptCopyPack | null {
-  const file = path.join(copyRoot, `${id}.json`);
+  const file = path.join(copyRoot(), `${id}.json`);
   if (!existsSync(file)) return null;
   return JSON.parse(readFileSync(file, "utf8")) as ScriptCopyPack;
 }
@@ -179,9 +180,9 @@ export function buildScriptPack(pack: ContextPack): ScriptPack {
 
 export async function writeScriptPack(pack: ContextPack): Promise<string> {
   const script = buildScriptPack(pack);
-  await mkdir(outputRoot, { recursive: true });
+  await mkdir(outputRoot(), { recursive: true });
 
-  const destination = path.join(outputRoot, `${pack.id}.json`);
+  const destination = path.join(outputRoot(), `${pack.id}.json`);
   await writeFile(destination, JSON.stringify(script, null, 2) + "\n", "utf8");
   return destination;
 }

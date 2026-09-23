@@ -4,9 +4,10 @@ import { getBrandCatalog, structureKindFor } from "../lib/production/brand-profi
 import type { CalendarItem } from "../lib/production/context-pack";
 import { aggregateLedgers, buildEffortLedger, type EffortLedger } from "../lib/production/effort-ledger";
 import { recommendedProductionModeForType } from "../lib/production/production-mode-strategy";
+import { brandPaths } from "../lib/production/brand-profile";
 
-const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
-const calendarPath = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia", "13-calendario-lancamento-30-dias.json");
+const productionRoot = () => brandPaths().productionRoot;
+const calendarPath = () => brandPaths().calendar;
 
 function ler<T>(file: string): T | null {
   if (!existsSync(file)) return null;
@@ -16,27 +17,27 @@ function ler<T>(file: string): T | null {
 const apenas = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const relatar = process.argv.includes("--report");
 const { profile } = getBrandCatalog();
-const calendar = ler<{ items: CalendarItem[] }>(calendarPath);
-if (!calendar) throw new Error(`Calendario nao encontrado: ${calendarPath}`);
+const calendar = ler<{ items: CalendarItem[] }>(calendarPath());
+if (!calendar) throw new Error(`Calendario nao encontrado: ${calendarPath()}`);
 
-const ledgerRoot = path.join(productionRoot, "ledger");
-mkdirSync(ledgerRoot, { recursive: true });
+const ledgerRoot = () => path.join(productionRoot(), "ledger");
+mkdirSync(ledgerRoot(), { recursive: true });
 const agora = new Date().toISOString();
 const ledgers: EffortLedger[] = [];
 
 for (const item of calendar.items) {
   if (apenas && item.id !== apenas) continue;
-  const file = path.join(ledgerRoot, `${item.id}.json`);
+  const file = path.join(ledgerRoot(), `${item.id}.json`);
   const productionMode = item.production_mode ?? recommendedProductionModeForType(item.type).mode;
   const ledger = buildEffortLedger({
     item,
     brandId: profile.id,
     productionMode,
     structureKind: structureKindFor(productionMode),
-    hasAuthoredCopy: existsSync(path.join(productionRoot, "copias", `${item.id}.json`)),
-    script: ler<{ revision?: number }>(path.join(productionRoot, "roteiros", `${item.id}.json`)),
-    render: ler<{ status?: string }>(path.join(productionRoot, "renders", `${item.id}.json`)),
-    preflight: ler<{ walletRemainingUsd?: number | null }>(path.join(productionRoot, "renders", "preflight", `${item.id}.json`)),
+    hasAuthoredCopy: existsSync(path.join(productionRoot(), "copias", `${item.id}.json`)),
+    script: ler<{ revision?: number }>(path.join(productionRoot(), "roteiros", `${item.id}.json`)),
+    render: ler<{ status?: string }>(path.join(productionRoot(), "renders", `${item.id}.json`)),
+    preflight: ler<{ walletRemainingUsd?: number | null }>(path.join(productionRoot(), "renders", "preflight", `${item.id}.json`)),
     metricNames: profile.metrics[item.type],
     now: agora,
   }, ler<EffortLedger>(file));

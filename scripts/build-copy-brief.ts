@@ -3,20 +3,21 @@ import path from "node:path";
 import { getBrandCatalog, selectSceneVariant, structureKindFor } from "../lib/production/brand-profile";
 import { buildContextPack, type CalendarItem } from "../lib/production/context-pack";
 import { recommendedProductionModeForType } from "../lib/production/production-mode-strategy";
+import { brandPaths } from "../lib/production/brand-profile";
 
-const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
-const calendarPath = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia", "13-calendario-lancamento-30-dias.json");
+const productionRoot = () => brandPaths().productionRoot;
+const calendarPath = () => brandPaths().calendar;
 const { profile } = getBrandCatalog();
-const calendar = JSON.parse(readFileSync(calendarPath, "utf8")) as { items: CalendarItem[] };
+const calendar = JSON.parse(readFileSync(calendarPath(), "utf8")) as { items: CalendarItem[] };
 
 const apenas = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 const pendentes = process.argv.includes("--pending");
-const briefRoot = path.join(productionRoot, "briefs");
-mkdirSync(briefRoot, { recursive: true });
+const briefRoot = () => path.join(productionRoot(), "briefs");
+mkdirSync(briefRoot(), { recursive: true });
 
 let gravados = 0;
 calendar.items.forEach((item, index) => {
-  const jaTemCopy = existsSync(path.join(productionRoot, "copias", `${item.id}.json`));
+  const jaTemCopy = existsSync(path.join(productionRoot(), "copias", `${item.id}.json`));
   if (apenas && item.id !== apenas) return;
   if (pendentes && jaTemCopy) return;
   if (!apenas && !pendentes) return;
@@ -77,7 +78,7 @@ calendar.items.forEach((item, index) => {
     "",
   );
 
-  writeFileSync(path.join(briefRoot, `${item.id}.md`), linhas.join("\n"), "utf8");
+  writeFileSync(path.join(briefRoot(), `${item.id}.md`), linhas.join("\n"), "utf8");
   gravados += 1;
 });
 

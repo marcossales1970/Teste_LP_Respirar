@@ -4,6 +4,7 @@ import path from "node:path";
 import { generateAgnesImage } from "../agnes";
 import type { ScriptPack } from "./script-pack";
 import { getBrandCatalog } from "./brand-profile";
+import { brandPaths } from "./brand-profile";
 
 export type AgnesConfig = {
   apiKey?: string;
@@ -31,17 +32,17 @@ export type AgnesAssetJob = {
   error?: string;
 };
 
-const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
-const outputRoot = path.join(productionRoot, "assets");
-const imagesRoot = path.join(process.cwd(), "public", "images", "metodo3r-production");
+const productionRoot = () => brandPaths().productionRoot;
+const outputRoot = () => path.join(productionRoot(), "assets");
+const imagesRoot = () => brandPaths().imagesRoot;
 
 function referenceForScene(scriptId: string, order: number): string | undefined {
   if (order <= 2) return undefined;
   const referenceOrder = order % 2 === 0 ? 2 : 1;
   const referenceName = `scene-${String(referenceOrder).padStart(2, "0")}-referencia-aprovada.png`;
-  const approvedReference = path.join(productionRoot, "referencias-aprovadas", scriptId, referenceName);
+  const approvedReference = path.join(productionRoot(), "referencias-aprovadas", scriptId, referenceName);
   if (existsSync(approvedReference)) return approvedReference;
-  return path.join(imagesRoot, scriptId, `scene-${String(referenceOrder).padStart(2, "0")}.png`);
+  return path.join(imagesRoot(), scriptId, `scene-${String(referenceOrder).padStart(2, "0")}.png`);
 }
 
 function sceneVisualBrief(scene: ScriptPack["scenes"][number]): string {
@@ -82,7 +83,7 @@ export async function generateAgnesAssetsForScript(scriptPath: string): Promise<
     throw new Error("Agnes exige roteiro aprovado antes de gerar assets.");
   }
 
-  await mkdir(imagesRoot, { recursive: true });
+  await mkdir(imagesRoot(), { recursive: true });
   const assets: AgnesAsset[] = [];
 
   try {
@@ -92,7 +93,7 @@ export async function generateAgnesAssetsForScript(scriptPath: string): Promise<
         prompt,
         aspectRatio: "16:9",
         outputName: `${script.id}/scene-${String(scene.order).padStart(2, "0")}`,
-        outputDirectory: imagesRoot,
+        outputDirectory: imagesRoot(),
         referenceImage: referenceForScene(script.id, scene.order),
         overwrite: true,
       });
@@ -101,7 +102,7 @@ export async function generateAgnesAssetsForScript(scriptPath: string): Promise<
         sceneOrder: scene.order,
         purpose: scene.purpose,
         prompt,
-        imagePath: path.relative(productionRoot, image.absolutePath).split(path.sep).join("/"),
+        imagePath: path.relative(productionRoot(), image.absolutePath).split(path.sep).join("/"),
         publicPath: image.publicPath,
         model: image.model,
         aspectRatio: "16:9",
@@ -135,15 +136,15 @@ export async function generateAgnesAssetsForScript(scriptPath: string): Promise<
 
 export async function readAgnesAssetJob(itemId: string): Promise<AgnesAssetJob | null> {
   try {
-    return JSON.parse(await readFile(path.join(outputRoot, `${itemId}.json`), "utf8")) as AgnesAssetJob;
+    return JSON.parse(await readFile(path.join(outputRoot(), `${itemId}.json`), "utf8")) as AgnesAssetJob;
   } catch {
     return null;
   }
 }
 
 async function writeAgnesAssetJob(job: AgnesAssetJob): Promise<string> {
-  await mkdir(outputRoot, { recursive: true });
-  const destination = path.join(outputRoot, `${job.itemId}.json`);
+  await mkdir(outputRoot(), { recursive: true });
+  const destination = path.join(outputRoot(), `${job.itemId}.json`);
   await writeFile(destination, JSON.stringify(job, null, 2) + "\n", "utf8");
   return destination;
 }

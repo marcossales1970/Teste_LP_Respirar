@@ -487,5 +487,11 @@
     "alc": "Você já tinha reparado nisso na sua rotina?",
     "aut": "",
     "pro": ""
+  },
+  "paths": {
+    "contentRoot": "Avatar_videos/piloto-metodo3r/conteudo-cassia",
+    "productionRoot": "Avatar_videos/piloto-metodo3r/producao",
+    "imagesRoot": "public/images/metodo3r-production",
+    "calendarFile": "13-calendario-lancamento-30-dias.json"
   }
 }

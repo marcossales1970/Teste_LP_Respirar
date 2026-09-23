@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { CalendarItem } from "./context-pack";
 import { assertPublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
+import { brandPaths } from "./brand-profile";
 
 export type PublicationPlatform = "instagram" | "facebook" | "youtube_shorts" | "tiktok" | "linkedin";
 
@@ -41,11 +42,11 @@ type SocialContentResponse = {
   statusUrl?: string;
 };
 
-const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
-const approvedManifestPath = path.join(productionRoot, "aprovados", "manifest.json");
-const dispatchRoot = path.join(productionRoot, "publicacao");
-const outboxRoot = path.join(dispatchRoot, "outbox");
-const receiptsRoot = path.join(dispatchRoot, "recibos");
+const productionRoot = () => brandPaths().productionRoot;
+const approvedManifestPath = () => path.join(productionRoot(), "aprovados", "manifest.json");
+const dispatchRoot = () => path.join(productionRoot(), "publicacao");
+const outboxRoot = () => path.join(dispatchRoot(), "outbox");
+const receiptsRoot = () => path.join(dispatchRoot(), "recibos");
 
 export function defaultPublicationCaption(item: Pick<PublicationManifestItem, "title"> & { qaNotes?: string[] }): string {
   const note = item.qaNotes?.[0]?.trim();
@@ -85,12 +86,12 @@ export function publicationDispatchIdempotencyKey(request: PublicationDispatchRe
 }
 
 export async function readApprovedPublicationManifest(): Promise<PublicationManifest> {
-  return JSON.parse(await readFile(approvedManifestPath, "utf8")) as PublicationManifest;
+  return JSON.parse(await readFile(approvedManifestPath(), "utf8")) as PublicationManifest;
 }
 
 export async function readPublicationReceipt(itemId: string): Promise<PublicationDispatchReceipt | null> {
   try {
-    return JSON.parse(await readFile(path.join(receiptsRoot, `${itemId}.json`), "utf8")) as PublicationDispatchReceipt;
+    return JSON.parse(await readFile(path.join(receiptsRoot(), `${itemId}.json`), "utf8")) as PublicationDispatchReceipt;
   } catch {
     return null;
   }
@@ -134,9 +135,9 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
     idempotencyKey,
   };
 
-  await mkdir(outboxRoot, { recursive: true });
-  await mkdir(receiptsRoot, { recursive: true });
-  const payloadPath = path.join(outboxRoot, `${request.itemId}.json`);
+  await mkdir(outboxRoot(), { recursive: true });
+  await mkdir(receiptsRoot(), { recursive: true });
+  const payloadPath = path.join(outboxRoot(), `${request.itemId}.json`);
   await writeFile(payloadPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
 
   const now = new Date().toISOString();
@@ -152,7 +153,7 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
     platforms: request.platforms,
     caption: request.caption,
     manifestPath: "producao/aprovados/manifest.json",
-    payloadPath: path.relative(productionRoot, payloadPath).split(path.sep).join("/"),
+    payloadPath: path.relative(productionRoot(), payloadPath).split(path.sep).join("/"),
     createdAt: existingReceipt?.createdAt ?? now,
     updatedAt: now,
   };
@@ -178,6 +179,6 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
     }
   }
 
-  await writeFile(path.join(receiptsRoot, `${request.itemId}.json`), JSON.stringify(receipt, null, 2) + "\n", "utf8");
+  await writeFile(path.join(receiptsRoot(), `${request.itemId}.json`), JSON.stringify(receipt, null, 2) + "\n", "utf8");
   return receipt;
 }

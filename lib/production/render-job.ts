@@ -4,6 +4,7 @@ import path from "path";
 import type { HeyGenRenderPreflight } from "../heygen";
 import type { RenderArtifact } from "./render-artifact";
 import type { ScriptPack } from "./script-pack";
+import { brandPaths } from "./brand-profile";
 
 export type RenderJob = {
   itemId: string;
@@ -29,8 +30,8 @@ export type RenderPreflightJob = HeyGenRenderPreflight & {
   status: "passed" | "blocked";
 };
 
-const outputRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao", "renders");
-const preflightRoot = path.join(outputRoot, "preflight");
+const outputRoot = () => path.join(brandPaths().productionRoot, "renders");
+const preflightRoot = () => path.join(outputRoot(), "preflight");
 
 export function scriptTextSha256(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
@@ -69,8 +70,8 @@ export async function writeRenderJob(script: ScriptPack, heygenVideoId: string, 
     scriptTextSha256: scriptTextSha256(script.fullText),
     scriptTextSnapshot: script.fullText,
   };
-  await mkdir(outputRoot, { recursive: true });
-  const destination = path.join(outputRoot, `${script.id}.json`);
+  await mkdir(outputRoot(), { recursive: true });
+  const destination = path.join(outputRoot(), `${script.id}.json`);
   await writeFile(destination, JSON.stringify(job, null, 2) + "\n", "utf8");
   return destination;
 }
@@ -83,14 +84,14 @@ export async function writeRenderPreflight(script: ScriptPack, preflight: HeyGen
     scriptPath: `producao/roteiros/${script.id}.json`,
     status: preflight.ok ? "passed" : "blocked",
   };
-  await mkdir(preflightRoot, { recursive: true });
-  const destination = path.join(preflightRoot, `${script.id}.json`);
+  await mkdir(preflightRoot(), { recursive: true });
+  const destination = path.join(preflightRoot(), `${script.id}.json`);
   await writeFile(destination, JSON.stringify(job, null, 2) + "\n", "utf8");
   return destination;
 }
 
 export async function readRenderJob(itemId: string): Promise<RenderJob | null> {
-  const filePath = path.join(outputRoot, `${itemId}.json`);
+  const filePath = path.join(outputRoot(), `${itemId}.json`);
   try {
     return JSON.parse(await readFile(filePath, "utf8")) as RenderJob;
   } catch {
@@ -99,7 +100,7 @@ export async function readRenderJob(itemId: string): Promise<RenderJob | null> {
 }
 
 export async function readRenderPreflight(itemId: string): Promise<RenderPreflightJob | null> {
-  const filePath = path.join(preflightRoot, `${itemId}.json`);
+  const filePath = path.join(preflightRoot(), `${itemId}.json`);
   try {
     return JSON.parse(await readFile(filePath, "utf8")) as RenderPreflightJob;
   } catch {
@@ -115,6 +116,6 @@ export async function updateRenderJob(itemId: string, update: Partial<RenderJob>
   const job = await readRenderJob(itemId);
   if (!job) return null;
   const updatedJob = { ...job, ...update };
-  await writeFile(path.join(outputRoot, `${itemId}.json`), JSON.stringify(updatedJob, null, 2) + "\n", "utf8");
+  await writeFile(path.join(outputRoot(), `${itemId}.json`), JSON.stringify(updatedJob, null, 2) + "\n", "utf8");
   return updatedJob;
 }

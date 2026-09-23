@@ -68,9 +68,9 @@ export type LedgerInput = {
   structureKind: string;
   productionMode: string;
   hasAuthoredCopy: boolean;
-  script: { revision?: number } | null;
-  render: { status?: string } | null;
-  preflight: { walletRemainingUsd?: number | null } | null;
+  script?: { revision?: number } | null;
+  render?: { status?: string } | null;
+  preflight?: { walletRemainingUsd?: number | null } | null;
   metricNames: string[];
   now: string;
 };

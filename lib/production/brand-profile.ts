@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { EditorialFunction } from "./target-catalog";
 
@@ -44,11 +44,19 @@ export type BrandProfile = {
     globalRules: string[];
     avoid: string[];
     sceneBriefs: Record<string, string>;
+    presenterDirections: Record<string, string>;
   };
   structures: Record<EditorialFunction, Record<StructureKind, SceneVariant[]>>;
   beatDefaults: Record<string, string>;
   closings: Record<EditorialFunction, { text: string; cta: string }>;
   captions: Record<EditorialFunction, { template: string }>;
+  captionQuestions: Record<EditorialFunction, string>;
+  paths: {
+    contentRoot: string;
+    productionRoot: string;
+    imagesRoot: string;
+    calendarFile: string;
+  };
   metrics: Record<EditorialFunction, string[]>;
   effortMetrics: string[];
   guards: {
@@ -113,4 +121,38 @@ export function selectSceneVariant(
   const posicao = ((item.day ?? 1) - 1) * 2 + ((item.slot ?? 1) - 1);
 
   return variantes[Math.abs(posicao) % variantes.length] as SceneVariant;
+}
+
+export type BrandPaths = {
+  contentRoot: string;
+  productionRoot: string;
+  calendar: string;
+  imagesRoot: string;
+};
+
+/**
+ * Resolve os caminhos da marca em caminhos absolutos, na hora da chamada.
+ * Resolver por chamada, e nao na importacao, e o que permite um dashboard servir varios clientes.
+ * @param brandId marca ativa; por padrao, a definida em BRAND_ID
+ * @returns raizes de conteudo, producao, calendario e imagens
+ */
+export function brandPaths(brandId = activeBrandId()): BrandPaths {
+  const { profile } = getBrandCatalog(brandId);
+  const absoluto = (...partes: string[]) => path.join(process.cwd(), ...partes);
+
+  return {
+    contentRoot: absoluto(profile.paths.contentRoot),
+    productionRoot: absoluto(profile.paths.productionRoot),
+    imagesRoot: absoluto(profile.paths.imagesRoot),
+    calendar: absoluto(profile.paths.contentRoot, profile.paths.calendarFile),
+  };
+}
+
+/** Lista as marcas instaladas, para o seletor de projeto do dashboard. */
+export function listBrands(): string[] {
+  const raiz = path.join(process.cwd(), "brands");
+  return readdirSync(raiz, { withFileTypes: true })
+    .filter((entrada) => entrada.isDirectory())
+    .map((entrada) => entrada.name)
+    .sort();
 }

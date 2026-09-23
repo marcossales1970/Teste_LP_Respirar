@@ -13,6 +13,7 @@ import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJo
 import { assertActiveAvatarId, getProductionTarget, productionTargets, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
 import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, dispatchApprovedPublication, readPublicationReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
+import { brandPaths } from "../../lib/production/brand-profile";
 
 type Calendar = {
   campaign: string;
@@ -31,10 +32,10 @@ type ApprovedManifest = {
   }>;
 };
 
-const contentRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "conteudo-cassia");
-const productionRoot = path.join(process.cwd(), "Avatar_videos", "piloto-metodo3r", "producao");
-const contextPackRoot = path.join(productionRoot, "context-packs");
-const scriptRoot = path.join(productionRoot, "roteiros");
+const contentRoot = () => brandPaths().contentRoot;
+const productionRoot = () => brandPaths().productionRoot;
+const contextPackRoot = () => path.join(productionRoot(), "context-packs");
+const scriptRoot = () => path.join(productionRoot(), "roteiros");
 
 function readJson<T>(filePath: string, fallback: T): T {
   if (!existsSync(filePath)) return fallback;
@@ -42,7 +43,7 @@ function readJson<T>(filePath: string, fallback: T): T {
 }
 
 function excerptBaseFile(fileName: string) {
-  const filePath = path.join(contentRoot, fileName);
+  const filePath = path.join(contentRoot(), fileName);
   if (!existsSync(filePath)) return "Arquivo de base nao encontrado.";
 
   return readFileSync(filePath, "utf8")
@@ -75,7 +76,7 @@ function nextGate(item: CalendarItem) {
   const script = item ? readScriptStatus(item.id) : null;
   if (script?.status === "approved") return "Preparar renderizacao HeyGen";
   if (script) return "Revisao humana do roteiro";
-  if (existsSync(path.join(contextPackRoot, `${item.id}.json`))) return "Aprovar Context Pack e gerar roteiro";
+  if (existsSync(path.join(contextPackRoot(), `${item.id}.json`))) return "Aprovar Context Pack e gerar roteiro";
   if (item.status === "planned") return "Gerar Context Pack";
   if (item.status === "context_ready") return "Gerar roteiro no dashboard";
   if (item.status === "script_ready") return "Revisao humana";
@@ -84,7 +85,7 @@ function nextGate(item: CalendarItem) {
 }
 
 function readScriptStatus(itemId: string) {
-  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) return null;
   return readJson<ScriptPack>(scriptPath, {} as ScriptPack);
 }
@@ -121,7 +122,7 @@ async function generateContextPack(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
-  const calendar = readJson<Calendar>(path.join(contentRoot, "13-calendario-lancamento-30-dias.json"), {
+  const calendar = readJson<Calendar>(path.join(contentRoot(), "13-calendario-lancamento-30-dias.json"), {
     campaign: "lancamento-metodo3r-30-dias",
     batch_size: 14,
     distribution: { alc: 0, aut: 0, pro: 0, total: 0 },
@@ -142,7 +143,7 @@ async function approveAndGenerateScript(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
-  const contextPackPath = path.join(contextPackRoot, `${itemId}.json`);
+  const contextPackPath = path.join(contextPackRoot(), `${itemId}.json`);
   if (!existsSync(contextPackPath)) throw new Error(`Context Pack nao encontrado: ${itemId}`);
 
   const approvedPack = await approveContextPack(contextPackPath);
@@ -165,7 +166,7 @@ async function approveScript(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
-  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
   const approvedScript = await approveScriptPack(scriptPath);
@@ -179,7 +180,7 @@ async function runHeyGenPreflight(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
-  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
   const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
@@ -194,7 +195,7 @@ async function submitHeyGenForScript(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
-  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
   const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
   if (script.status !== "approved") throw new Error(`Roteiro ainda nao aprovado: ${itemId}`);
@@ -217,7 +218,7 @@ async function generateAgnesAssets(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
-  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
   const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
@@ -252,7 +253,7 @@ async function requestChanges(formData: FormData) {
 
   const itemId = String(formData.get("itemId") ?? "");
   const note = String(formData.get("note") ?? "").trim();
-  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
   if (!note) throw new Error("Descreva o ajuste necessario antes de solicitar revisao.");
 
@@ -265,7 +266,7 @@ async function saveManualScriptRevision(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
-  const scriptPath = path.join(scriptRoot, `${itemId}.json`);
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
   const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
   const edits = script.scenes.map((scene) => ({
@@ -285,13 +286,13 @@ export default async function ProductionDashboard({
   searchParams?: Promise<{ item?: string }>;
 }) {
   const params = await searchParams;
-  const calendar = readJson<Calendar>(path.join(contentRoot, "13-calendario-lancamento-30-dias.json"), {
+  const calendar = readJson<Calendar>(path.join(contentRoot(), "13-calendario-lancamento-30-dias.json"), {
     campaign: "lancamento-metodo3r-30-dias",
     batch_size: 14,
     distribution: { alc: 0, aut: 0, pro: 0, total: 0 },
     items: [],
   });
-  const approved = readJson<ApprovedManifest>(path.join(productionRoot, "aprovados", "manifest.json"), {});
+  const approved = readJson<ApprovedManifest>(path.join(productionRoot(), "aprovados", "manifest.json"), {});
   const selected = calendar.items.find((item) => item.id === params?.item) ?? calendar.items[0];
   const firstBatch = calendar.items.slice(0, calendar.batch_size);
   const approvedPilot = approved.items?.find((entry) => entry.id === selected?.id);
@@ -300,7 +301,7 @@ export default async function ProductionDashboard({
   const missingHeyGen = missingHeyGenConfig(heygenConfig);
   const agnesConfig = getAgnesConfig();
   const missingAgnes = missingAgnesConfig(agnesConfig);
-  const selectedContextPackPath = selected ? path.join(contextPackRoot, `${selected.id}.json`) : "";
+  const selectedContextPackPath = selected ? path.join(contextPackRoot(), `${selected.id}.json`) : "";
   const hasContextPack = Boolean(selected && existsSync(selectedContextPackPath));
   const selectedContextPack = hasContextPack ? readJson<ContextPack>(selectedContextPackPath, {} as ContextPack) : null;
   const selectedScript = selected ? readScriptStatus(selected.id) : null;
