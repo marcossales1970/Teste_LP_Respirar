@@ -59,4 +59,13 @@ if (relatar) {
       + String(grupo.resultadosRegistrados).padStart(15),
     );
   });
+  const comResultado = aggregateLedgers(ledgers).filter((grupo) => Object.keys(grupo.somaResultados).length);
+  if (comResultado.length) {
+    console.log("\nresultado somado por grupo");
+    comResultado.forEach((grupo) => {
+      console.log(`  ${grupo.grupo}: ${Object.entries(grupo.somaResultados).map(([nome, valor]) => `${nome}=${valor}`).join("  ")}`);
+    });
+  } else {
+    console.log("\nnenhum resultado registrado ainda: use npm run ledger:result para lancar as metricas da plataforma");
+  }
 }

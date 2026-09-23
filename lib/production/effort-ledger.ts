@@ -125,6 +125,7 @@ export type LedgerGroup = {
   leadTimeMedioHoras: number | null;
   rendersRejeitados: number;
   resultadosRegistrados: number;
+  somaResultados: Record<string, number>;
 };
 
 /**
@@ -150,6 +151,12 @@ export function aggregateLedgers(ledgers: EffortLedger[]): LedgerGroup[] {
         : null,
       rendersRejeitados: itens.reduce((soma, l) => soma + l.effort.rendersRejected, 0),
       resultadosRegistrados: itens.filter((ledger) => Object.values(ledger.result).some((valor) => valor !== null)).length,
+      somaResultados: itens.reduce((soma, ledger) => {
+        Object.entries(ledger.result).forEach(([nome, valor]) => {
+          if (valor !== null) soma[nome] = Math.round(((soma[nome] ?? 0) + valor) * 100) / 100;
+        });
+        return soma;
+      }, {} as Record<string, number>),
     };
   }).sort((a, b) => a.grupo.localeCompare(b.grupo));
 }

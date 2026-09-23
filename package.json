@@ -17,6 +17,7 @@
         "copy:brief": "tsx scripts/build-copy-brief.ts --pending",
   "ledger:build": "tsx scripts/build-effort-ledger.ts",
   "ledger:report": "tsx scripts/build-effort-ledger.ts --report",
+  "ledger:result": "tsx scripts/record-result.ts",
   "dev": "next dev",
         "build": "next build",
         "start": "next start",
