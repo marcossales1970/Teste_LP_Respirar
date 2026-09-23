@@ -27,7 +27,8 @@
     "desktop:dev": "tauri dev",
     "desktop:prepare": "npm run build && node scripts/prepare-desktop.mjs",
     "desktop:build": "npm run desktop:prepare && tauri build",
-    "ledger:instagram": "tsx scripts/fetch-instagram-insights.ts"
+    "ledger:instagram": "tsx scripts/fetch-instagram-insights.ts",
+    "publication:sync": "set NODE_OPTIONS=--use-system-ca&& node ./node_modules/tsx/dist/cli.mjs scripts/sync-publication-status.ts"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.11.4",

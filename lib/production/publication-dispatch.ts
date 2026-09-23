@@ -32,15 +32,46 @@ export type PublicationDispatchReceipt = {
   createdAt: string;
   updatedAt: string;
   externalId?: string;
+  externalPostId?: string;
   externalStatusUrl?: string;
   failureReason?: string;
+  /** O que o agendador diz sobre o post, depois de sincronizar. */
+  providerStatus?: string;
+  platformStatus?: Array<{ platform?: string; status?: string; publishError?: string }>;
+  publishedAt?: string;
 };
 
 type SocialContentResponse = {
   id?: string;
   jobId?: string;
   statusUrl?: string;
+  // O bridge do Metodo 3R responde em snake_case; os campos em camelCase ficam
+  // aceitos para nao quebrar um agendador que responda no outro formato.
+  postId?: string;
+  post_id?: string;
+  status_url?: string;
 };
+
+/**
+ * Le a resposta do agendador aceitando os dois formatos de nome de campo.
+ * O bridge do Metodo 3R responde em snake_case (post_id, status_url); um agendador
+ * proprio pode responder em camelCase. Sem isso o status nunca era guardado.
+ * @param data corpo ja decodificado da resposta do agendador
+ * @returns identificadores externos do post e a URL para consultar o status
+ */
+export function readSchedulerResponse(data: SocialContentResponse): {
+  externalId?: string;
+  externalPostId?: string;
+  externalStatusUrl?: string;
+} {
+  const externalPostId = data.post_id ?? data.postId ?? data.id ?? data.jobId;
+  return {
+    externalId: data.id ?? data.jobId,
+    externalPostId,
+    externalStatusUrl: data.status_url ?? data.statusUrl
+      ?? (externalPostId ? `/api/v1/posts/${externalPostId}` : undefined),
+  };
+}
 
 const productionRoot = () => brandPaths().productionRoot;
 const approvedManifestPath = () => path.join(productionRoot(), "aprovados", "manifest.json");
@@ -171,8 +202,7 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
       });
       if (!response.ok) throw new Error(`Social Content respondeu ${response.status}`);
       const data = await response.json().catch(() => ({})) as SocialContentResponse;
-      receipt.externalId = data.id ?? data.jobId;
-      receipt.externalStatusUrl = data.statusUrl;
+      Object.assign(receipt, readSchedulerResponse(data));
     } catch (error) {
       receipt.status = "failed";
       receipt.failureReason = error instanceof Error ? error.message : String(error);
