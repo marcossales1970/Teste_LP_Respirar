@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, publicationDispatchPayload, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
+import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationDispatchIdempotencyKey, publicationDispatchPayload, publicationPostsBase, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
 import { REQUIRED_HUMAN_GATE, SATISFIED_HUMAN_GATE, validatePublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
 
 const item: PublicationManifestItem = {
@@ -76,4 +76,16 @@ test("dispatch tells the scheduler the human gate is satisfied, so it schedules 
   assert.equal(payload.humanGate, SATISFIED_HUMAN_GATE);
   assert.notEqual(payload.humanGate, REQUIRED_HUMAN_GATE);
   assert.equal(validatePublicationManifest(manifest).ok, true);
+});
+
+test("a changed caption gets a new idempotency key, because the bridge fingerprints the whole body", () => {
+  const base = publicationDispatchIdempotencyKey(request, item);
+
+  assert.equal(base, publicationDispatchIdempotencyKey({ ...request }, item));
+  assert.notEqual(base, publicationDispatchIdempotencyKey({ ...request, caption: "Legenda revisada" }, item));
+});
+
+test("derives the posts base from the configured import endpoint", () => {
+  assert.equal(publicationPostsBase("https://localhost:8443/api/v1/posts/imports/metodo3r/"), "https://localhost:8443/api/v1/posts/");
+  assert.equal(publicationPostsBase("https://exemplo.test/webhook"), null);
 });

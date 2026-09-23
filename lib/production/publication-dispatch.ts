@@ -103,6 +103,30 @@ export function defaultPublicationScheduleLocalValue(
   ].join("-") + `T${padDatePart(scheduledAt.getHours())}:${padDatePart(scheduledAt.getMinutes())}`;
 }
 
+/**
+ * Deriva a base de `/posts` a partir do endpoint de importacao configurado.
+ *
+ * O bridge expoe a importacao em `.../posts/imports/metodo3r/` e a edicao de um post ja
+ * enviado em `.../posts/{id}`. Sem essa base nao da para editar em vez de criar outro post.
+ * @param endpoint URL de importacao configurada em SOCIAL_CONTENT_WEBHOOK_URL
+ * @returns base de `/posts`, ou null quando a URL nao segue esse padrao
+ */
+export function publicationPostsBase(endpoint: string): string | null {
+  const marcador = "imports/metodo3r/";
+  const posicao = endpoint.indexOf(marcador);
+  return posicao < 0 ? null : endpoint.slice(0, posicao);
+}
+
+/**
+ * Calcula a chave que identifica um despacho e impede o envio repetido do mesmo conteudo.
+ *
+ * A ponte identifica a requisicao pelo corpo inteiro: reutilizar a chave com um corpo
+ * diferente responde 422, em vez de repetir a resposta anterior. Como a legenda vai no
+ * corpo, ela precisa entrar aqui tambem; sem isso, corrigir a legenda e reenviar falha.
+ * @param request plataformas, horario, fuso e legenda escolhidos
+ * @param item item do manifesto escolhido para despacho
+ * @returns chave em hexadecimal, estavel enquanto o conteudo nao mudar
+ */
 export function publicationDispatchIdempotencyKey(request: PublicationDispatchRequest, item: PublicationManifestItem): string {
   return createHash("sha256")
     .update(JSON.stringify({
@@ -110,6 +134,7 @@ export function publicationDispatchIdempotencyKey(request: PublicationDispatchRe
       platforms: [...request.platforms].sort(),
       scheduledAt: request.scheduledAt,
       timezone: request.timezone,
+      caption: request.caption,
       video: item.video,
       selectedImage: item.selectedImage,
     }))
@@ -210,20 +235,40 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
     updatedAt: now,
   };
 
+  const baseDosPosts = endpoint ? publicationPostsBase(endpoint) : null;
+  const postExistente = existingReceipt?.externalPostId;
+  // Mudar a legenda de um item ja enviado gera outra chave. Criar um segundo post agendaria
+  // a mesma pauta duas vezes, entao o despacho edita o post que ja existe no agendador.
+  const editaPostExistente = Boolean(baseDosPosts && postExistente && existingReceipt?.idempotencyKey !== idempotencyKey);
+
   if (endpoint) {
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "idempotency-key": idempotencyKey,
-          ...(process.env.SOCIAL_CONTENT_API_KEY ? { authorization: `Bearer ${process.env.SOCIAL_CONTENT_API_KEY}` } : {}),
-        },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error(`Social Content respondeu ${response.status}`);
-      const data = await response.json().catch(() => ({})) as SocialContentResponse;
-      Object.assign(receipt, readSchedulerResponse(data));
+      if (editaPostExistente && baseDosPosts && postExistente) {
+        const response = await fetch(`${baseDosPosts}${postExistente}`, {
+          method: "PATCH",
+          headers: {
+            "content-type": "application/json",
+            ...(process.env.SOCIAL_CONTENT_API_KEY ? { authorization: `Bearer ${process.env.SOCIAL_CONTENT_API_KEY}` } : {}),
+          },
+          body: JSON.stringify({ caption: request.caption, scheduled_at: request.scheduledAt }),
+        });
+        if (!response.ok) throw new Error(`Social Content respondeu ${response.status} ao editar o post ja enviado`);
+        receipt.externalPostId = postExistente;
+        receipt.externalStatusUrl = `/api/v1/posts/${postExistente}`;
+      } else {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "idempotency-key": idempotencyKey,
+            ...(process.env.SOCIAL_CONTENT_API_KEY ? { authorization: `Bearer ${process.env.SOCIAL_CONTENT_API_KEY}` } : {}),
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) throw new Error(`Social Content respondeu ${response.status}`);
+        const data = await response.json().catch(() => ({})) as SocialContentResponse;
+        Object.assign(receipt, readSchedulerResponse(data));
+      }
     } catch (error) {
       receipt.status = "failed";
       receipt.failureReason = error instanceof Error ? error.message : String(error);
