@@ -259,6 +259,11 @@ async function generateAgnesAssets(formData: FormData) {
   "use server";
 
   const itemId = String(formData.get("itemId") ?? "");
+  const calendar = readJson<Calendar>(path.join(contentRoot(), "13-calendario-lancamento-30-dias.json"), { campaign: "", batch_size: 0, distribution: {}, items: [] });
+  const item = calendar.items.find((entry) => entry.id === itemId);
+  if (!item) throw new Error(`Item de calendario nao encontrado: ${itemId}`);
+  const mode = effectiveProductionMode(item);
+  if (mode !== "agnes_video" && mode !== "agnes_animation") throw new Error(`O pipeline Agnes nao atende o modo selecionado: ${mode}`);
   const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
@@ -987,7 +992,7 @@ export default async function ProductionDashboard({
                 <div><dt>API</dt><dd>{missingAgnes.length ? missingAgnes.join(", ") : completedAgnesAssets ? "assets já gerados" : "pronta para gerar assets"}</dd></div>
                 <div><dt>Manifesto</dt><dd>{agnesJob ? `producao/assets/${selected.id}.json` : "aguardando geração"}</dd></div>
               </dl>
-              {selectedScript?.status === "approved" ? (
+              {selectedScript?.status === "approved" && (selectedMode === "agnes_video" || selectedMode === "agnes_animation") ? (
                 <form action={generateAgnesAssets} className="ops-action-bar">
                   <input type="hidden" name="itemId" value={selected.id} />
                   <button className="ops-button" type="submit" disabled={Boolean(missingAgnes.length) || completedAgnesAssets}>
