@@ -19,6 +19,7 @@ import { listPublicationReceipts, publicationState, syncPublicationStatuses, typ
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
 import { ContextPackCard } from "../../components/production/ContextPackCard";
 import { ScriptReviewCard } from "../../components/production/ScriptReviewCard";
+import { PublicationCard } from "../../components/production/PublicationCard";
 
 type Calendar = {
   campaign: string;
@@ -1041,7 +1042,7 @@ export default async function ProductionDashboard({
             </div>
             </details>
 
-            <div className={`ops-card ops-stage ${estadoDe(etapaDaPublicacao, Boolean(approvedPilot) && !etapaDaPublicacao)}`} id="publicacao">
+            <PublicationCard>
               <div className="ops-section-head">
                 <h2>Enviar para Social Content AI</h2>
                 <span className="ops-stage-state">{rotuloDe(etapaDaPublicacao, Boolean(approvedPilot) && !etapaDaPublicacao)}</span>
@@ -1086,7 +1087,7 @@ export default async function ProductionDashboard({
               ) : (
                 <p>Nenhum pacote aprovado encontrado para exportação.</p>
               )}
-            </div>
+            </PublicationCard>
 
           </section>
         ) : (
