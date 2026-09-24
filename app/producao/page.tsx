@@ -18,6 +18,7 @@ import { defaultPublicationScheduleLocalValue, dispatchApprovedPublication, publ
 import { listPublicationReceipts, publicationState, syncPublicationStatuses, type PublicationState } from "../../lib/production/publication-status";
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
 import { ContextPackCard } from "../../components/production/ContextPackCard";
+import { ScriptReviewCard } from "../../components/production/ScriptReviewCard";
 
 type Calendar = {
   campaign: string;
@@ -858,7 +859,7 @@ export default async function ProductionDashboard({
             </ContextPackCard>
 
             {selectedScript ? (
-              <div className={`ops-card ops-stage ${estadoDe(etapaDoRoteiro, Boolean(selectedScript) && !etapaDoRoteiro)}`} id="roteiro">
+              <ScriptReviewCard>
                 <div className="ops-section-head">
                   <div>
                     <h2>Revisão do roteiro</h2>
@@ -979,7 +980,7 @@ export default async function ProductionDashboard({
                     </form>
                   </>
                 )}
-              </div>
+            </ScriptReviewCard>
             ) : null}
 
             <details className="ops-card ops-config">
