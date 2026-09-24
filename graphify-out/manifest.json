@@ -1,0 +1,2684 @@
+{
+  ".dsh-api.ps1": {
+    "mtime": 1790167302.5900285,
+    "seen": 1790208852.9003425,
+    "ast_hash": "fd0ae634366ac8e2ef1d17877b05cc6e",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/13-calendario-lancamento-30-dias.json": {
+    "mtime": 1790207357.750834,
+    "seen": 1790208852.9003425,
+    "ast_hash": "bbb32b6a2ff7afbc8b4ae5eba2f24497",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/manifest.json": {
+    "mtime": 1788885329.5123057,
+    "seen": 1790208852.9003425,
+    "ast_hash": "7bf8426c7190640811c88cb1379ef1fa",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/aprovados/manifest.json": {
+    "mtime": 1790185768.5605855,
+    "seen": 1790208852.9003425,
+    "ast_hash": "71bd4b1415eac3789feda9e8610bd0fb",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/assets/launch-d01-v01.json": {
+    "mtime": 1788975304.1082406,
+    "seen": 1790208852.9003425,
+    "ast_hash": "3c4ddded116d9c5fc82d4a24dd7553cb",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/assets/launch-d02-v02.json": {
+    "mtime": 1790167657.2615762,
+    "seen": 1790208852.9003425,
+    "ast_hash": "ce82a9836ba28731c6d960f0170d53b7",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/assets/launch-d03-v02.json": {
+    "mtime": 1790205277.9140713,
+    "seen": 1790208852.9003425,
+    "ast_hash": "3c76c97a7816886fdb110db3481b4e4b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/assets/launch-d04-v02.json": {
+    "mtime": 1790207470.379128,
+    "seen": 1790208852.9003425,
+    "ast_hash": "c4c4f09684dedbcc83e3a01aa8bd7114",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d01-v01.json": {
+    "mtime": 1789081168.5673146,
+    "seen": 1790208852.9003425,
+    "ast_hash": "12b5426bd206cfa868ffe60e3a4df6d6",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d01-v02.json": {
+    "mtime": 1789083607.1161919,
+    "seen": 1790208852.9003425,
+    "ast_hash": "6485239789fbaee7717a621db07ffa33",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d02-v01.json": {
+    "mtime": 1789083607.1801918,
+    "seen": 1790208852.9003425,
+    "ast_hash": "4aa0d078c85875e25c32319e9b612c0a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d02-v02.json": {
+    "mtime": 1790122356.8447845,
+    "seen": 1790208852.9003425,
+    "ast_hash": "78ebe2399665243b954be4bcd5c6f92c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d03-v01.json": {
+    "mtime": 1790122356.92187,
+    "seen": 1790208852.9003425,
+    "ast_hash": "1dbb04e0a0586539a25b38d457dd482c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d03-v02.json": {
+    "mtime": 1790122356.9558702,
+    "seen": 1790208852.9003425,
+    "ast_hash": "3ea5bb055b23607185144e48b2509496",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d04-v01.json": {
+    "mtime": 1790122356.994871,
+    "seen": 1790208852.9003425,
+    "ast_hash": "80af69980ee3b617a73cbd14b2d58484",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/context-packs/launch-d04-v02.json": {
+    "mtime": 1790207323.4796119,
+    "seen": 1790208852.9003425,
+    "ast_hash": "2276bc13cc3ae0e19cea60dc386be481",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/copias/launch-d02-v02.json": {
+    "mtime": 1790120110.83155,
+    "seen": 1790208852.9003425,
+    "ast_hash": "707a29e031b239f114957967230a91dd",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/copias/launch-d03-v01.json": {
+    "mtime": 1790121193.9812303,
+    "seen": 1790208852.9003425,
+    "ast_hash": "e197681ca7f20e42f5ace129c5d7dabc",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/copias/launch-d03-v02.json": {
+    "mtime": 1790120110.7645533,
+    "seen": 1790208852.9003425,
+    "ast_hash": "95883bb8c50c5f9cbab7925354b5111a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/copias/launch-d04-v01.json": {
+    "mtime": 1790120110.8955529,
+    "seen": 1790208852.9003425,
+    "ast_hash": "355745679c476825148eef8c491be2ab",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/image-audit-inventory.json": {
+    "mtime": 1788976287.7258127,
+    "seen": 1790208852.9003425,
+    "ast_hash": "31f9051a4dca48bdacef24c048f95e39",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d01-v01.json": {
+    "mtime": 1790123134.850899,
+    "seen": 1790208852.9003425,
+    "ast_hash": "9eba3d55d4bf49f6468b0c19cd961c87",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d01-v02.json": {
+    "mtime": 1790123134.8548937,
+    "seen": 1790208852.9003425,
+    "ast_hash": "d6ae1863d77ba24049c32e5fa575426d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d02-v01.json": {
+    "mtime": 1790123134.859898,
+    "seen": 1790208852.9003425,
+    "ast_hash": "b2e804dcecbd791728fe1174853c50b0",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d02-v02.json": {
+    "mtime": 1790123134.8628964,
+    "seen": 1790208852.9003425,
+    "ast_hash": "f32f8b2b99e2d5a63dff5054c3a3bd19",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d03-v01.json": {
+    "mtime": 1790123134.8668907,
+    "seen": 1790208852.9003425,
+    "ast_hash": "406cb3d4f2936aaee75bbcc1fdab3555",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d03-v02.json": {
+    "mtime": 1790123134.8698895,
+    "seen": 1790208852.9003425,
+    "ast_hash": "cbce3160b87cae98207e2b89094457b6",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d04-v01.json": {
+    "mtime": 1790123134.8728933,
+    "seen": 1790208852.9003425,
+    "ast_hash": "7cb05013ccd8e1459fc3a4aac35d0ed4",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d04-v02.json": {
+    "mtime": 1790123134.8758976,
+    "seen": 1790208852.9003425,
+    "ast_hash": "ba598634e3b053a8165a1996ab76220a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d05-v01.json": {
+    "mtime": 1790123134.8788948,
+    "seen": 1790208852.9003425,
+    "ast_hash": "a26390992c72f108cfc759461ffdae2c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d05-v02.json": {
+    "mtime": 1790123134.8808966,
+    "seen": 1790208852.9003425,
+    "ast_hash": "ef7836610a54a96c43b4ba8b00e65724",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d06-v01.json": {
+    "mtime": 1790123134.8838909,
+    "seen": 1790208852.9003425,
+    "ast_hash": "0df1a679661c5bc93ae9b6fb37ae96ce",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d06-v02.json": {
+    "mtime": 1790123134.8858924,
+    "seen": 1790208852.9003425,
+    "ast_hash": "722066be656fac4e46c6862126dd131c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d07-v01.json": {
+    "mtime": 1790123134.8878896,
+    "seen": 1790208852.9013388,
+    "ast_hash": "0ed70f5dff413658ea0f6852af1f5bdd",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d07-v02.json": {
+    "mtime": 1790123134.890893,
+    "seen": 1790208852.9013388,
+    "ast_hash": "23a432755247dad27723f7a0296a88e1",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d08-v01.json": {
+    "mtime": 1790123134.8938906,
+    "seen": 1790208852.9013388,
+    "ast_hash": "35bea360c4ef0c2b7add63bab0105722",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d08-v02.json": {
+    "mtime": 1790123134.8968952,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5e0499f73bf5e2f9556a583a2f544d17",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d09-v01.json": {
+    "mtime": 1790123134.898892,
+    "seen": 1790208852.9013388,
+    "ast_hash": "6d0c788f496e8fca05d052e8e42f328a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d09-v02.json": {
+    "mtime": 1790123134.9018922,
+    "seen": 1790208852.9013388,
+    "ast_hash": "28d780ef8b93147fdd8902744a33293e",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d10-v01.json": {
+    "mtime": 1790123134.9048958,
+    "seen": 1790208852.9013388,
+    "ast_hash": "989d7847fd46e1c31182796ab8d450ee",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d10-v02.json": {
+    "mtime": 1790123134.9068913,
+    "seen": 1790208852.9013388,
+    "ast_hash": "724341b9c08544a57834f831c207694a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d11-v01.json": {
+    "mtime": 1790123134.9098902,
+    "seen": 1790208852.9013388,
+    "ast_hash": "b3bca3dbf648f4dd66b4a99798375813",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d11-v02.json": {
+    "mtime": 1790123134.9128911,
+    "seen": 1790208852.9013388,
+    "ast_hash": "ef49b236029a151bcca48991492a2daa",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d12-v01.json": {
+    "mtime": 1790123134.914892,
+    "seen": 1790208852.9013388,
+    "ast_hash": "a61a049f47189f45fb50406045ca7c3d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d12-v02.json": {
+    "mtime": 1790123134.9168942,
+    "seen": 1790208852.9013388,
+    "ast_hash": "26ffb7c841d1e2c03a2f414d584e105a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d13-v01.json": {
+    "mtime": 1790123134.918895,
+    "seen": 1790208852.9013388,
+    "ast_hash": "c17c7a1ed482328aabe8394bed0efb37",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d13-v02.json": {
+    "mtime": 1790123134.9218924,
+    "seen": 1790208852.9013388,
+    "ast_hash": "969d8aa44b7fa8745a0aa10f31b639b9",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d14-v01.json": {
+    "mtime": 1790123134.9238908,
+    "seen": 1790208852.9013388,
+    "ast_hash": "c891bcfcb84bcafbbb389d2e6169db2e",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d14-v02.json": {
+    "mtime": 1790123134.9258916,
+    "seen": 1790208852.9013388,
+    "ast_hash": "149e8eceb09e09765b7239be4dcf824f",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d15-v01.json": {
+    "mtime": 1790123134.928892,
+    "seen": 1790208852.9013388,
+    "ast_hash": "15c0ff6e254f66dc5e7bbe24ca248e8a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d15-v02.json": {
+    "mtime": 1790123134.9318948,
+    "seen": 1790208852.9013388,
+    "ast_hash": "45a580ce40c7bd12b0509a849c9dd43b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d16-v01.json": {
+    "mtime": 1790123134.9338906,
+    "seen": 1790208852.9013388,
+    "ast_hash": "287250a64c32becc4d7183fcd3ef7f5c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d16-v02.json": {
+    "mtime": 1790123134.935889,
+    "seen": 1790208852.9013388,
+    "ast_hash": "248e59c76e931b86744e70ccb7fd88c7",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d17-v01.json": {
+    "mtime": 1790123134.9388943,
+    "seen": 1790208852.9013388,
+    "ast_hash": "b43e6d80cda25ad94d362463a63860ea",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d17-v02.json": {
+    "mtime": 1790123134.9418926,
+    "seen": 1790208852.9013388,
+    "ast_hash": "e8accfd617311eb0adfd06ef0464708e",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d18-v01.json": {
+    "mtime": 1790123134.9448938,
+    "seen": 1790208852.9013388,
+    "ast_hash": "beaa25b0aaebf2690ffbb85df92cbed5",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d18-v02.json": {
+    "mtime": 1790123134.946896,
+    "seen": 1790208852.9013388,
+    "ast_hash": "d120ca7cc4e5a092b7eaa0e378ed3bf6",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d19-v01.json": {
+    "mtime": 1790123134.9498909,
+    "seen": 1790208852.9013388,
+    "ast_hash": "d842db7005f32978f3d21084474a3226",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d19-v02.json": {
+    "mtime": 1790123134.9518921,
+    "seen": 1790208852.9013388,
+    "ast_hash": "4a21a93cf131a9f160ac298b96f1cf25",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d20-v01.json": {
+    "mtime": 1790123134.9548936,
+    "seen": 1790208852.9013388,
+    "ast_hash": "0b141ed29c2a32ee5e6ba62ecf78abfc",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d20-v02.json": {
+    "mtime": 1790123134.9578893,
+    "seen": 1790208852.9013388,
+    "ast_hash": "2097ab7a9b23266ce8b230b9b413273c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d21-v01.json": {
+    "mtime": 1790123134.9598932,
+    "seen": 1790208852.9013388,
+    "ast_hash": "3a40e02eac6ba439bf6c36e58a70d0a9",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d21-v02.json": {
+    "mtime": 1790123134.9628966,
+    "seen": 1790208852.9013388,
+    "ast_hash": "c22d8ebf952a89a9bea729e4608e62b0",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d22-v01.json": {
+    "mtime": 1790123134.9648924,
+    "seen": 1790208852.9013388,
+    "ast_hash": "397f1adfcd23ba361018026840ef95d5",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d22-v02.json": {
+    "mtime": 1790123134.9668903,
+    "seen": 1790208852.9013388,
+    "ast_hash": "7f77c7ea8075827e890b5278ad9d2b1c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d23-v01.json": {
+    "mtime": 1790123134.9698937,
+    "seen": 1790208852.9013388,
+    "ast_hash": "25ebb76d5ac3ee89730ee26d5678d366",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d23-v02.json": {
+    "mtime": 1790123134.97289,
+    "seen": 1790208852.9013388,
+    "ast_hash": "a0a3c07d5f4db601965d6f2ce17fc972",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d24-v01.json": {
+    "mtime": 1790123134.9758897,
+    "seen": 1790208852.9013388,
+    "ast_hash": "fb0d4a40b4ac69b0ea76bfda3bae325d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d24-v02.json": {
+    "mtime": 1790123134.9778914,
+    "seen": 1790208852.9013388,
+    "ast_hash": "6d4fdedf3f348b4c134cb31e94285541",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d25-v01.json": {
+    "mtime": 1790123134.9808972,
+    "seen": 1790208852.9013388,
+    "ast_hash": "44b9e6717b598dc0863ec90dd2624817",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d25-v02.json": {
+    "mtime": 1790123134.9838934,
+    "seen": 1790208852.9013388,
+    "ast_hash": "773b3d59bb2916a3d792797275a1bca3",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d26-v01.json": {
+    "mtime": 1790123134.9868934,
+    "seen": 1790208852.9013388,
+    "ast_hash": "d602968e66f22b29745ef6159f3622db",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d26-v02.json": {
+    "mtime": 1790123134.9898903,
+    "seen": 1790208852.9013388,
+    "ast_hash": "a14858292545a2fd991b91c7fee2446a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d27-v01.json": {
+    "mtime": 1790123134.9918926,
+    "seen": 1790208852.9013388,
+    "ast_hash": "7b53896f2d336820fe1582b1bdb1476f",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d27-v02.json": {
+    "mtime": 1790123134.9938943,
+    "seen": 1790208852.9013388,
+    "ast_hash": "08057bda37b2609e8191e34445350c5f",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d28-v01.json": {
+    "mtime": 1790123134.9968975,
+    "seen": 1790208852.9013388,
+    "ast_hash": "970373541a692794e62cdc2dd1a4747c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d28-v02.json": {
+    "mtime": 1790123134.9988916,
+    "seen": 1790208852.9013388,
+    "ast_hash": "4fee05152326d346e165d04f9cd38f75",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d29-v01.json": {
+    "mtime": 1790123135.0019,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5d2015b121cacfa0b386155f875b2b6e",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d29-v02.json": {
+    "mtime": 1790123135.0048983,
+    "seen": 1790208852.9013388,
+    "ast_hash": "126cb04624dcbc1745f6315f1b9952c4",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d30-v01.json": {
+    "mtime": 1790123135.0078945,
+    "seen": 1790208852.9013388,
+    "ast_hash": "296354a8ecb2aed6acbe76cc6779682d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/ledger/launch-d30-v02.json": {
+    "mtime": 1790123135.0098915,
+    "seen": 1790208852.9013388,
+    "ast_hash": "6dd4c315d82138196373a1409ea9414d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/manifest.json": {
+    "mtime": 1788890312.1323202,
+    "seen": 1790208852.9013388,
+    "ast_hash": "715441adf9aa9a9cd0b2eac00ffbbe1e",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/publicacao/outbox/launch-d01-v02.json": {
+    "mtime": 1789764643.7278538,
+    "seen": 1790208852.9013388,
+    "ast_hash": "b5f74f0f493ac44cf7713b894b758973",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/publicacao/outbox/launch-d02-v02.json": {
+    "mtime": 1790205594.30392,
+    "seen": 1790208852.9013388,
+    "ast_hash": "d4f1803eedeb83824b2973038bd2b5ed",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/publicacao/recibos/launch-d01-v02.json": {
+    "mtime": 1790207401.7023702,
+    "seen": 1790208852.9013388,
+    "ast_hash": "f8c7492603bb64f1256d9e72f6bd5409",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/publicacao/recibos/launch-d02-v02.json": {
+    "mtime": 1790207401.856494,
+    "seen": 1790208852.9013388,
+    "ast_hash": "4fcbff813b3716a66b0eb083d200de1c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/launch-d01-v01.json": {
+    "mtime": 1789081106.9007876,
+    "seen": 1790208852.9013388,
+    "ast_hash": "0a9e7c4661192216508fb73f97eaf403",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/launch-d01-v02.json": {
+    "mtime": 1789514294.9568503,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5da21cf18f7cf8b9263882c5c83f5dba",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/launch-d02-v01.json": {
+    "mtime": 1789083676.9776144,
+    "seen": 1790208852.9013388,
+    "ast_hash": "11eb8a045bc9960fac7c618aad6d0811",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/launch-d02-v02.json": {
+    "mtime": 1790185504.5959458,
+    "seen": 1790208852.9013388,
+    "ast_hash": "1219b9c1495f0f68533db18bd3768721",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/preflight/launch-d01-v02.json": {
+    "mtime": 1789309315.3810253,
+    "seen": 1790208852.9013388,
+    "ast_hash": "8ceec84c78ae4ad046dd7bf085212465",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/preflight/launch-d02-v01.json": {
+    "mtime": 1789083676.9806185,
+    "seen": 1790208852.9013388,
+    "ast_hash": "62e1d85917d2b11d8562075f28660f45",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/preflight/launch-d02-v02.json": {
+    "mtime": 1790185326.787181,
+    "seen": 1790208852.9013388,
+    "ast_hash": "db562662372337a4690009a9e9151692",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/preflight/launch-d03-v02.json": {
+    "mtime": 1790205190.9513652,
+    "seen": 1790208852.9013388,
+    "ast_hash": "7cc400e4d35c25fa9cd90b9416deb301",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/preflight/launch-d04-v02.json": {
+    "mtime": 1790207357.7448375,
+    "seen": 1790208852.9013388,
+    "ast_hash": "11de1e21f298664a1befb9354bd113c6",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d01-v01.json": {
+    "mtime": 1789081106.8827903,
+    "seen": 1790208852.9013388,
+    "ast_hash": "ffbf7da0fc4dc8195557c0acdc4f3a87",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d01-v02.json": {
+    "mtime": 1789239783.230758,
+    "seen": 1790208852.9013388,
+    "ast_hash": "2e524fdb2fd9795185a740d8a39b0c59",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d02-v01.json": {
+    "mtime": 1789083607.1832178,
+    "seen": 1790208852.9013388,
+    "ast_hash": "968c6bf56394c946b2f3681a8be26c6d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d02-v02.json": {
+    "mtime": 1790204572.074859,
+    "seen": 1790208852.9013388,
+    "ast_hash": "9ea1a691f209b808171882132e84e789",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d03-v01.json": {
+    "mtime": 1790122356.9358704,
+    "seen": 1790208852.9013388,
+    "ast_hash": "7b2ef52db11c2604e4b126bd2dadfab4",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d03-v02.json": {
+    "mtime": 1790205190.0253658,
+    "seen": 1790208852.9013388,
+    "ast_hash": "3eafd70fe0086c1cc50e6c249f6953f8",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d04-v01.json": {
+    "mtime": 1790203220.1981301,
+    "seen": 1790208852.9013388,
+    "ast_hash": "6bab3ae98686bb690d823827b22fbc9a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/roteiros/launch-d04-v02.json": {
+    "mtime": 1790207356.3326416,
+    "seen": 1790208852.9013388,
+    "ast_hash": "f19c17911db13d41fec06434d141a3a1",
+    "semantic_hash": ""
+  },
+  "app/api/leads/route.ts": {
+    "mtime": 1786051012.8463342,
+    "seen": 1790208852.9013388,
+    "ast_hash": "c34242c610e4401585e1204c7a4ebbf9",
+    "semantic_hash": ""
+  },
+  "app/layout.tsx": {
+    "mtime": 1789650527.6138263,
+    "seen": 1790208852.9013388,
+    "ast_hash": "36d3879b844f6452ab69c9e1b701ebe4",
+    "semantic_hash": ""
+  },
+  "app/page.tsx": {
+    "mtime": 1790203218.4476726,
+    "seen": 1790208852.9013388,
+    "ast_hash": "0ffa54e3e635ac0cca865e6e856ed949",
+    "semantic_hash": ""
+  },
+  "app/politica-de-privacidade/page.tsx": {
+    "mtime": 1785959832.6153233,
+    "seen": 1790208852.9013388,
+    "ast_hash": "f506f20a8a18454bfd457a48a5d2b44c",
+    "semantic_hash": ""
+  },
+  "app/producao/page.tsx": {
+    "mtime": 1790206832.4946523,
+    "seen": 1790208852.9013388,
+    "ast_hash": "bf8bb8713625d00ef53650eb3be5dd12",
+    "semantic_hash": ""
+  },
+  "app/termos-de-uso/page.tsx": {
+    "mtime": 1785959832.6168852,
+    "seen": 1790208852.9013388,
+    "ast_hash": "af1e42c49d2c20a825cc975212f48319",
+    "semantic_hash": ""
+  },
+  "apply_social_content_ai_metodo3r_bridge.ps1": {
+    "mtime": 1789559219.2558532,
+    "seen": 1790208852.9013388,
+    "ast_hash": "6f1c4ec4cc068b5fe3fa0f6e168acf79",
+    "semantic_hash": ""
+  },
+  "brands/metodo3r/profile.json": {
+    "mtime": 1790203220.262193,
+    "seen": 1790208852.9013388,
+    "ast_hash": "8e8be3142909f328c0d64dae947e2a45",
+    "semantic_hash": ""
+  },
+  "brands/metodo3r/targets.json": {
+    "mtime": 1790203220.2731876,
+    "seen": 1790208852.9013388,
+    "ast_hash": "2e58a777519db0452a38da0c0b7e8dee",
+    "semantic_hash": ""
+  },
+  "components/EditorialImage.tsx": {
+    "mtime": 1785956516.0396361,
+    "seen": 1790208852.9013388,
+    "ast_hash": "eed93ffc8f647cda6d4614dc0426b2ce",
+    "semantic_hash": ""
+  },
+  "components/LeadForm.tsx": {
+    "mtime": 1786051704.4425168,
+    "seen": 1790208852.9013388,
+    "ast_hash": "adbb30704664b2cca305aea12ac836d6",
+    "semantic_hash": ""
+  },
+  "components/styles.d.ts": {
+    "mtime": 1785956767.128049,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5232ca0b06c0a4065997e4185c7e64cc",
+    "semantic_hash": ""
+  },
+  "content/image-prompts.ts": {
+    "mtime": 1785959023.834319,
+    "seen": 1790208852.9013388,
+    "ast_hash": "b9ebcce8d285ef49026e3bd64b4e52cf",
+    "semantic_hash": ""
+  },
+  "content/landing-copy.ts": {
+    "mtime": 1786041278.9090495,
+    "seen": 1790208852.9013388,
+    "ast_hash": "bba1a8e7744f2dae3ebba66ab0e3f003",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A4-3paginas-dados.json": {
+    "mtime": 1789684874.50256,
+    "seen": 1790208852.9013388,
+    "ast_hash": "28325b03d2c290ecfd6c143c26c9b0e7",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A4-dados.json": {
+    "mtime": 1789684874.3585508,
+    "seen": 1790208852.9013388,
+    "ast_hash": "3cec994713725b7389369607c0c777fd",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-dados.json": {
+    "mtime": 1789678470.17698,
+    "seen": 1790208852.9013388,
+    "ast_hash": "aa0bc6a383beccaa8dfaf655776c1326",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/gerar-fluxograma.mjs": {
+    "mtime": 1789684874.573559,
+    "seen": 1790208852.9013388,
+    "ast_hash": "4ed2a72d41847c01ac85a78c9f14f4e6",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1788973187.7631357,
+    "seen": 1790208852.9013388,
+    "ast_hash": "0153b63fef911660bdbf241c28fd3d15",
+    "semantic_hash": ""
+  },
+  "fix_social_content_ai_metodo3r_bridge.ps1": {
+    "mtime": 1789559391.3390675,
+    "seen": 1790208852.9013388,
+    "ast_hash": "bc4f2b334544d97eaaa3640a06b943bb",
+    "semantic_hash": ""
+  },
+  "insert_social_content_ai_metodo3r_bridge.ps1": {
+    "mtime": 1789559681.6811614,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5b5104cf49559a8bc9957d06d718ef50",
+    "semantic_hash": ""
+  },
+  "lib/agnes.test.ts": {
+    "mtime": 1788972767.0506873,
+    "seen": 1790208852.9013388,
+    "ast_hash": "209e2f563cad8fa57e1a8937ad30f57a",
+    "semantic_hash": ""
+  },
+  "lib/agnes.ts": {
+    "mtime": 1788972791.1362817,
+    "seen": 1790208852.9013388,
+    "ast_hash": "ce67d1f478239248615749a60bd4c468",
+    "semantic_hash": ""
+  },
+  "lib/analytics.ts": {
+    "mtime": 1786051012.8433318,
+    "seen": 1790208852.9013388,
+    "ast_hash": "a40eba54011ddf7ac5799754f08a6a0d",
+    "semantic_hash": ""
+  },
+  "lib/heygen.test.ts": {
+    "mtime": 1789252734.1652389,
+    "seen": 1790208852.9013388,
+    "ast_hash": "2a5afe159a907e17dca74915e7369cba",
+    "semantic_hash": ""
+  },
+  "lib/heygen.ts": {
+    "mtime": 1789252727.6085544,
+    "seen": 1790208852.9013388,
+    "ast_hash": "aa7a1f6fd834c86b5ee5961de9392f17",
+    "semantic_hash": ""
+  },
+  "lib/leads/form-state.ts": {
+    "mtime": 1786051704.440517,
+    "seen": 1790208852.9013388,
+    "ast_hash": "aaf760b6791e024b08946273b3ea12fa",
+    "semantic_hash": ""
+  },
+  "lib/leads/process.test.ts": {
+    "mtime": 1786051704.4435234,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5f9848002a011eccb89275fb8426ff35",
+    "semantic_hash": ""
+  },
+  "lib/leads/process.ts": {
+    "mtime": 1786052395.8675084,
+    "seen": 1790208852.9013388,
+    "ast_hash": "b0668389d02d64db853107fcc1336c5c",
+    "semantic_hash": ""
+  },
+  "lib/leads/schema.ts": {
+    "mtime": 1786051012.8393366,
+    "seen": 1790208852.9013388,
+    "ast_hash": "300adcc6043966bf4cb383de17918516",
+    "semantic_hash": ""
+  },
+  "lib/production/agnes-assets.test.ts": {
+    "mtime": 1790124794.9535992,
+    "seen": 1790208852.9013388,
+    "ast_hash": "32bc360554a8e4a738c2da47153dd293",
+    "semantic_hash": ""
+  },
+  "lib/production/agnes-assets.ts": {
+    "mtime": 1790124755.7767906,
+    "seen": 1790208852.9013388,
+    "ast_hash": "43c4c28e77eed1aecfe23108e2d51175",
+    "semantic_hash": ""
+  },
+  "lib/production/brand-profile.test.ts": {
+    "mtime": 1790203396.0431707,
+    "seen": 1790208852.9013388,
+    "ast_hash": "24b56812e3efd0fff3348ca6b2774b22",
+    "semantic_hash": ""
+  },
+  "lib/production/brand-profile.ts": {
+    "mtime": 1790123364.440908,
+    "seen": 1790208852.9013388,
+    "ast_hash": "e4b6e224aff5bcef672ec77b887149e6",
+    "semantic_hash": ""
+  },
+  "lib/production/context-pack.ts": {
+    "mtime": 1790162773.0527132,
+    "seen": 1790208852.9013388,
+    "ast_hash": "e956f1812b253516f0c423dd6f1384a3",
+    "semantic_hash": ""
+  },
+  "lib/production/editorial-queue.ts": {
+    "mtime": 1790123186.9668975,
+    "seen": 1790208852.9013388,
+    "ast_hash": "9d14c0fd899fa1ec57018c2ecd9aee21",
+    "semantic_hash": ""
+  },
+  "lib/production/effort-ledger.test.ts": {
+    "mtime": 1790120398.8692982,
+    "seen": 1790208852.9013388,
+    "ast_hash": "067f5bd4da461bcc427c740889960578",
+    "semantic_hash": ""
+  },
+  "lib/production/effort-ledger.ts": {
+    "mtime": 1790123109.6052063,
+    "seen": 1790208852.9013388,
+    "ast_hash": "1ae6af8dbc9593008aae034721878f9c",
+    "semantic_hash": ""
+  },
+  "lib/production/health-lint.test.ts": {
+    "mtime": 1789235064.9706562,
+    "seen": 1790208852.9013388,
+    "ast_hash": "0e418eacb45633ea51d25375029a1d92",
+    "semantic_hash": ""
+  },
+  "lib/production/health-lint.ts": {
+    "mtime": 1789235023.8469205,
+    "seen": 1790208852.9013388,
+    "ast_hash": "a20d8aab466571aa9d5165a43519ad27",
+    "semantic_hash": ""
+  },
+  "lib/production/heygen-render-sync.ts": {
+    "mtime": 1789080428.2421618,
+    "seen": 1790208852.9013388,
+    "ast_hash": "3317fa96b08ddfc889060ffebfb9913d",
+    "semantic_hash": ""
+  },
+  "lib/production/production-mode-strategy.test.ts": {
+    "mtime": 1790206140.8804162,
+    "seen": 1790208852.9013388,
+    "ast_hash": "9c8d1dd246a24f4d47b58892b074c544",
+    "semantic_hash": ""
+  },
+  "lib/production/production-mode-strategy.ts": {
+    "mtime": 1790206630.21149,
+    "seen": 1790208852.9013388,
+    "ast_hash": "da9cd3f1d746e87bc8050d35a33d7b97",
+    "semantic_hash": ""
+  },
+  "lib/production/publication-contract.test.ts": {
+    "mtime": 1789080601.0027926,
+    "seen": 1790208852.9013388,
+    "ast_hash": "2b64ddf50ad03454f337ee07a000e4ac",
+    "semantic_hash": ""
+  },
+  "lib/production/publication-contract.ts": {
+    "mtime": 1790171374.5577736,
+    "seen": 1790208852.9013388,
+    "ast_hash": "84986e89973e0991b91a82532a8ae118",
+    "semantic_hash": ""
+  },
+  "lib/production/publication-dispatch.test.ts": {
+    "mtime": 1790205241.666379,
+    "seen": 1790208852.9013388,
+    "ast_hash": "ebbac78f3a759696f44930f38c51af02",
+    "semantic_hash": ""
+  },
+  "lib/production/publication-dispatch.ts": {
+    "mtime": 1790205227.3506553,
+    "seen": 1790208852.9013388,
+    "ast_hash": "ebc3a280c528059e94b99da19bceb467",
+    "semantic_hash": ""
+  },
+  "lib/production/publication-status.test.ts": {
+    "mtime": 1790183672.4871614,
+    "seen": 1790208852.9013388,
+    "ast_hash": "c1f1e972f6766d00be2fadb16984f1fa",
+    "semantic_hash": ""
+  },
+  "lib/production/publication-status.ts": {
+    "mtime": 1790183661.7795558,
+    "seen": 1790208852.9013388,
+    "ast_hash": "97e0bcdffcef138314f2c459aa29f90a",
+    "semantic_hash": ""
+  },
+  "lib/production/render-artifact.test.ts": {
+    "mtime": 1789076871.021275,
+    "seen": 1790208852.9013388,
+    "ast_hash": "af88e20d42ecd4d4bd79738d9d758d2f",
+    "semantic_hash": ""
+  },
+  "lib/production/render-artifact.ts": {
+    "mtime": 1789080428.2491608,
+    "seen": 1790208852.9013388,
+    "ast_hash": "e1e05d7021d6e02fb390a5e1e15d10bd",
+    "semantic_hash": ""
+  },
+  "lib/production/render-gate.test.ts": {
+    "mtime": 1790162712.8355455,
+    "seen": 1790208852.9013388,
+    "ast_hash": "1009aa5c15feb9631b103bd52ec9a4a4",
+    "semantic_hash": ""
+  },
+  "lib/production/render-gate.ts": {
+    "mtime": 1790162712.8175497,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5e232d8411ba9456a48585da6255fb15",
+    "semantic_hash": ""
+  },
+  "lib/production/render-job.test.ts": {
+    "mtime": 1789237467.5633848,
+    "seen": 1790208852.9013388,
+    "ast_hash": "1ed516929db3278f57d91a6bb6c31433",
+    "semantic_hash": ""
+  },
+  "lib/production/render-job.ts": {
+    "mtime": 1790123082.6643226,
+    "seen": 1790208852.9013388,
+    "ast_hash": "c4dec24ab92a2259fc86a0cbc331c4e2",
+    "semantic_hash": ""
+  },
+  "lib/production/script-guards.test.ts": {
+    "mtime": 1790122632.960863,
+    "seen": 1790208852.9013388,
+    "ast_hash": "576ee04f89b15d5455c0341b97b9a685",
+    "semantic_hash": ""
+  },
+  "lib/production/script-guards.ts": {
+    "mtime": 1790122632.9068642,
+    "seen": 1790208852.9013388,
+    "ast_hash": "3f73e5029e4242128db3c3dd56ae671e",
+    "semantic_hash": ""
+  },
+  "lib/production/script-pack.test.ts": {
+    "mtime": 1790121150.9320884,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5ee562e5e7034c7d0e864e57091eb994",
+    "semantic_hash": ""
+  },
+  "lib/production/script-pack.ts": {
+    "mtime": 1790123082.6928015,
+    "seen": 1790208852.9013388,
+    "ast_hash": "fc321300894b41aefd57ec677ae5cf37",
+    "semantic_hash": ""
+  },
+  "lib/production/target-catalog.test.ts": {
+    "mtime": 1789084044.4582634,
+    "seen": 1790208852.9013388,
+    "ast_hash": "71a15aaa479cbacc23fe35fed1adbeba",
+    "semantic_hash": ""
+  },
+  "lib/production/target-catalog.ts": {
+    "mtime": 1790114032.5820184,
+    "seen": 1790208852.9013388,
+    "ast_hash": "383f2e7327ee6691c6772bf5f25b99bc",
+    "semantic_hash": ""
+  },
+  "lib/production/text-quality.test.ts": {
+    "mtime": 1789236340.8159866,
+    "seen": 1790208852.9013388,
+    "ast_hash": "e3e084def11b24e789fbeb4467015d2a",
+    "semantic_hash": ""
+  },
+  "lib/production/text-quality.ts": {
+    "mtime": 1789236340.8109906,
+    "seen": 1790208852.9013388,
+    "ast_hash": "3f18a9b058a69d374bc70034e0e346dc",
+    "semantic_hash": ""
+  },
+  "lib/supabase/server.ts": {
+    "mtime": 1786051012.8423326,
+    "seen": 1790208852.9013388,
+    "ast_hash": "94351b2b53684750a101a8275acce949",
+    "semantic_hash": ""
+  },
+  "next-env.d.ts": {
+    "mtime": 1785959969.8370855,
+    "seen": 1790208852.9013388,
+    "ast_hash": "90426577ad8f38459f3e566411c85589",
+    "semantic_hash": ""
+  },
+  "next.config.mjs": {
+    "mtime": 1789650840.4391017,
+    "seen": 1790208852.9013388,
+    "ast_hash": "e7243bde46272c1c9bfe9b4bf43c5b3b",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1790169411.3359044,
+    "seen": 1790208852.9013388,
+    "ast_hash": "11d9bd6064031420d02cc464fcde431d",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/manifest.json": {
+    "mtime": 1785959217.7002141,
+    "seen": 1790208852.9013388,
+    "ast_hash": "3068b16ae0a8d084ea6c1b9e86a9e0ae",
+    "semantic_hash": ""
+  },
+  "scripts/audit-production-images.ts": {
+    "mtime": 1788976427.8600287,
+    "seen": 1790208852.9013388,
+    "ast_hash": "84e3d572a721a9e5d8458b7e625b639a",
+    "semantic_hash": ""
+  },
+  "scripts/build-copy-brief.ts": {
+    "mtime": 1790123082.7365587,
+    "seen": 1790208852.9013388,
+    "ast_hash": "7b010e06f0aa26d236f5cdc7e7829fad",
+    "semantic_hash": ""
+  },
+  "scripts/build-effort-ledger.ts": {
+    "mtime": 1790128367.2896953,
+    "seen": 1790208852.9013388,
+    "ast_hash": "6a734da59b3d96ad74e64f3fe3f587ab",
+    "semantic_hash": ""
+  },
+  "scripts/check-heygen-config.ts": {
+    "mtime": 1788894011.5020707,
+    "seen": 1790208852.9013388,
+    "ast_hash": "7d5ae9ce958882f9061e3ef2d735f49c",
+    "semantic_hash": ""
+  },
+  "scripts/dispatch-approved-publication.ts": {
+    "mtime": 1789762753.8168528,
+    "seen": 1790208852.9013388,
+    "ast_hash": "df245f3eb784097457d36e1ad13182af",
+    "semantic_hash": ""
+  },
+  "scripts/dispatch-metodo3r-draft.ps1": {
+    "mtime": 1789762758.5248568,
+    "seen": 1790208852.9013388,
+    "ast_hash": "7b54d0b1c33e748f7ca8adb93b32962f",
+    "semantic_hash": ""
+  },
+  "scripts/fetch-instagram-insights.ts": {
+    "mtime": 1790127127.553425,
+    "seen": 1790208852.9013388,
+    "ast_hash": "ca62c6fffe65c2ed975c35eff36a3b16",
+    "semantic_hash": ""
+  },
+  "scripts/generate-lp-images.ts": {
+    "mtime": 1785958783.378389,
+    "seen": 1790208852.9013388,
+    "ast_hash": "feec2e3592bc177c4b3fabc27325f2ab",
+    "semantic_hash": ""
+  },
+  "scripts/open-dashboard.ps1": {
+    "mtime": 1790182164.7839837,
+    "seen": 1790208852.9013388,
+    "ast_hash": "2ba81ba383ae63d85b2741411dfbf1aa",
+    "semantic_hash": ""
+  },
+  "scripts/package-editorial-video.ts": {
+    "mtime": 1789514525.17266,
+    "seen": 1790208852.9013388,
+    "ast_hash": "eb622ceb98efb7f961a4a3413067deaa",
+    "semantic_hash": ""
+  },
+  "scripts/package-video-production.ts": {
+    "mtime": 1789068908.582472,
+    "seen": 1790208852.9013388,
+    "ast_hash": "2c641d621a2ea737303c6d5c83cd6f72",
+    "semantic_hash": ""
+  },
+  "scripts/preflight-heygen-render.ts": {
+    "mtime": 1789234773.57134,
+    "seen": 1790208852.9013388,
+    "ast_hash": "b52ebd95d8d029754519eeab910db291",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-desktop.mjs": {
+    "mtime": 1789666557.671175,
+    "seen": 1790208852.9013388,
+    "ast_hash": "0ae190d1bc5b6dd903e2e73043f4b012",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-style-references.ts": {
+    "mtime": 1785958422.7313266,
+    "seen": 1790208852.9013388,
+    "ast_hash": "09bdadaf1f30135a77d6fd161629ac2b",
+    "semantic_hash": ""
+  },
+  "scripts/record-result.ts": {
+    "mtime": 1790123082.7672417,
+    "seen": 1790208852.9013388,
+    "ast_hash": "78c04040197c345dde83b98d242aaf09",
+    "semantic_hash": ""
+  },
+  "scripts/run-heygen-tsx.mjs": {
+    "mtime": 1790169476.48641,
+    "seen": 1790208852.9013388,
+    "ast_hash": "f110cf192cb8b9c2866a99afdff860f6",
+    "semantic_hash": ""
+  },
+  "scripts/submit-heygen-render.ts": {
+    "mtime": 1790162712.8985617,
+    "seen": 1790208852.9013388,
+    "ast_hash": "8156a5da371fec321be27648ac33560d",
+    "semantic_hash": ""
+  },
+  "scripts/sync-heygen-renders.ts": {
+    "mtime": 1789235397.3442101,
+    "seen": 1790208852.9013388,
+    "ast_hash": "a86c922e286c3a857de2a4cf59684b2f",
+    "semantic_hash": ""
+  },
+  "scripts/sync-publication-status.ts": {
+    "mtime": 1790184400.3559318,
+    "seen": 1790208852.9013388,
+    "ast_hash": "82938d47cecfe255bb1bf943022a17c0",
+    "semantic_hash": ""
+  },
+  "scripts/validate-publication-contract.ts": {
+    "mtime": 1789070144.895411,
+    "seen": 1790208852.9013388,
+    "ast_hash": "407c2c9d83901b3e338f1236a686d29c",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1788034742.7919614,
+    "seen": 1790208852.9013388,
+    "ast_hash": "4ea5af618da532ff07085f52781e3857",
+    "semantic_hash": ""
+  },
+  "src-tauri/Cargo.toml": {
+    "mtime": 1789684757.6803439,
+    "seen": 1790208852.9013388,
+    "ast_hash": "60081b77952bc0f5a7c1b41d0f6a9fae",
+    "semantic_hash": ""
+  },
+  "src-tauri/build.rs": {
+    "mtime": 1789650840.4421003,
+    "seen": 1790208852.9013388,
+    "ast_hash": "667702979da61fdc96948886b7cd7a33",
+    "semantic_hash": ""
+  },
+  "src-tauri/capabilities/default.json": {
+    "mtime": 1789650840.449103,
+    "seen": 1790208852.9013388,
+    "ast_hash": "ca06f99c5d438634dd287338807d091e",
+    "semantic_hash": ""
+  },
+  "src-tauri/src/lib.rs": {
+    "mtime": 1789684370.4500756,
+    "seen": 1790208852.9013388,
+    "ast_hash": "5f12605bd8cc711ecdca9a51e3819bb9",
+    "semantic_hash": ""
+  },
+  "src-tauri/src/main.rs": {
+    "mtime": 1789650840.4461076,
+    "seen": 1790208852.9013388,
+    "ast_hash": "52ae27bb30e25ce55c6e8a8c1cb5865b",
+    "semantic_hash": ""
+  },
+  "src-tauri/tauri.conf.json": {
+    "mtime": 1790124755.7537854,
+    "seen": 1790208852.9013388,
+    "ast_hash": "675bfcdee97d468c751e0de2fdb8552f",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1786051979.38577,
+    "seen": 1790208852.9013388,
+    "ast_hash": "e9e1ab13b4a753e1dc4ad79c53434128",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1790208431.9879942,
+    "seen": 1790208852.9013388,
+    "ast_hash": "326afdf9f7eef8e5f86a78eb1a74b86e",
+    "semantic_hash": ""
+  },
+  "AGNES_MEDIA.md": {
+    "mtime": 1785956516.043634,
+    "seen": 1790208852.9023385,
+    "ast_hash": "1554bb2dababe154d3b8e4ef10b8dd58",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/INTEGRACAO-PENDENTE.md": {
+    "mtime": 1788885329.5133035,
+    "seen": 1790208852.9023385,
+    "ast_hash": "1d53dcd7749450e77188e8c72ff9a1de",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/RELATORIO-SISTEMAS-FLUXO.md": {
+    "mtime": 1788971403.6205137,
+    "seen": 1790208852.9023385,
+    "ast_hash": "c1b656b2b8cd43110274d6c3d453fc8d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/01-identidade-e-tom-de-voz.md": {
+    "mtime": 1790122393.154292,
+    "seen": 1790208852.9023385,
+    "ast_hash": "60f80b481fc17b58b119fc01b12958fc",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/02-metodo-3r-e-diferenciais.md": {
+    "mtime": 1790122393.163721,
+    "seen": 1790208852.9023385,
+    "ast_hash": "444752291d855d61bc3910348ac71d63",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/03-perguntas-do-publico.md": {
+    "mtime": 1790122393.1717296,
+    "seen": 1790208852.9023385,
+    "ast_hash": "9f400342371cb06a243153ca52f3194b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/04-dores-cenas-e-situacoes.md": {
+    "mtime": 1790122393.1816006,
+    "seen": 1790208852.9023385,
+    "ast_hash": "fc9c36fab2afc63bfa943ffca9f8de8b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/05-topicos-e-explicacoes-tecnicas.md": {
+    "mtime": 1790122393.1895819,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d0c20a7800b7705b9e199a6db0606916",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/06-servicos-jornada-e-cta.md": {
+    "mtime": 1790122393.200132,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d544ceb0cb98a879c8d8ff732b00a6fa",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/07-limites-e-alegacoes.md": {
+    "mtime": 1790122393.2096603,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6051ddc71226d5ea6dc565fd15b9b654",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/08-roteiros-e-conteudos-aprovados.md": {
+    "mtime": 1790122393.2176576,
+    "seen": 1790208852.9023385,
+    "ast_hash": "8c25266ecb05113f8bb50322f858dda2",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/09-conteudos-reprovados-e-motivos.md": {
+    "mtime": 1790122393.2326572,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a319ebc888cf4883181fef894ba523ce",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/10-publicos-e-pautas.md": {
+    "mtime": 1790122393.2406616,
+    "seen": 1790208852.9023385,
+    "ast_hash": "bb4d06c2060bdfd1cb94e9c7c9a4d4d3",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/11-contrato-alc-aut-pro.md": {
+    "mtime": 1790122393.249159,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d201cc5f4c979b41f6647865ab42bd9a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/12-regras-de-recuperacao.md": {
+    "mtime": 1790122393.256162,
+    "seen": 1790208852.9023385,
+    "ast_hash": "183e360b37172b07b864270cbd3fbcc9",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/13-calendario-lancamento-30-dias.md": {
+    "mtime": 1790169476.6811986,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0360512b4063c1a4ddf9b4228d555d20",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/README.md": {
+    "mtime": 1790122393.2651584,
+    "seen": 1790208852.9023385,
+    "ast_hash": "70c8b8e845f83f9cc7fa2a15fbac743c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/conteudo-cassia/fontes/README.md": {
+    "mtime": 1788885329.4888933,
+    "seen": 1790208852.9023385,
+    "ast_hash": "c187c42bb93e0b8e3f84b1cf1abf93be",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/AUDITORIA-CURADORIA-BRANDING-AVATAR.md": {
+    "mtime": 1788977071.3513465,
+    "seen": 1790208852.9023385,
+    "ast_hash": "13923293ccc456aafe6aec1c83bbc733",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/PUBLICACAO-PILOTO.md": {
+    "mtime": 1789084044.482259,
+    "seen": 1790208852.9023385,
+    "ast_hash": "53d94a0c2c98a899f44637b2967e9202",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/README.md": {
+    "mtime": 1789084044.4722602,
+    "seen": 1790208852.9023385,
+    "ast_hash": "e20ea5cb8d8a2abcc7af1745413944f4",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d01-v01.md": {
+    "mtime": 1790188611.379336,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0afd6cb761fd05bc42a83d705e449721",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d01-v02.md": {
+    "mtime": 1790188611.4253418,
+    "seen": 1790208852.9023385,
+    "ast_hash": "ad7e6e46e4220c21a9e50fd839ffa56a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d02-v01.md": {
+    "mtime": 1790188611.4323452,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d1cdea4b048f145aed89a14adb0f5a92",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d02-v02.md": {
+    "mtime": 1790121253.5310578,
+    "seen": 1790208852.9023385,
+    "ast_hash": "cba354043b771b60d394ab9aeeb76e6c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d03-v01.md": {
+    "mtime": 1790123139.738439,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d95415b6ffca6237c8861f4c33def827",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d03-v02.md": {
+    "mtime": 1790121264.6778502,
+    "seen": 1790208852.9023385,
+    "ast_hash": "9464f896654f23c5beb800cf6794dadf",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d04-v01.md": {
+    "mtime": 1790121268.611163,
+    "seen": 1790208852.9023385,
+    "ast_hash": "07f023c65918c7747f33c9698856eaa3",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d04-v02.md": {
+    "mtime": 1790188611.4443412,
+    "seen": 1790208852.9023385,
+    "ast_hash": "5becf595f83889d63667427cc95fa59c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d05-v01.md": {
+    "mtime": 1790188611.4813442,
+    "seen": 1790208852.9023385,
+    "ast_hash": "817751a3953e8d9aa33702c8a40ed187",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d05-v02.md": {
+    "mtime": 1790188611.4913416,
+    "seen": 1790208852.9023385,
+    "ast_hash": "8aee697539f2f1f8f92db81a3be79e07",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d06-v01.md": {
+    "mtime": 1790188611.5013452,
+    "seen": 1790208852.9023385,
+    "ast_hash": "f55600b8867328bf28e85a103517cd5b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d06-v02.md": {
+    "mtime": 1790188611.6823406,
+    "seen": 1790208852.9023385,
+    "ast_hash": "41f9b93553b7f79682283624fd57d607",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d07-v01.md": {
+    "mtime": 1790188611.6903381,
+    "seen": 1790208852.9023385,
+    "ast_hash": "74ac92e8762e9d0b0af10f95a25dcc82",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d07-v02.md": {
+    "mtime": 1790188611.699342,
+    "seen": 1790208852.9023385,
+    "ast_hash": "dcacab6803987cb3f8f516d7e05176a0",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d08-v01.md": {
+    "mtime": 1790188611.7063386,
+    "seen": 1790208852.9023385,
+    "ast_hash": "5fd324c2fed59f4668e86af80460933a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d08-v02.md": {
+    "mtime": 1790188611.7473402,
+    "seen": 1790208852.9023385,
+    "ast_hash": "40f95eb566a2b361ce3e71f15b0bbdda",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d09-v01.md": {
+    "mtime": 1790188611.7753417,
+    "seen": 1790208852.9023385,
+    "ast_hash": "944fbc581d0d019c93e2b50c5a1f1a98",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d09-v02.md": {
+    "mtime": 1790188611.8213434,
+    "seen": 1790208852.9023385,
+    "ast_hash": "ba65131e5ae913a099034ad2d7b33e9c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d10-v01.md": {
+    "mtime": 1790188611.835339,
+    "seen": 1790208852.9023385,
+    "ast_hash": "f86a480a6bd53f11ef1c2f394d7e383d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d10-v02.md": {
+    "mtime": 1790188611.8503368,
+    "seen": 1790208852.9023385,
+    "ast_hash": "2cf1c3b80f2f4c2f32865fc58a509e6d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d11-v01.md": {
+    "mtime": 1790188611.8573387,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d6902f1d0c541c8781a22a24791e20d8",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d11-v02.md": {
+    "mtime": 1790188611.8643382,
+    "seen": 1790208852.9023385,
+    "ast_hash": "ae5f9e5acb7e9f98a65a7c7e1a7db761",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d12-v01.md": {
+    "mtime": 1790188611.8713377,
+    "seen": 1790208852.9023385,
+    "ast_hash": "1c025bfbea4fb28598577f76419a6c18",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d12-v02.md": {
+    "mtime": 1790188611.8793411,
+    "seen": 1790208852.9023385,
+    "ast_hash": "95bcd801f1a4b6463fb2db0701553b13",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d13-v01.md": {
+    "mtime": 1790188611.8853421,
+    "seen": 1790208852.9023385,
+    "ast_hash": "4ed85ac81e93f09a5449857926ffd940",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d13-v02.md": {
+    "mtime": 1790188611.892341,
+    "seen": 1790208852.9023385,
+    "ast_hash": "e0bcfff7b69add730624ccbb96754f17",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d14-v01.md": {
+    "mtime": 1790188611.8963394,
+    "seen": 1790208852.9023385,
+    "ast_hash": "368a4ab107fcd37a8f26fdfd2da8ba2e",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d14-v02.md": {
+    "mtime": 1790188611.90434,
+    "seen": 1790208852.9023385,
+    "ast_hash": "3a1ab8c961bb3a06b2bec2be6598766f",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d15-v01.md": {
+    "mtime": 1790188611.9123402,
+    "seen": 1790208852.9023385,
+    "ast_hash": "59ca4e26279b3be7afa45dd930871ae0",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d15-v02.md": {
+    "mtime": 1790188611.9193387,
+    "seen": 1790208852.9023385,
+    "ast_hash": "34003702bb3dae51688e9a567f545ebc",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d16-v01.md": {
+    "mtime": 1790188611.9243376,
+    "seen": 1790208852.9023385,
+    "ast_hash": "50f16a7a11664288e079190b323ff298",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d16-v02.md": {
+    "mtime": 1790188611.9313438,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0935c606a040c547f05dcebe82d72dbd",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d17-v01.md": {
+    "mtime": 1790188611.9363458,
+    "seen": 1790208852.9023385,
+    "ast_hash": "2cc0e079e1095c0c758f86181366acd0",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d17-v02.md": {
+    "mtime": 1790188611.944398,
+    "seen": 1790208852.9023385,
+    "ast_hash": "b1ea9d683d1b5317744d979ab0f7209b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d18-v01.md": {
+    "mtime": 1790203219.4860003,
+    "seen": 1790208852.9023385,
+    "ast_hash": "b78762e2af28a9777095250f0a07d81f",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d18-v02.md": {
+    "mtime": 1790188611.9593387,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6be900df6f9f489b48e68793c671c525",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d19-v01.md": {
+    "mtime": 1790188611.9663408,
+    "seen": 1790208852.9023385,
+    "ast_hash": "44001d20183c6a258131d4735b5ff29f",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d19-v02.md": {
+    "mtime": 1790188611.9725413,
+    "seen": 1790208852.9023385,
+    "ast_hash": "7f997e811a5e1996178e5c398bd8d1b8",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d20-v01.md": {
+    "mtime": 1790188611.9785433,
+    "seen": 1790208852.9023385,
+    "ast_hash": "99ae0d22de06f101e6e42b8f2bee5793",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d20-v02.md": {
+    "mtime": 1790188611.9874344,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0594f06c5305069e4ef64ee224c76799",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d21-v01.md": {
+    "mtime": 1790188611.9944406,
+    "seen": 1790208852.9023385,
+    "ast_hash": "7bd1a27f56ca7d8b2088af9c266d3899",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d21-v02.md": {
+    "mtime": 1790203219.6140985,
+    "seen": 1790208852.9023385,
+    "ast_hash": "9a5637a757ecc7251e67b91cc7a31209",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d22-v01.md": {
+    "mtime": 1790188612.020687,
+    "seen": 1790208852.9023385,
+    "ast_hash": "c791d0d2d788076e2101660c962de087",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d22-v02.md": {
+    "mtime": 1790188612.0296874,
+    "seen": 1790208852.9023385,
+    "ast_hash": "bd29a4d16639e90c507d663eb205b346",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d23-v01.md": {
+    "mtime": 1790188612.0356846,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d78b159a97718e9bf67c0e5d6fe1bf35",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d23-v02.md": {
+    "mtime": 1790188612.044685,
+    "seen": 1790208852.9023385,
+    "ast_hash": "29b7b754d3697b835003a9c7134f71e1",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d24-v01.md": {
+    "mtime": 1790188612.052686,
+    "seen": 1790208852.9023385,
+    "ast_hash": "10fc32fb31713662a2dfe2256772b454",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d24-v02.md": {
+    "mtime": 1790188612.060681,
+    "seen": 1790208852.9023385,
+    "ast_hash": "c3f23e0397c72b50b4b8a9be388a6d0a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d25-v01.md": {
+    "mtime": 1790188612.0676794,
+    "seen": 1790208852.9023385,
+    "ast_hash": "351629140dfc3b01fd5ec18574f81d82",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d25-v02.md": {
+    "mtime": 1790188612.074714,
+    "seen": 1790208852.9023385,
+    "ast_hash": "b4677bb26cc4d68d28bac40930f9a41f",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d26-v01.md": {
+    "mtime": 1790188612.082721,
+    "seen": 1790208852.9023385,
+    "ast_hash": "36dbba98438ca53b29f8bf6e38aedd2a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d26-v02.md": {
+    "mtime": 1790188612.0916858,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0685523112c1b63b57b6beb9d918486b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d27-v01.md": {
+    "mtime": 1790188612.0976882,
+    "seen": 1790208852.9023385,
+    "ast_hash": "7a7f37f807716d0cdeb4f43fb72084b0",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d27-v02.md": {
+    "mtime": 1790188612.104679,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6fac0eb1022a80795871c4ac2501c362",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d28-v01.md": {
+    "mtime": 1790188612.1156838,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a3adbc1c7ac22dfbd236825b5f0e7714",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d28-v02.md": {
+    "mtime": 1790188612.122928,
+    "seen": 1790208852.9023385,
+    "ast_hash": "9393e2c55dc41f32d60fc6a058c75be8",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d29-v01.md": {
+    "mtime": 1790188612.129921,
+    "seen": 1790208852.9023385,
+    "ast_hash": "44216dd12a3123141007c251909c6fc4",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d29-v02.md": {
+    "mtime": 1790188612.1369195,
+    "seen": 1790208852.9023385,
+    "ast_hash": "13bc39e967658c4d0413ed31283f7863",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d30-v01.md": {
+    "mtime": 1790188612.1429212,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0a71b5f89107a15e62ddc4fe144f1eab",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/briefs/launch-d30-v02.md": {
+    "mtime": 1790188612.150925,
+    "seen": 1790208852.9023385,
+    "ast_hash": "278858cc654cdf416987194171631170",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/fila/metodo3r-alc.md": {
+    "mtime": 1788890324.5975194,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6360876628f0418982123ca592008f1b",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/README.md": {
+    "mtime": 1790162773.2605436,
+    "seen": 1790208852.9023385,
+    "ast_hash": "9b17dcdf6e44983294e1809a7a337a73",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/prompts-agnes.txt": {
+    "mtime": 1787691519.3792267,
+    "seen": 1790208852.9023385,
+    "ast_hash": "adf380f01369e51e35421cab55e07931",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/prompts-encerramento-agnes.md": {
+    "mtime": 1790204214.4418263,
+    "seen": 1790208852.9023385,
+    "ast_hash": "f1435b0ba08001d1f6be792d358f6a69",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/referencias/SOURCE-EXTRACTION.md": {
+    "mtime": 1788885329.5143034,
+    "seen": 1790208852.9023385,
+    "ast_hash": "5ed06ebf9f004b2960f5f8a08ffca998",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/referencias/prompt-codex-base-operacional-gerador-videos.md": {
+    "mtime": 1790204072.7172165,
+    "seen": 1790208852.9023385,
+    "ast_hash": "e15e7ef0c62d4e7dd1af258f2e2d8b58",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/referencias/prompt-codex-calendario-30-dias.md": {
+    "mtime": 1788884023.6002934,
+    "seen": 1790208852.9023385,
+    "ast_hash": "76f368d72f3711de43739eb1ee886659",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/referencias/prompt-codex-migracao-metodo3r.md": {
+    "mtime": 1790204072.73248,
+    "seen": 1790208852.9023385,
+    "ast_hash": "3d827b489316405784de4a76858a8e93",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/roteiros.md": {
+    "mtime": 1787691510.252258,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6c16c51fc535e46af4bed64a10206e2a",
+    "semantic_hash": ""
+  },
+  "CONTEXT.md": {
+    "mtime": 1788954724.5613396,
+    "seen": 1790208852.9023385,
+    "ast_hash": "ea2ef543e43c2eb86f2305d0c9ac3a7c",
+    "semantic_hash": ""
+  },
+  "PRODUCT.md": {
+    "mtime": 1788891305.6729043,
+    "seen": 1790208852.9023385,
+    "ast_hash": "557ee98ae366951ccada3374f6535d42",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1790124755.7617807,
+    "seen": 1790208852.9023385,
+    "ast_hash": "208366ec24b0cdf21f5fa254c5b7cc7c",
+    "semantic_hash": ""
+  },
+  "docs/adr/0001-dashboard-owns-target-catalog.md": {
+    "mtime": 1788954742.0758016,
+    "seen": 1790208852.9023385,
+    "ast_hash": "105562d00da0724b05bb7bd068e9ebe6",
+    "semantic_hash": ""
+  },
+  "docs/audits/2026-09-10-imports-promoavatar3-inemaccbot.md": {
+    "mtime": 1789067711.485594,
+    "seen": 1790208852.9023385,
+    "ast_hash": "2ae5556116f93c7cb355dc21bca920b2",
+    "semantic_hash": ""
+  },
+  "docs/audits/2026-09-10-source-docs-audit.md": {
+    "mtime": 1789067311.484535,
+    "seen": 1790208852.9023385,
+    "ast_hash": "c8be691ce8262d778f6e27c39b239843",
+    "semantic_hash": ""
+  },
+  "docs/audits/2026-09-12-heygen-render-contract-audit.md": {
+    "mtime": 1789239092.6566691,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a7e824c252af95c39e8bdc998204fe9c",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A4.html": {
+    "mtime": 1789684874.1965547,
+    "seen": 1790208852.9023385,
+    "ast_hash": "08cd9146ab80e3bdbc947bdcfb2d023b",
+    "semantic_hash": ""
+  },
+  "docs/research/agnes-avatar-video-feasibility.md": {
+    "mtime": 1788963372.6206238,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a7b6f1130742ae1863b83993672f1182",
+    "semantic_hash": ""
+  },
+  "docs/research/inemaccbot-review-regeneration.md": {
+    "mtime": 1789691801.2884998,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0a24cc43c8c185ee32abc9bfce398816",
+    "semantic_hash": ""
+  },
+  "docs/strategy/medicao-esforco-resultado.md": {
+    "mtime": 1790120483.1277056,
+    "seen": 1790208852.9023385,
+    "ast_hash": "645cbba071da4d95f52eaabbd0458d89",
+    "semantic_hash": ""
+  },
+  "docs/strategy/producao-modos-conteudo.md": {
+    "mtime": 1789578496.4938989,
+    "seen": 1790208852.9023385,
+    "ast_hash": "e1323cc84bc78ff2763daf340a418112",
+    "semantic_hash": ""
+  },
+  "src-tauri/loading/index.html": {
+    "mtime": 1789650840.450101,
+    "seen": 1790208852.9023385,
+    "ast_hash": "8a820309ac579375a1f76eb6dc22efd7",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A2.pdf": {
+    "mtime": 1789678470.0559793,
+    "seen": 1790208852.9023385,
+    "ast_hash": "5e01809c55d1e33e4a8ec1176bc54935",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A3.pdf": {
+    "mtime": 1789678470.0059786,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a1022840536431d0dfd878b94f8419b4",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A4-3paginas.pdf": {
+    "mtime": 1789684874.3225527,
+    "seen": 1790208852.9023385,
+    "ast_hash": "f229ace68b773616d4068e422d67c287",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A4.pdf": {
+    "mtime": 1789684874.120028,
+    "seen": 1790208852.9023385,
+    "ast_hash": "5bb4ab802b1af7171b1e842e4a862d13",
+    "semantic_hash": ""
+  },
+  ".doc/1.png": {
+    "mtime": 1786035391.0338643,
+    "seen": 1790208852.9023385,
+    "ast_hash": "c3edb0109b746db69be5c94eae52fc03",
+    "semantic_hash": ""
+  },
+  ".doc/2.png": {
+    "mtime": 1786029530.245465,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a9147d14cddc201bdfaf31270164be16",
+    "semantic_hash": ""
+  },
+  ".doc/3.png": {
+    "mtime": 1786030585.9287195,
+    "seen": 1790208852.9023385,
+    "ast_hash": "f4a10e1370bbba563e8477c92cefc6fb",
+    "semantic_hash": ""
+  },
+  ".doc/4.png": {
+    "mtime": 1786034578.9984272,
+    "seen": 1790208852.9023385,
+    "ast_hash": "24247fc41f20ca1cf6ce6d902f5d2278",
+    "semantic_hash": ""
+  },
+  ".doc/5.png": {
+    "mtime": 1786034949.2501822,
+    "seen": 1790208852.9023385,
+    "ast_hash": "60d5d25b6e99fc7c3245952a9d73e2cd",
+    "semantic_hash": ""
+  },
+  ".doc/6a.png": {
+    "mtime": 1786039196.1245651,
+    "seen": 1790208852.9023385,
+    "ast_hash": "d2a57e36ca597b17834025473deb6c71",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-alc-02.png": {
+    "mtime": 1787691677.727866,
+    "seen": 1790208852.9023385,
+    "ast_hash": "cae96773a36b3c6a2b9e142a2bf3bb50",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-alc-v2.png": {
+    "mtime": 1787691885.4234288,
+    "seen": 1790208852.9023385,
+    "ast_hash": "350c1e4709a08a199cd42ad13b1edf13",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-01.png": {
+    "mtime": 1787691685.3572092,
+    "seen": 1790208852.9023385,
+    "ast_hash": "606908ff3b674b39f06105fbe1e73067",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-02.png": {
+    "mtime": 1787691701.0256836,
+    "seen": 1790208852.9023385,
+    "ast_hash": "198981742a99b64b36dffcb5f89ca772",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-v2.png": {
+    "mtime": 1787691893.4034817,
+    "seen": 1790208852.9023385,
+    "ast_hash": "33ea318a0fe9e553984026f4466dad7c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-aut-v3.png": {
+    "mtime": 1787691972.863783,
+    "seen": 1790208852.9023385,
+    "ast_hash": "58e1194137a755632d2d08f8ec5c54b0",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-pro-01.png": {
+    "mtime": 1787691709.3278286,
+    "seen": 1790208852.9023385,
+    "ast_hash": "eab6a1150b0139e1994981054f9e5191",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-pro-02.png": {
+    "mtime": 1787691723.9658144,
+    "seen": 1790208852.9023385,
+    "ast_hash": "f987e0a2541754a3d456d949daf97d03",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/imagens/metodo3r-pro-v2.png": {
+    "mtime": 1787691902.5631227,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a943a28b15e588f0d13762337b0c7aa4",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/aprovados/launch-d01-v02/launch-d01-v02.jpg": {
+    "mtime": 1789235428.510638,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a5eaa1efb3761618896167acc3584c44",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/aprovados/launch-d02-v02/launch-d02-v02.jpg": {
+    "mtime": 1790185504.5829508,
+    "seen": 1790208852.9023385,
+    "ast_hash": "5ba70ed6278803de598adbee5bf06c2d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/aprovados/metodo3r-alc/metodo3r-alc-v2.png": {
+    "mtime": 1787691885.4234288,
+    "seen": 1790208852.9023385,
+    "ast_hash": "350c1e4709a08a199cd42ad13b1edf13",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/image-audit-contact-sheet.png": {
+    "mtime": 1788976513.949,
+    "seen": 1790208852.9023385,
+    "ast_hash": "043c45f6b28c9cc7c6ddb484512b6188",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/referencias-aprovadas/launch-d01-v01/scene-01-referencia-aprovada.png": {
+    "mtime": 1788959674.9294925,
+    "seen": 1790208852.9023385,
+    "ast_hash": "55da989247ed2cedadc70d9020b238ac",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/referencias-aprovadas/launch-d01-v01/scene-02-referencia-aprovada.png": {
+    "mtime": 1788959675.0251281,
+    "seen": 1790208852.9023385,
+    "ast_hash": "1165bd275bbdeaa58c8b0f837672497c",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/media/launch-d01-v02.jpg": {
+    "mtime": 1789235428.510638,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a5eaa1efb3761618896167acc3584c44",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/media/launch-d02-v02.jpg": {
+    "mtime": 1790185504.5829508,
+    "seen": 1790208852.9023385,
+    "ast_hash": "5ba70ed6278803de598adbee5bf06c2d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-01-nova-ruim.png": {
+    "mtime": 1788959436.2068765,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6108c1153b380cc23716e521ab9cc154",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-03-nova-ruim.png": {
+    "mtime": 1788959464.7368526,
+    "seen": 1790208852.9023385,
+    "ast_hash": "c7e738113412c8b5c87b14669d46a92d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-03-ruim.png": {
+    "mtime": 1788957759.0210214,
+    "seen": 1790208852.9023385,
+    "ast_hash": "86ef748fe3a2a9acb4c65846daead71a",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-04-ruim.png": {
+    "mtime": 1788957766.0041225,
+    "seen": 1790208852.9023385,
+    "ast_hash": "2d7c942c0d8f9772eb2b2f8d12944157",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/launch-d01-v01-scene-05-ruim.png": {
+    "mtime": 1788957775.1968985,
+    "seen": 1790208852.9023385,
+    "ast_hash": "0646aaa13940d205d8ed92386905f321",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/metodo3r-alc-01.png": {
+    "mtime": 1787691659.2549279,
+    "seen": 1790208852.9023385,
+    "ast_hash": "814f24c815da848886b1d914c9749097",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/reprovados/assets/metodo3r-alc-02.png": {
+    "mtime": 1787691677.727866,
+    "seen": 1790208852.9023385,
+    "ast_hash": "cae96773a36b3c6a2b9e142a2bf3bb50",
+    "semantic_hash": ""
+  },
+  "Imagens/ChatGPT Image 5 de ago. de 2026, 15_59_17.png": {
+    "mtime": 1785956376.3913212,
+    "seen": 1790208852.9023385,
+    "ast_hash": "e000455e4eeff948cd62b1bb7e3f1af7",
+    "semantic_hash": ""
+  },
+  "Imagens/ChatGPT Image 5 de ago. de 2026, 16_01_41.png": {
+    "mtime": 1785956503.7120929,
+    "seen": 1790208852.9023385,
+    "ast_hash": "b3ef047ba52b59a7099e3ea40794a42d",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/assessment.webp": {
+    "mtime": 1785958429.636,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6e44be3c152b320f4b8df8b21f540d9e",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/benefits.webp": {
+    "mtime": 1785958429.931,
+    "seen": 1790208852.9023385,
+    "ast_hash": "ba2ed18760d887e00c1a361e90f09c41",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/contrast-after.webp": {
+    "mtime": 1785958429.825,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a57f117c5ad680d426b657a4888eb855",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/contrast-before.webp": {
+    "mtime": 1785958429.764,
+    "seen": 1790208852.9023385,
+    "ast_hash": "9ff9c78fa83fb8710828d8e03f5dab16",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/faq.webp": {
+    "mtime": 1785958430.334,
+    "seen": 1790208852.9023385,
+    "ast_hash": "87dd105e269c411353b41e0924cf7988",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/final-cta.webp": {
+    "mtime": 1785958430.442,
+    "seen": 1790208852.9023385,
+    "ast_hash": "67d029ac06a2330c508c998a189f7fca",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/hero-desktop.webp": {
+    "mtime": 1785958429.117,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a34b63dd6e122154ae20ab79c60da93e",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/hero-mobile.webp": {
+    "mtime": 1785958429.216,
+    "seen": 1790208852.9023385,
+    "ast_hash": "955bcc0534f990fc0c1f128e00cd5bd7",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/identification.webp": {
+    "mtime": 1785958429.306,
+    "seen": 1790208852.9023385,
+    "ast_hash": "04b5230df3c2b0b5349ba97c551e3f1d",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/journey.webp": {
+    "mtime": 1785958429.7,
+    "seen": 1790208852.9023385,
+    "ast_hash": "46d66c0a5c6c31610557584e7b6ba255",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/lead-form.webp": {
+    "mtime": 1785958430.249,
+    "seen": 1790208852.9023385,
+    "ast_hash": "a7bf631dcaa6d2abe47754a285afe762",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/observation-exercise.webp": {
+    "mtime": 1785958430.162,
+    "seen": 1790208852.9023385,
+    "ast_hash": "ed9a09a032e6a5c482c8cb1db8aa64b9",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/pillar-behavior.webp": {
+    "mtime": 1785958429.571,
+    "seen": 1790208852.9023385,
+    "ast_hash": "74ea1365de4519e2ad8e11a3b515c902",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/pillar-biochemistry.webp": {
+    "mtime": 1785958429.412,
+    "seen": 1790208852.9023385,
+    "ast_hash": "6aa0e36bc5300bc2d556431cc3c9ce35",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/pillar-biomechanics.webp": {
+    "mtime": 1785958429.464,
+    "seen": 1790208852.9023385,
+    "ast_hash": "76bcfe2d29f56649ab1897d18fe97992",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/pillar-psychophysiology.webp": {
+    "mtime": 1785958429.514,
+    "seen": 1790208852.9023385,
+    "ast_hash": "bd2b121b91f662e6d8b4cf425fecc1f6",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/safety.webp": {
+    "mtime": 1785958430.074,
+    "seen": 1790208852.9023385,
+    "ast_hash": "01f3e41ecacefcaad77601da602b406a",
+    "semantic_hash": ""
+  },
+  "Imagens/derived/self-observation.webp": {
+    "mtime": 1785958429.356,
+    "seen": 1790208852.9023385,
+    "ast_hash": "fccec36f1598a4eb66d01d0b8f389530",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A4-p1.svg": {
+    "mtime": 1789684874.2305553,
+    "seen": 1790208852.9023385,
+    "ast_hash": "e070656fd4aa113e17f25d022088e6b4",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r-A4-p2.svg": {
+    "mtime": 1789684874.2745621,
+    "seen": 1790208852.9023385,
+    "ast_hash": "3b6c67f91dda6ed66c8638adccc25f07",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r.png": {
+    "mtime": 1789678470.1069784,
+    "seen": 1790208852.9033387,
+    "ast_hash": "6f413846d0c09ddaec05b394a57c8813",
+    "semantic_hash": ""
+  },
+  "docs/fluxograma/fluxograma-metodo3r.svg": {
+    "mtime": 1789678470.131982,
+    "seen": 1790208852.9033387,
+    "ast_hash": "22a07e0cb1b5f75bdd153c806b1eb37d",
+    "semantic_hash": ""
+  },
+  "public/images/brand-method-3r.png": {
+    "mtime": 1786053659.1398191,
+    "seen": 1790208852.9033387,
+    "ast_hash": "a9cdc41206417af92f865a1a0b8b26bd",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/assessment.webp": {
+    "mtime": 1785958086.583,
+    "seen": 1790208852.9033387,
+    "ast_hash": "61d4a2fc1287e93ebe8a8a57e9ac7537",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/benefits.webp": {
+    "mtime": 1785958170.635,
+    "seen": 1790208852.9033387,
+    "ast_hash": "ff78c0caed0bd15bfa391b0e6103ede4",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/contrast-after.webp": {
+    "mtime": 1785959193.016,
+    "seen": 1790208852.9033387,
+    "ast_hash": "5094cf4441f8ae37973d7ab1868e1ec9",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/contrast-before.webp": {
+    "mtime": 1785959217.619,
+    "seen": 1790208852.9033387,
+    "ast_hash": "4d2d081ab05e996c11e3b2c698c78885",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/faq.webp": {
+    "mtime": 1785958935.077,
+    "seen": 1790208852.9033387,
+    "ast_hash": "90126be864aa52d7e9203d50d289136f",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/final-cta.webp": {
+    "mtime": 1785958665.196,
+    "seen": 1790208852.9033387,
+    "ast_hash": "864cb232dbca988e558bff61cedde344",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/hero-mobile.webp": {
+    "mtime": 1785957932.267,
+    "seen": 1790208852.9033387,
+    "ast_hash": "2232cf07281fb3f399a49b42cdd62133",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/hero.webp": {
+    "mtime": 1785957912.357,
+    "seen": 1790208852.9033387,
+    "ast_hash": "aba5972f6605412f101e476190386708",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/identification.webp": {
+    "mtime": 1785957951.998,
+    "seen": 1790208852.9033387,
+    "ast_hash": "a3b9939fca8f2745939b47caa698b1e5",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/journey.webp": {
+    "mtime": 1785958551.693,
+    "seen": 1790208852.9033387,
+    "ast_hash": "12263079a5f878e84dc7c09d1c422f72",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/lead-form.webp": {
+    "mtime": 1785958913.079,
+    "seen": 1790208852.9033387,
+    "ast_hash": "bc69a3f571e553419e92331e79ac1590",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/observation.webp": {
+    "mtime": 1785958594.786,
+    "seen": 1790208852.9033387,
+    "ast_hash": "052e279d01a300abbeec1e56022d115b",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/pillars/behavior.webp": {
+    "mtime": 1785958535.316,
+    "seen": 1790208852.9033387,
+    "ast_hash": "3b2b71a79c0805ec01f45216aa0ccc34",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/pillars/biochemistry.webp": {
+    "mtime": 1785958479.594,
+    "seen": 1790208852.9033387,
+    "ast_hash": "60ba95c887a67a8bee9692b5c2de2cf2",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/pillars/biomechanics.webp": {
+    "mtime": 1785959093.213,
+    "seen": 1790208852.9033387,
+    "ast_hash": "1f6646c850c10aa8fc83a165c42af6e5",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/pillars/psychophysiology.webp": {
+    "mtime": 1785958882.314,
+    "seen": 1790208852.9033387,
+    "ast_hash": "ed4cd799b7403792409c3037776ce3c3",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/safety.webp": {
+    "mtime": 1785958189.307,
+    "seen": 1790208852.9033387,
+    "ast_hash": "d4e254d0bb6c98d2837b5327ece12172",
+    "semantic_hash": ""
+  },
+  "public/images/breathing-lp/self-observation.webp": {
+    "mtime": 1785957977.331,
+    "seen": 1790208852.9033387,
+    "ast_hash": "38109ac89dae4ef96e8179af905306b6",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d01-v01/scene-01.png": {
+    "mtime": 1788975247.2350957,
+    "seen": 1790208852.9033387,
+    "ast_hash": "5ee794d94f53aeacc3e393e747ae26f4",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d01-v01/scene-02.png": {
+    "mtime": 1788975256.7092476,
+    "seen": 1790208852.9033387,
+    "ast_hash": "2f592d8829e0aa70ae9325780989772a",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d01-v01/scene-03.png": {
+    "mtime": 1788975274.7489703,
+    "seen": 1790208852.9033387,
+    "ast_hash": "1e434a736adf1b4fda79ad35ba435132",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d01-v01/scene-04.png": {
+    "mtime": 1788975290.3369987,
+    "seen": 1790208852.9033387,
+    "ast_hash": "4ee987c0137493a13ed2c99319633078",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d01-v01/scene-05.png": {
+    "mtime": 1788975304.1032386,
+    "seen": 1790208852.9033387,
+    "ast_hash": "f5ee64650f663a6c669fdab51582ba6b",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d03-v02/scene-01.png": {
+    "mtime": 1790205233.7257714,
+    "seen": 1790208852.9033387,
+    "ast_hash": "a1b83f2ed70e89134a0091b7994f44c1",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d03-v02/scene-02.png": {
+    "mtime": 1790205246.862116,
+    "seen": 1790208852.9033387,
+    "ast_hash": "dd398820cc810dbf62c84ffa0bb1cacb",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d03-v02/scene-03.png": {
+    "mtime": 1790205262.7524846,
+    "seen": 1790208852.9033387,
+    "ast_hash": "aad535130f2c87d68a54806ae684635c",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d03-v02/scene-04.png": {
+    "mtime": 1790205277.9050722,
+    "seen": 1790208852.9033387,
+    "ast_hash": "943d3678dda1f90c185a2183eb8d1b00",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d04-v02/scene-01.png": {
+    "mtime": 1790207424.6784515,
+    "seen": 1790208852.9033387,
+    "ast_hash": "45c1377af589f2f7f2dad789e99969c3",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d04-v02/scene-02.png": {
+    "mtime": 1790207436.5407255,
+    "seen": 1790208852.9033387,
+    "ast_hash": "19380bbdeeec5d4146da68ec4f8843e1",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d04-v02/scene-03.png": {
+    "mtime": 1790207453.7945502,
+    "seen": 1790208852.9033387,
+    "ast_hash": "8ca008cc537414841fe3baf627e8074e",
+    "semantic_hash": ""
+  },
+  "public/images/metodo3r-production/launch-d04-v02/scene-04.png": {
+    "mtime": 1790207470.375128,
+    "seen": 1790208852.9033387,
+    "ast_hash": "e653835c8577a8f2dd637b00a1fdbfb1",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/128x128.png": {
+    "mtime": 1789664271.5888922,
+    "seen": 1790208852.9033387,
+    "ast_hash": "0c31a4b7120014de3cf334f49d48a0a1",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/128x128@2x.png": {
+    "mtime": 1789664271.718891,
+    "seen": 1790208852.9033387,
+    "ast_hash": "9dd8b62bfa90cd181c53602a26b9f240",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/32x32.png": {
+    "mtime": 1789664271.4428923,
+    "seen": 1790208852.9033387,
+    "ast_hash": "186170d53ef008b040b8e0f01ab6aa04",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/64x64.png": {
+    "mtime": 1789664271.518891,
+    "seen": 1790208852.9033387,
+    "ast_hash": "20315aefc43157fb94091de92cf78994",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square107x107Logo.png": {
+    "mtime": 1789664268.0184417,
+    "seen": 1790208852.9033387,
+    "ast_hash": "6361a020a93ebcfd1d0bdbd2519db532",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square142x142Logo.png": {
+    "mtime": 1789664268.0904417,
+    "seen": 1790208852.9033387,
+    "ast_hash": "6da2fa793af7843f57c6d004d2735e75",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square150x150Logo.png": {
+    "mtime": 1789664268.2114415,
+    "seen": 1790208852.9033387,
+    "ast_hash": "7e8e0af89cc57cbda31c16757c5c2c46",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square284x284Logo.png": {
+    "mtime": 1789664268.39244,
+    "seen": 1790208852.9033387,
+    "ast_hash": "bd2cb15f9119155167299045657dbc86",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square30x30Logo.png": {
+    "mtime": 1789664267.7864435,
+    "seen": 1790208852.9033387,
+    "ast_hash": "03c1b023da5972bae97dbe8a5fd95e7c",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square310x310Logo.png": {
+    "mtime": 1789664268.5714417,
+    "seen": 1790208852.9033387,
+    "ast_hash": "9769f186059b866a6da092ab79dddee8",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square44x44Logo.png": {
+    "mtime": 1789664267.8374429,
+    "seen": 1790208852.9033387,
+    "ast_hash": "4f26a0d3eecaba2330d54c408a47ed1b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square71x71Logo.png": {
+    "mtime": 1789664267.898448,
+    "seen": 1790208852.9033387,
+    "ast_hash": "0ea98e017316b4a752d67e04b85adc7f",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square89x89Logo.png": {
+    "mtime": 1789664267.9594436,
+    "seen": 1790208852.9033387,
+    "ast_hash": "b496dbe7bc9a6743cedd30817bac810b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/StoreLogo.png": {
+    "mtime": 1789664267.7164478,
+    "seen": 1790208852.9033387,
+    "ast_hash": "a913d6e7aa7bfd086cca00815c5c1e6c",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1789664275.5568924,
+    "seen": 1790208852.9033387,
+    "ast_hash": "4789a01bff3e41bb28dcc03d46457d0e",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png": {
+    "mtime": 1789664274.8578916,
+    "seen": 1790208852.9033387,
+    "ast_hash": "16adeeddbeba6583f48c37b8262c9a3f",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png": {
+    "mtime": 1789664275.5038927,
+    "seen": 1790208852.9033387,
+    "ast_hash": "e9908839e3336a68451fa4979700f0d5",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1789664275.6658943,
+    "seen": 1790208852.9033387,
+    "ast_hash": "c81d8072a367481ac1970c4f41384857",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png": {
+    "mtime": 1789664274.9278917,
+    "seen": 1790208852.9033387,
+    "ast_hash": "8c81fd2e22a0edcf612f59e347a9975e",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png": {
+    "mtime": 1789664275.6128907,
+    "seen": 1790208852.9033387,
+    "ast_hash": "f0a0b214152485bbfd51886b24bdab12",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1789664275.7948935,
+    "seen": 1790208852.9033387,
+    "ast_hash": "daeca3f90e06fd9022d139115bee5d6d",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "mtime": 1789664275.0418904,
+    "seen": 1790208852.9033387,
+    "ast_hash": "2aa6b2468ef3209ac65d4e3d32ea1c9a",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png": {
+    "mtime": 1789664275.7278917,
+    "seen": 1790208852.9033387,
+    "ast_hash": "dba042e79a3709cf0d0a059400f1e574",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1789664275.9438949,
+    "seen": 1790208852.9033387,
+    "ast_hash": "d5b5a1471ff5223b5d76a44a260807d5",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1789664275.2048936,
+    "seen": 1790208852.9033387,
+    "ast_hash": "93dce8b6f322bb2f6bc43208c3361de5",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png": {
+    "mtime": 1789664275.867894,
+    "seen": 1790208852.9033387,
+    "ast_hash": "cd5c1cbb0dd9ace2e2dca2373e52e8bf",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1789664276.1518927,
+    "seen": 1790208852.9033387,
+    "ast_hash": "dfe72ad1c35b032eeb78a1b63ef287ce",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1789664275.4568927,
+    "seen": 1790208852.9033387,
+    "ast_hash": "d68df885f31142cf0c0af84a98eccc52",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "mtime": 1789664276.0568898,
+    "seen": 1790208852.9033387,
+    "ast_hash": "110dae2fa23696d0800fcbe6d9aef47a",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/icon.png": {
+    "mtime": 1789664272.067894,
+    "seen": 1790208852.9033387,
+    "ast_hash": "88554f08c718b3790eddeb1d00e347ad",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@1x.png": {
+    "mtime": 1789664272.1718936,
+    "seen": 1790208852.9033387,
+    "ast_hash": "0d7f83d578706b9d6cd9f2860697e5be",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@2x-1.png": {
+    "mtime": 1789664272.1238906,
+    "seen": 1790208852.9033387,
+    "ast_hash": "0769ae35b4aedb8cf691a063833be5e9",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@2x.png": {
+    "mtime": 1789664272.2218945,
+    "seen": 1790208852.9033387,
+    "ast_hash": "0769ae35b4aedb8cf691a063833be5e9",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@3x.png": {
+    "mtime": 1789664272.2788951,
+    "seen": 1790208852.9033387,
+    "ast_hash": "744451fcea6239249690963fe0107b23",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@1x.png": {
+    "mtime": 1789664272.4338963,
+    "seen": 1790208852.9033387,
+    "ast_hash": "14d5cdc12974a2ed225d6607c8b39202",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@2x-1.png": {
+    "mtime": 1789664272.329893,
+    "seen": 1790208852.9033387,
+    "ast_hash": "1753be78db0720e6045969c06b9667f7",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@2x.png": {
+    "mtime": 1789664272.7018936,
+    "seen": 1790208852.9033387,
+    "ast_hash": "1753be78db0720e6045969c06b9667f7",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@3x.png": {
+    "mtime": 1789664272.7778995,
+    "seen": 1790208852.9033387,
+    "ast_hash": "567462cc74ef7cae64a0d6b70b7106bd",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@1x.png": {
+    "mtime": 1789664273.0058913,
+    "seen": 1790208852.9033387,
+    "ast_hash": "0769ae35b4aedb8cf691a063833be5e9",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@2x-1.png": {
+    "mtime": 1789664272.9428914,
+    "seen": 1790208852.9033387,
+    "ast_hash": "09c84f153ae9724eba42366d7680708c",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@2x.png": {
+    "mtime": 1789664273.0598917,
+    "seen": 1790208852.9033387,
+    "ast_hash": "09c84f153ae9724eba42366d7680708c",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@3x.png": {
+    "mtime": 1789664273.124894,
+    "seen": 1790208852.9033387,
+    "ast_hash": "86d29ca498f0d947d9a2226477677f1b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-512@2x.png": {
+    "mtime": 1789664274.7558918,
+    "seen": 1790208852.9033387,
+    "ast_hash": "127a995a93ec5c5c3dc493bc2bb6f184",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-60x60@2x.png": {
+    "mtime": 1789664273.1898923,
+    "seen": 1790208852.9033387,
+    "ast_hash": "86d29ca498f0d947d9a2226477677f1b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-60x60@3x.png": {
+    "mtime": 1789664273.26989,
+    "seen": 1790208852.9033387,
+    "ast_hash": "0b5bf1f29f38b2fc1fbd285a0e441fa2",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-76x76@1x.png": {
+    "mtime": 1789664273.3188941,
+    "seen": 1790208852.9033387,
+    "ast_hash": "1d3a99206607d30ef3c80bbd98c21199",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-76x76@2x.png": {
+    "mtime": 1789664273.3998916,
+    "seen": 1790208852.9033387,
+    "ast_hash": "8e866689d616a777ffe7c86037bdab80",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png": {
+    "mtime": 1789664273.4728918,
+    "seen": 1790208852.9033387,
+    "ast_hash": "56ee391f00ab84b8edf8fea4e0951d73",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/aprovados/launch-d01-v02/launch-d01-v02.mp4": {
+    "mtime": 1789514051.8620703,
+    "seen": 1790208852.9033387,
+    "ast_hash": "837f8c623ad3f2074954208eff0efcef",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/aprovados/launch-d02-v02/launch-d02-v02.mp4": {
+    "mtime": 1790185500.361525,
+    "seen": 1790208852.9033387,
+    "ast_hash": "9c275a63120c3a16061c9e68d6540d50",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/aprovados/metodo3r-alc/metodo3r-video1.mp4": {
+    "mtime": 1787534202.0287938,
+    "seen": 1790208852.9033387,
+    "ast_hash": "fa69ff52e19b90d5f7ae988c51fb049d",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/media/launch-d01-v02.mp4": {
+    "mtime": 1789514051.8620703,
+    "seen": 1790208852.9033387,
+    "ast_hash": "837f8c623ad3f2074954208eff0efcef",
+    "semantic_hash": ""
+  },
+  "Avatar_videos/piloto-metodo3r/producao/renders/media/launch-d02-v02.mp4": {
+    "mtime": 1790185500.361525,
+    "seen": 1790208852.9033387,
+    "ast_hash": "9c275a63120c3a16061c9e68d6540d50",
+    "semantic_hash": ""
+  },
+  "metodo3r-video1.mp4": {
+    "mtime": 1787534202.0287938,
+    "seen": 1790208852.9033387,
+    "ast_hash": "fa69ff52e19b90d5f7ae988c51fb049d",
+    "semantic_hash": ""
+  }
+}
