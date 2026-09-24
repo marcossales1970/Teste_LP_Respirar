@@ -1025,10 +1025,14 @@ export default async function ProductionDashboard({
               ) : (
                 <p>Agnes só deve ser chamada depois que o roteiro estiver aprovado.</p>
               )}
+              {agnesJob?.assets.length ? (<div className="ops-asset-review">
+                <strong>Revisao visual humana</strong>
+                <p>Abra cada imagem, confira continuidade, ausencia de texto indevido e aderencia ao roteiro. Gerado nao significa aprovado para publicar.</p>
+              </div>) : null}
               {agnesJob?.assets.length ? (
                 <ul className="ops-tags">
                   {agnesJob.assets.map((asset) => (
-                    <li key={asset.sceneOrder}>Cena {asset.sceneOrder}: {asset.imagePath}</li>
+                    <li key={asset.sceneOrder}><a href={asset.publicPath} target="_blank" rel="noreferrer">Abrir cena {asset.sceneOrder}</a><small>{asset.purpose}</small></li>
                   ))}
                 </ul>
               ) : null}
