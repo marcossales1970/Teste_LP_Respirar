@@ -20,6 +20,7 @@ import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiv
 import { ContextPackCard } from "../../components/production/ContextPackCard";
 import { ScriptReviewCard } from "../../components/production/ScriptReviewCard";
 import { PublicationCard } from "../../components/production/PublicationCard";
+import { moveCalendarItem } from "../../lib/production/calendar-mutation";
 
 type Calendar = {
   campaign: string;
@@ -296,6 +297,16 @@ async function generateStaticCarousel(formData: FormData) {
   await generateStaticCarouselForScript(scriptPath);
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&carousel=generated`);
+}
+
+async function rescheduleItem(formData: FormData) {
+  "use server";
+  const itemId = String(formData.get("itemId") ?? "");
+  const day = Number(formData.get("day"));
+  const slot = Number(formData.get("slot"));
+  await moveCalendarItem(itemId, day, slot);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&calendar=moved`);
 }
 
 async function sendToPublicationScheduler(formData: FormData) {
