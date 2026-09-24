@@ -196,10 +196,14 @@ async function approveScript(formData: FormData) {
   if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
 
   const approvedScript = await approveScriptPack(scriptPath);
-  const preflight = await runRenderPreflightForScript(approvedScript);
-  if (preflight.ok) await updateEditorialStatus(itemId, "render_preflight_passed");
+  const calendar = readJson<Calendar>(path.join(contentRoot(), "13-calendario-lancamento-30-dias.json"), { campaign: "", batch_size: 0, distribution: {}, items: [] });
+  const item = calendar.items.find((entry) => entry.id === itemId);
+  if (!item) throw new Error(`Item de calendario nao encontrado: ${itemId}`);
+  const mode = effectiveProductionMode(item);
+  const preflight = isFacelessMode(mode) ? null : await runRenderPreflightForScript(approvedScript);
+  if (preflight?.ok) await updateEditorialStatus(itemId, "render_preflight_passed");
   revalidatePath("/producao");
-  redirect(`/producao?item=${itemId}&render=${preflight.ok ? "preflight-passed" : "preflight-blocked"}`);
+  redirect(`/producao?item=${itemId}&render=${preflight?.ok ? "preflight-passed" : preflight ? "preflight-blocked" : "pipeline-ready"}`);
 }
 
 async function runHeyGenPreflight(formData: FormData) {
@@ -215,7 +219,7 @@ async function runHeyGenPreflight(formData: FormData) {
   const preflight = await runRenderPreflightForScript(script);
   if (preflight.ok) await updateEditorialStatus(itemId, "render_preflight_passed");
   revalidatePath("/producao");
-  redirect(`/producao?item=${itemId}&render=${preflight.ok ? "preflight-passed" : "preflight-blocked"}`);
+  redirect(`/producao?item=${itemId}&render=${preflight?.ok ? "preflight-passed" : preflight ? "preflight-blocked" : "pipeline-ready"}`);
 }
 async function submitHeyGenForScript(formData: FormData) {
   "use server";
@@ -938,7 +942,7 @@ export default async function ProductionDashboard({
                     ) : (
                       <form action={approveScript} className="ops-action-bar">
                         <input type="hidden" name="itemId" value={selected.id} />
-                        <button className="ops-button" type="submit">Aprovar roteiro e executar preflight HeyGen</button>
+                        <button className="ops-button" type="submit">Aprovar roteiro{isFacelessMode(selectedMode) ? " e liberar assets Agnes" : " e executar preflight HeyGen"}</button>
                         <code>producao/roteiros/{selected.id}.json</code>
                       </form>
                     )}
