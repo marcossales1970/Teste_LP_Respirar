@@ -20,6 +20,7 @@ import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiv
 import { ContextPackCard } from "../../components/production/ContextPackCard";
 import { ScriptReviewCard } from "../../components/production/ScriptReviewCard";
 import { PublicationCard } from "../../components/production/PublicationCard";
+import { PublicationCalendar } from "../../components/production/PublicationCalendar";
 import { moveCalendarItem } from "../../lib/production/calendar-mutation";
 
 type Calendar = {
@@ -701,6 +702,7 @@ export default async function ProductionDashboard({
       </section>
 
       <section className="ops-grid" id="fila">
+        <PublicationCalendar items={calendar.items} action={rescheduleItem} />
         <aside className="ops-queue" aria-label="Fila editorial">
           <div className="ops-section-head">
             <div><h2>Fila editorial</h2><p>{filtroTipo === "todos" ? "Todos os itens" : `Somente ${typeName(filtroTipo as CalendarItem["type"])}`}</p></div>
