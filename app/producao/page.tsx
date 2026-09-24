@@ -17,6 +17,7 @@ import { generateStaticCarouselForScript } from "../../lib/production/static-car
 import { defaultPublicationScheduleLocalValue, dispatchApprovedPublication, publicationCaptionFor, readPublicationReceipt, type PublicationDispatchReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
 import { listPublicationReceipts, publicationState, syncPublicationStatuses, type PublicationState } from "../../lib/production/publication-status";
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
+import { ContextPackCard } from "../../components/production/ContextPackCard";
 
 type Calendar = {
   campaign: string;
@@ -796,7 +797,7 @@ export default async function ProductionDashboard({
               </dl>
             </form>
 
-            <div className={`ops-card ops-stage ${estadoDe(hasContextPack, !hasContextPack)}`} id="context-pack">
+            <ContextPackCard>
               <div className="ops-section-head">
                 <h2>Context Pack</h2>
                 <span className="ops-stage-state">{rotuloDe(hasContextPack, !hasContextPack)}</span>
@@ -854,7 +855,7 @@ export default async function ProductionDashboard({
                   </details>
                 ))}
               </section>
-            </div>
+            </ContextPackCard>
 
             {selectedScript ? (
               <div className={`ops-card ops-stage ${estadoDe(etapaDoRoteiro, Boolean(selectedScript) && !etapaDoRoteiro)}`} id="roteiro">
