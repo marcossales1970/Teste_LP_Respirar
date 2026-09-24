@@ -21,6 +21,8 @@ import { ContextPackCard } from "../../components/production/ContextPackCard";
 import { ScriptReviewCard } from "../../components/production/ScriptReviewCard";
 import { PublicationCard } from "../../components/production/PublicationCard";
 import { PublicationCalendar } from "../../components/production/PublicationCalendar";
+import { AssetReviewChecklist } from "../../components/production/AssetReviewChecklist";
+import { isAssetReviewComplete, readAssetReview, writeAssetReview } from "../../lib/production/asset-review";
 import { moveCalendarItem } from "../../lib/production/calendar-mutation";
 
 type Calendar = {
@@ -310,6 +312,17 @@ async function rescheduleItem(formData: FormData) {
   redirect(`/producao?item=${itemId}&calendar=moved`);
 }
 
+async function saveAssetReview(formData: FormData) {
+  "use server";
+  const itemId = String(formData.get("itemId") ?? "");
+  const reviewer = String(formData.get("reviewer") ?? "").trim();
+  const checks = { allScenesReviewed: formData.get("allScenesReviewed") === "on", noTextArtifacts: formData.get("noTextArtifacts") === "on", visualContinuity: formData.get("visualContinuity") === "on", scriptAlignment: formData.get("scriptAlignment") === "on", claimsSafe: formData.get("claimsSafe") === "on" };
+  if (!itemId || !reviewer || !Object.values(checks).every(Boolean)) throw new Error("Complete o checklist e informe seu nome.");
+  await writeAssetReview({ itemId, reviewer, reviewedAt: new Date().toISOString(), checks, notes: String(formData.get("notes") ?? "").trim(), status: "approved" });
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&review=approved`);
+}
+
 async function sendToPublicationScheduler(formData: FormData) {
   "use server";
 
@@ -530,6 +543,8 @@ export default async function ProductionDashboard({
   const renderJob = selected ? await readRenderJob(selected.id) : null;
   const renderPreflight = selected ? await readRenderPreflight(selected.id) : null;
   const agnesJob = selected ? await readAgnesAssetJob(selected.id) : null;
+  const assetReview = selected ? await readAssetReview(selected.id) : null;
+  const assetReviewComplete = isAssetReviewComplete(assetReview);
   const completedAgnesAssets = hasCompletedAgnesAssets(selectedScript, agnesJob);
   const selectedTarget = selected ? getProductionTarget(selected.target) : null;
   const selectedMode = selected ? effectiveProductionMode(selected) : "avatar";
@@ -1055,6 +1070,7 @@ export default async function ProductionDashboard({
             </div>
             </details>
 
+            <AssetReviewChecklist itemId={selected.id} review={assetReview} complete={assetReviewComplete} action={saveAssetReview} />
             <PublicationCard>
               <div className="ops-section-head">
                 <h2>Enviar para Social Content AI</h2>
