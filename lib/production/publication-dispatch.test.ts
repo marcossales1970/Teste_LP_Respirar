@@ -36,8 +36,8 @@ test("builds editable local schedule defaults from calendar day and slot", () =>
   const baseDate = new Date("2026-09-16T10:30:00-03:00");
 
   assert.equal(defaultPublicationScheduleLocalValue({ day: 1, slot: 1 }, baseDate), "2026-09-17T09:00");
-  assert.equal(defaultPublicationScheduleLocalValue({ day: 1, slot: 2 }, baseDate), "2026-09-17T18:00");
-  assert.equal(defaultPublicationScheduleLocalValue({ day: 3, slot: 1 }, baseDate), "2026-09-19T09:00");
+  assert.equal(defaultPublicationScheduleLocalValue({ day: 1, slot: 2 }, baseDate), "2026-09-17T13:00");
+  assert.equal(defaultPublicationScheduleLocalValue({ day: 1, slot: 3 }, baseDate), "2026-09-17T18:00");`n  assert.equal(defaultPublicationScheduleLocalValue({ day: 1, slot: 4 }, baseDate), "2026-09-17T21:00");`n  assert.equal(defaultPublicationScheduleLocalValue({ day: 3, slot: 1 }, baseDate), "2026-09-19T09:00");
 });
 
 test("reads the scheduler response in snake_case, as the bridge answers", () => {
