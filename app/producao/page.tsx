@@ -331,6 +331,8 @@ async function sendToPublicationScheduler(formData: FormData) {
   const timezone = String(formData.get("timezone") ?? "America/Sao_Paulo").trim() || "America/Sao_Paulo";
   const caption = String(formData.get("caption") ?? "").trim();
   const platforms = formData.getAll("platforms").map((platform) => String(platform)).filter(Boolean) as PublicationPlatform[];
+  const assetReview = await readAssetReview(itemId);
+  if (!isAssetReviewComplete(assetReview)) throw new Error("A revisão humana dos assets precisa ser aprovada antes da publicação.");
 
   const receipt = await dispatchApprovedPublication({ itemId, scheduledAt, timezone, caption, platforms });
   if (receipt.status !== "failed") await updateEditorialStatus(itemId, "scheduled");
