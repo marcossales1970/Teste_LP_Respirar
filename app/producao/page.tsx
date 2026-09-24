@@ -13,6 +13,7 @@ import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
+import { generateStaticCarouselForScript } from "../../lib/production/static-carousel";
 import { defaultPublicationScheduleLocalValue, dispatchApprovedPublication, publicationCaptionFor, readPublicationReceipt, type PublicationDispatchReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
 import { listPublicationReceipts, publicationState, syncPublicationStatuses, type PublicationState } from "../../lib/production/publication-status";
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
@@ -277,6 +278,21 @@ async function generateAgnesAssets(formData: FormData) {
   await generateAgnesAssetsForScript(scriptPath);
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&agnes=generated`);
+}
+
+async function generateStaticCarousel(formData: FormData) {
+  "use server";
+
+  const itemId = String(formData.get("itemId") ?? "");
+  const scriptPath = path.join(scriptRoot(), `${itemId}.json`);
+  if (!existsSync(scriptPath)) throw new Error(`Roteiro nao encontrado: ${itemId}`);
+  const calendar = readJson<Calendar>(path.join(contentRoot(), "13-calendario-lancamento-30-dias.json"), { campaign: "", batch_size: 0, distribution: {}, items: [] });
+  const item = calendar.items.find((entry) => entry.id === itemId);
+  if (!item || effectiveProductionMode(item) !== "static_carousel") throw new Error("O item nao esta no modo static_carousel.");
+
+  await generateStaticCarouselForScript(scriptPath);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&carousel=generated`);
 }
 
 async function sendToPublicationScheduler(formData: FormData) {
