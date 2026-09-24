@@ -112,7 +112,8 @@ export function defaultPublicationScheduleLocalValue(
   baseDate = new Date(),
 ): string {
   const scheduledAt = new Date(baseDate);
-  scheduledAt.setHours(item.slot === 1 ? 9 : 18, 0, 0, 0);
+  const slotHours: Record<number, number> = { 1: 9, 2: 13, 3: 18, 4: 21 };
+  scheduledAt.setHours(slotHours[item.slot] ?? 9, 0, 0, 0);
   scheduledAt.setDate(scheduledAt.getDate() + Math.max(0, item.day - 1) + 1);
 
   return [
