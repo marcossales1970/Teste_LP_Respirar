@@ -23,7 +23,7 @@ import { PublicationCard } from "../../components/production/PublicationCard";
 import { PublicationCalendar } from "../../components/production/PublicationCalendar";
 import { AssetReviewChecklist } from "../../components/production/AssetReviewChecklist";
 import { isAssetReviewComplete, readAssetReview, writeAssetReview } from "../../lib/production/asset-review";
-import { moveCalendarItem } from "../../lib/production/calendar-mutation";
+import { moveCalendarItem, undoLastCalendarMove } from "../../lib/production/calendar-mutation";
 
 type Calendar = {
   campaign: string;
@@ -310,6 +310,14 @@ async function rescheduleItem(formData: FormData) {
   await moveCalendarItem(itemId, day, slot);
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&calendar=moved`);
+}
+
+async function undoCalendarMove(formData: FormData) {
+  "use server";
+  const itemId = String(formData.get("itemId") ?? "");
+  await undoLastCalendarMove(itemId);
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&calendar=undo`);
 }
 
 async function saveAssetReview(formData: FormData) {
@@ -719,7 +727,7 @@ export default async function ProductionDashboard({
       </section>
 
       <section className="ops-grid" id="fila">
-        <PublicationCalendar items={calendar.items} action={rescheduleItem} />
+        <PublicationCalendar items={calendar.items} action={rescheduleItem} undoAction={undoCalendarMove} />
         <aside className="ops-queue" aria-label="Fila editorial">
           <div className="ops-section-head">
             <div><h2>Fila editorial</h2><p>{filtroTipo === "todos" ? "Todos os itens" : `Somente ${typeName(filtroTipo as CalendarItem["type"])}`}</p></div>
