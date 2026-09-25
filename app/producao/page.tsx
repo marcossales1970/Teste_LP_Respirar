@@ -744,7 +744,7 @@ export default async function ProductionDashboard({
               return (
                 <Link
                   key={item.id}
-                  href={`/producao?item=${item.id}`}
+                  href={`/producao?item=${item.id}${filtroTipo !== "todos" ? `&tipo=${filtroTipo}` : ""}${filtroAcao === "requerida" ? "&acao=requerida" : ""}`}
                   className={`ops-row${selected?.id === item.id ? " is-active" : ""}`}
                 >
                   <span className="ops-row-index">D{String(item.day).padStart(2, "0")} · V{item.slot}</span>
@@ -1137,6 +1137,7 @@ export default async function ProductionDashboard({
     </main>
   );
 }
+
 
 
 
