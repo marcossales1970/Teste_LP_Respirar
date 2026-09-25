@@ -13,7 +13,7 @@ import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
-import { generateStaticCarouselForScript } from "../../lib/production/static-carousel";
+
 import { defaultPublicationScheduleLocalValue, dispatchApprovedPublication, publicationCaptionFor, readPublicationReceipt, type PublicationDispatchReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
 import { listPublicationReceipts, publicationState, syncPublicationStatuses, type PublicationState } from "../../lib/production/publication-status";
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
