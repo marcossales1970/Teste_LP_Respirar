@@ -1104,7 +1104,7 @@ export default async function ProductionDashboard({
             </div>
             </details>
 
-            <AssetReviewChecklist itemId={selected.id} review={assetReview} complete={assetReviewComplete} action={saveAssetReview} regenerationAction={requestAssetRegeneration} />
+            <AssetReviewChecklist itemId={selected.id} review={assetReview} complete={assetReviewComplete} action={saveAssetReview} regenerationAction={requestAssetRegeneration} generationAction={generateAgnesAssets} />
             <PublicationCard>
               <div className="ops-section-head">
                 <h2>Enviar para Social Content AI</h2>
