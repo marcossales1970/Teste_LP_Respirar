@@ -13,6 +13,7 @@ import { applyManualScriptChanges, approveScriptPack, requestScriptChanges, type
 import { readRenderJob, readRenderPreflight, renderIdempotencyKey, writeRenderJob, writeRenderPreflight } from "../../lib/production/render-job";
 import { assertActiveAvatarId, getProductionTarget, rotationOrder } from "../../lib/production/target-catalog";
 import { generateAgnesAssetsForScript, getAgnesConfig, missingAgnesConfig, readAgnesAssetJob } from "../../lib/production/agnes-assets";
+import { generateStaticCarouselForScript } from "../../lib/production/static-carousel";
 import { defaultPublicationScheduleLocalValue, dispatchApprovedPublication, publicationCaptionFor, readPublicationReceipt, type PublicationDispatchReceipt, type PublicationPlatform } from "../../lib/production/publication-dispatch";
 import { listPublicationReceipts, publicationState, syncPublicationStatuses, type PublicationState } from "../../lib/production/publication-status";
 import { activeBrandId, brandPaths, getBrandCatalog, listBrandProjects, setActiveBrand } from "../../lib/production/brand-profile";
@@ -63,14 +64,14 @@ function excerptBaseFile(fileName: string) {
 }
 
 const productionModeOptions: Array<{ value: ProductionMode; label: string; help: string }> = [
-  { value: "avatar", label: "Avatar C����ssia", help: "HeyGen com apresentadora" },
-  { value: "agnes_video", label: "V����deo Agnes", help: "Cena gerada por Agnes" },
-  { value: "agnes_animation", label: "Anima��������o Agnes", help: "Movimento conceitual" },
-  { value: "static_carousel", label: "Carrossel est����tico", help: "Imagens e legenda" },
+  { value: "avatar", label: "Avatar Cássia", help: "HeyGen com apresentadora" },
+  { value: "agnes_video", label: "Vídeo Agnes", help: "Cena gerada por Agnes" },
+  { value: "agnes_animation", label: "Animação Agnes", help: "Movimento conceitual" },
+  { value: "static_carousel", label: "Carrossel estático", help: "Imagens e legenda" },
 ];
 
 function productionModeLabel(mode: ProductionMode | undefined) {
-  return productionModeOptions.find((option) => option.value === (mode ?? "avatar"))?.label ?? "Avatar C����ssia";
+  return productionModeOptions.find((option) => option.value === (mode ?? "avatar"))?.label ?? "Avatar Cássia";
 }
 const statusNames: Record<string, string> = {
   planned: "Planejada",
@@ -80,8 +81,8 @@ const statusNames: Record<string, string> = {
   render_preflight_passed: "Preflight aprovado",
   render_submitted: "Em render",
   render_processing: "Renderizando",
-  render_completed: "Render conclu����do",
-  human_qa: "Em revis����o final",
+  render_completed: "Render concluído",
+  human_qa: "Em revisão final",
   packaged: "Pacotada",
   scheduled: "Agendada",
   published: "Publicada",
@@ -100,11 +101,11 @@ function typeName(type: CalendarItem["type"]) {
 function nextGate(item: CalendarItem) {
   const script = item ? readScriptStatus(item.id) : null;
   if (script?.status === "approved") return approvedRenderStepLabel(effectiveProductionMode(item));
-  if (script) return "Revis����o humana do roteiro";
+  if (script) return "Revisão humana do roteiro";
   if (existsSync(path.join(contextPackRoot(), `${item.id}.json`))) return "Aprovar Context Pack e gerar roteiro";
   if (item.status === "planned") return "Gerar Context Pack";
   if (item.status === "context_ready") return "Gerar roteiro no dashboard";
-  if (item.status === "script_ready") return "Revis����o humana";
+  if (item.status === "script_ready") return "Revisão humana";
   if (item.status === "approved") return approvedRenderStepLabel(effectiveProductionMode(item));
   return "Revisar status";
 }
@@ -145,7 +146,7 @@ async function updateProductionMode(formData: FormData) {
 
   const itemId = String(formData.get("itemId") ?? "");
   const mode = String(formData.get("productionMode") ?? "avatar") as ProductionMode;
-  if (!productionModeOptions.some((option) => option.value === mode)) throw new Error(`Modo de produ��������o invalido: ${mode}`);
+  if (!productionModeOptions.some((option) => option.value === mode)) throw new Error(`Modo de produção invalido: ${mode}`);
 
   await updateEditorialProductionMode(itemId, mode);
   revalidatePath("/producao");
@@ -324,7 +325,7 @@ async function sendToPublicationScheduler(formData: FormData) {
   const caption = String(formData.get("caption") ?? "").trim();
   const platforms = formData.getAll("platforms").map((platform) => String(platform)).filter(Boolean) as PublicationPlatform[];
   const assetReview = await readAssetReview(itemId);
-  if (!isAssetReviewComplete(assetReview)) throw new Error("A revis����o humana dos assets precisa ser aprovada antes da publica��������o.");
+  if (!isAssetReviewComplete(assetReview)) throw new Error("A revisão humana dos assets precisa ser aprovada antes da publicação.");
 
   const receipt = await dispatchApprovedPublication({ itemId, scheduledAt, timezone, caption, platforms });
   if (receipt.status !== "failed") await updateEditorialStatus(itemId, "scheduled");
@@ -461,7 +462,7 @@ function mesCorrente(): string {
     .slice(0, 7);
 }
 
-export const metadata = { title: "Forja - Central de Produ��������o" };
+export const metadata = { title: "Forja - Central de Produção" };
 
 export default async function ProductionDashboard({
   searchParams,
@@ -473,7 +474,7 @@ export default async function ProductionDashboard({
   const syncPedido = params?.sync ? String(params.sync) : null;
   const syncAviso = syncPedido
     ? syncPedido.startsWith("ok:")
-      ? { falhou: false, detalhe: `Recibos conferidos: ${syncPedido.split(":")[1] ?? "0"} ��a�� publicados nesta rodada: ${syncPedido.split(":")[2] ?? "0"}` }
+      ? { falhou: false, detalhe: `Recibos conferidos: ${syncPedido.split(":")[1] ?? "0"} · publicados nesta rodada: ${syncPedido.split(":")[2] ?? "0"}` }
       : { falhou: true, detalhe: syncPedido.slice("erro:".length) }
     : null;
   const brandId = activeBrandId();
@@ -545,7 +546,8 @@ export default async function ProductionDashboard({
   const formatoSemApresentador = isFacelessMode(selectedMode);
   const selectedModeStrategy = selected ? recommendedProductionModeForType(selected.type) : null;
   const currentStage = workflowStage(selected, hasContextPack, selectedScript);
-  const rotuloDe = (concluida: boolean, atual: boolean) => (concluida ? "Conclu����da" : atual ? "Atual" : "Pendente");
+  const estadoDe = (concluida: boolean, atual: boolean) => (concluida ? "is-done" : atual ? "is-current" : "is-pending");
+  const rotuloDe = (concluida: boolean, atual: boolean) => (concluida ? "Concluída" : atual ? "Atual" : "Pendente");
   const etapaDoRoteiro = selectedScript?.status === "approved";
   const etapaDoRender = Boolean(renderJob);
   const etapaDosAssets = completedAgnesAssets;
@@ -561,15 +563,15 @@ export default async function ProductionDashboard({
   return (
     <main className="ops-shell">
       <header className="ops-topbar">
-        <Link href="/" className="ops-brand" aria-label="Forja System - in����cio">
+        <Link href="/" className="ops-brand" aria-label="Forja System - início">
           <span className="ops-brand-mark" aria-hidden="true">FS</span>
-          <span>Forja System<small>Est����dio de conte����do</small></span>
+          <span>Forja System<small>Estúdio de conteúdo</small></span>
         </Link>
         <nav aria-label="Fluxo de producao">
-          <a className="is-current" href="#fila"><span aria-hidden="true">01</span>Produ��������o</a>
+          <a className="is-current" href="#fila"><span aria-hidden="true">01</span>Produção</a>
           <a href="#context-pack"><span aria-hidden="true">02</span>Context Pack</a>
           <a href="#roteiro"><span aria-hidden="true">03</span>Roteiro</a>
-          <a href="#publicacao"><span aria-hidden="true">04</span>Publica��������o</a>
+          <a href="#publicacao"><span aria-hidden="true">04</span>Publicação</a>
         </nav>
         <form className="ops-project" action={selectBrand}>
           <label htmlFor="brand">Projeto</label>
@@ -588,9 +590,9 @@ export default async function ProductionDashboard({
 
       <section className="ops-hero">
         <div>
-          <h1>Forja - Central de Produ��������o</h1>
+          <h1>Forja - Central de Produção</h1>
           <p>
-            Escolha uma pauta e acompanhe cada etapa at���� a publica��������o.
+            Escolha uma pauta e acompanhe cada etapa até a publicação.
           </p>
         </div>
         <div className="ops-status-panel" aria-label="Panorama da fila">
@@ -603,17 +605,17 @@ export default async function ProductionDashboard({
       <section className="ops-card" id="publicacoes">
         <div className="ops-section-head">
           <div>
-            <h2>Publica��������o</h2>
-            <p>O que j���� saiu, o que est���� agendado e o que falhou Ң��a����� sem abrir o Social Content AI.</p>
+            <h2>Publicação</h2>
+            <p>O que já saiu, o que está agendado e o que falhou — sem abrir o Social Content AI.</p>
           </div>
           <div className="ops-publication-tools">
-            <nav className="ops-filters" aria-label="Modo de visualiza��������o">
+            <nav className="ops-filters" aria-label="Modo de visualização">
               <Link href="/producao?publicacao=lista" className={modoPublicacao === "lista" ? "is-active" : ""}>Lista</Link>
               <Link
                 href={`/producao?publicacao=calendario&mes=${mesPublicacao}`}
                 className={modoPublicacao === "calendario" ? "is-active" : ""}
               >
-                Calend����rio
+                Calendário
               </Link>
             </nav>
             <form action={sincronizarPublicacao}>
@@ -624,12 +626,12 @@ export default async function ProductionDashboard({
 
         {syncAviso ? (
           <div className={syncAviso.falhou ? "ops-action-bar ops-action-danger" : "ops-action-bar ops-action-success"}>
-            <strong>{syncAviso.falhou ? "N����o foi poss����vel sincronizar." : "Status sincronizado com o agendador."}</strong>
+            <strong>{syncAviso.falhou ? "Não foi possível sincronizar." : "Status sincronizado com o agendador."}</strong>
             <small>{syncAviso.detalhe}</small>
           </div>
         ) : null}
 
-        <div className="ops-status-panel" aria-label="Resumo da publica��������o">
+        <div className="ops-status-panel" aria-label="Resumo da publicação">
           <div><small>Publicados</small><span>{resumoPublicacao.publicados}</span></div>
           <div><small>Agendados</small><span>{resumoPublicacao.agendados}</span></div>
           <div><small>Falhas</small><span>{resumoPublicacao.falhas}</span></div>
@@ -639,12 +641,12 @@ export default async function ProductionDashboard({
         {modoPublicacao === "calendario" ? (
           <div className="ops-calendar">
             <div className="ops-calendar-bar">
-              <Link href={`/producao?publicacao=calendario&mes=${mesDeslocado(-1)}`} aria-label="M����s anterior">Ң��a���</Link>
+              <Link href={`/producao?publicacao=calendario&mes=${mesDeslocado(-1)}`} aria-label="Mês anterior">‹</Link>
               <strong>{rotuloDoMes}</strong>
-              <Link href={`/producao?publicacao=calendario&mes=${mesDeslocado(1)}`} aria-label="Pr����ximo m����s">Ң��a���</Link>
+              <Link href={`/producao?publicacao=calendario&mes=${mesDeslocado(1)}`} aria-label="Próximo mês">›</Link>
             </div>
             <div className="ops-calendar-week">
-              {["Seg", "Ter", "Qua", "Qui", "Sex", "S����b", "Dom"].map((nome) => <span key={nome}>{nome}</span>)}
+              {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((nome) => <span key={nome}>{nome}</span>)}
             </div>
             <div className="ops-calendar-grid">
               {celulasDoMes.map((dia, indice) => {
@@ -660,13 +662,13 @@ export default async function ProductionDashboard({
                           {doDia.map((recibo) => <i key={recibo.itemId} className={`ops-state-${publicationState(recibo)}`} />)}
                         </span>
                         <div className="ops-day-items">
-                          <strong>{dia} ��a�� {rotuloDoMes}</strong>
+                          <strong>{dia} · {rotuloDoMes}</strong>
                           {doDia.map((recibo) => {
                             const item = calendar.items.find((entrada) => entrada.id === recibo.itemId);
                             return (
                               <Link key={recibo.itemId} href={`/producao?item=${recibo.itemId}`}>
-                                <span>{horaDoRecibo(recibo)} ��a�� {item?.pauta ?? recibo.itemId}</span>
-                                <small>{ROTULO_PUBLICACAO[publicationState(recibo)]} ��a�� {recibo.platforms.join(", ")}</small>
+                                <span>{horaDoRecibo(recibo)} · {item?.pauta ?? recibo.itemId}</span>
+                                <small>{ROTULO_PUBLICACAO[publicationState(recibo)]} · {recibo.platforms.join(", ")}</small>
                               </Link>
                             );
                           })}
@@ -695,10 +697,10 @@ export default async function ProductionDashboard({
                   <strong>{item?.pauta ?? recibo.itemId}</strong>
                   <small>
                     <b>{ROTULO_PUBLICACAO[publicationState(recibo)]}</b>
-                    {item ? ` ��a�� ${typeName(item.type)}` : ""}
-                    {` ��a�� ${recibo.platforms.join(", ")}`}
-                    {recibo.externalPostId ? ` ��a�� ${recibo.externalPostId.slice(0, 8)}` : ""}
-                    {recibo.failureReason ? ` ��a�� ${recibo.failureReason}` : ""}
+                    {item ? ` · ${typeName(item.type)}` : ""}
+                    {` · ${recibo.platforms.join(", ")}`}
+                    {recibo.externalPostId ? ` · ${recibo.externalPostId.slice(0, 8)}` : ""}
+                    {recibo.failureReason ? ` · ${recibo.failureReason}` : ""}
                   </small>
                 </Link>
               );
@@ -716,7 +718,7 @@ export default async function ProductionDashboard({
             <div><h2>Fila editorial</h2><p>{filtroTipo === "todos" ? "Todos os itens" : `Somente ${typeName(filtroTipo as CalendarItem["type"])}`}</p></div>
             <span>{fila.length}</span>
           </div>
-          <nav className="ops-filters" aria-label="Filtrar a fila por fun��������o editorial">
+          <nav className="ops-filters" aria-label="Filtrar a fila por função editorial">
             <Link href="/producao" className={filtroTipo === "todos" ? "is-active" : ""}>Todos</Link>
             {(["alc", "aut", "pro"] as const).map((tipo) => (
               <Link key={tipo} href={`/producao?tipo=${tipo}`} className={filtroTipo === tipo ? "is-active" : ""}>
@@ -732,9 +734,9 @@ export default async function ProductionDashboard({
                   href={`/producao?item=${item.id}`}
                   className={`ops-row${selected?.id === item.id ? " is-active" : ""}`}
                 >
-                  <span className="ops-row-index">D{String(item.day).padStart(2, "0")} ��a�� V{item.slot}</span>
+                  <span className="ops-row-index">D{String(item.day).padStart(2, "0")} · V{item.slot}</span>
                   <strong>{item.pauta}</strong>
-                  <small><b>{typeName(item.type)}</b>{statusLabel(item)}{item.day <= Math.ceil(calendar.batch_size / 2) ? " ��a�� lote 1" : ""}</small>
+                  <small><b>{typeName(item.type)}</b>{statusLabel(item)}{item.day <= Math.ceil(calendar.batch_size / 2) ? " · lote 1" : ""}</small>
                 </Link>
               );
             })}
@@ -743,9 +745,9 @@ export default async function ProductionDashboard({
 
         {selected ? (
           <section className="ops-workspace">
-            <div className="ops-card ops-next" aria-label="Pr����xima a��������o">
+            <div className="ops-card ops-next" aria-label="Próxima ação">
               <div className="ops-section-head">
-                <h2>Pr����xima a��������o</h2>
+                <h2>Próxima ação</h2>
                 <span>etapa {currentStage} de {workflowStages.length}</span>
               </div>
               <p className="ops-next-gate">{nextGate(selected)}</p>
@@ -789,19 +791,19 @@ export default async function ProductionDashboard({
                 </div>
                 <div><dt>CTA</dt><dd>{selected.cta}</dd></div>
                 <div><dt>Gate</dt><dd>{nextGate(selected)}</dd></div>
-                <div><dt>Rota��������o</dt><dd>{rotationOrder.join(" -> ")}</dd></div>
+                <div><dt>Rotação</dt><dd>{rotationOrder.join(" -> ")}</dd></div>
               </dl>
             </div>
 
             <form action={updateProductionMode} className="ops-card ops-mode-form" aria-label="Selecionar modo de producao">
               <div>
-                <label htmlFor="production-mode">Modo de produ��������o</label>
+                <label htmlFor="production-mode">Modo de produção</label>
                 <small>
                   {selected.production_mode_source === "manual" || selected.production_mode_locked
                     ? "Escolha manual travada para este item."
                     : selectedModeStrategy
-                      ? `Padr����o estrat����gico: ${productionModeLabel(selectedModeStrategy.mode)}. ${selectedModeStrategy.rationale}`
-                      : "Sugest����o padr����o; altere antes de gerar o pr����ximo pacote."}
+                      ? `Padrão estratégico: ${productionModeLabel(selectedModeStrategy.mode)}. ${selectedModeStrategy.rationale}`
+                      : "Sugestão padrão; altere antes de gerar o próximo pacote."}
                 </small>
               </div>
               <input type="hidden" name="itemId" value={selected.id} />
@@ -814,9 +816,9 @@ export default async function ProductionDashboard({
                 <button className="ops-button ops-button-secondary" type="submit">Salvar modo</button>
               </div>
               <dl className="ops-mode-guidance" aria-label="Padrao por funcao editorial">
-                <div><dt>ALC</dt><dd>Agnes abre aten��������o e ritmo.</dd></div>
-                <div><dt>AUT</dt><dd>C����ssia sustenta confian����a.</dd></div>
-                <div><dt>PRO</dt><dd>C����ssia conduz CTA e lead.</dd></div>
+                <div><dt>ALC</dt><dd>Agnes abre atenção e ritmo.</dd></div>
+                <div><dt>AUT</dt><dd>Cássia sustenta confiança.</dd></div>
+                <div><dt>PRO</dt><dd>Cássia conduz CTA e lead.</dd></div>
               </dl>
             </form>
 
@@ -824,11 +826,11 @@ export default async function ProductionDashboard({
               <div className="ops-section-head">
                 <h2>Context Pack</h2>
                 <span className="ops-stage-state">{rotuloDe(hasContextPack, !hasContextPack)}</span>
-                <span>{selectedScript ? "aprovado - roteiro gerado" : hasContextPack ? "gerado" : "pr����-produ��������o"}</span>
+                <span>{selectedScript ? "aprovado - roteiro gerado" : hasContextPack ? "gerado" : "pré-produção"}</span>
               </div>
               {selectedScript ? (
                 <div className="ops-action-bar ops-action-success">
-                  <strong>Roteiro gerado e aguardando sua revis����o.</strong>
+                  <strong>Roteiro gerado e aguardando sua revisão.</strong>
                   <code>producao/roteiros/{selected.id}.json</code>
                 </div>
               ) : hasContextPack ? (
@@ -855,11 +857,11 @@ export default async function ProductionDashboard({
                   <h3>Entrada editorial</h3>
                   <dl className="ops-definition">
                     <div><dt>Target</dt><dd>{selected.target}</dd></div>
-                    <div><dt>P����blico</dt><dd>{selected.publico}</dd></div>
+                    <div><dt>Público</dt><dd>{selected.publico}</dd></div>
                     <div><dt>Fase</dt><dd>{selected.phase}</dd></div>
-                    <div><dt>Pol����tica de CTA</dt><dd>{selected.cta_policy}</dd></div>
-                    <div><dt>Gatilho</dt><dd>{selectedTarget?.gatilho ?? "N����o cadastrado no cat����logo"}</dd></div>
-                    <div><dt>Fecho</dt><dd>{selectedTarget?.fecho ?? "N����o cadastrado no cat����logo"}</dd></div>
+                    <div><dt>Política de CTA</dt><dd>{selected.cta_policy}</dd></div>
+                    <div><dt>Gatilho</dt><dd>{selectedTarget?.gatilho ?? "Não cadastrado no catálogo"}</dd></div>
+                    <div><dt>Fecho</dt><dd>{selectedTarget?.fecho ?? "Não cadastrado no catálogo"}</dd></div>
                   </dl>
                 </section>
                 <section>
@@ -884,11 +886,11 @@ export default async function ProductionDashboard({
               <ScriptReviewCard>
                 <div className="ops-section-head">
                   <div>
-                    <h2>Revis����o do roteiro</h2>
+                    <h2>Revisão do roteiro</h2>
                     <span className="ops-stage-state">{rotuloDe(etapaDoRoteiro, Boolean(selectedScript) && !etapaDoRoteiro)}</span>
                     <p className="ops-card-intro">Leia o texto completo e confira cada cena antes de liberar o HeyGen.</p>
                   </div>
-                  <span>v{selectedScript.revision} - {selectedScript.status === "approved" ? "aprovado" : selectedScript.status === "changes_requested" ? "ajustes solicitados" : "aguardando revis����o"}</span>
+                  <span>v{selectedScript.revision} - {selectedScript.status === "approved" ? "aprovado" : selectedScript.status === "changes_requested" ? "ajustes solicitados" : "aguardando revisão"}</span>
                 </div>
                 <div className="ops-script-fulltext">
                   <h3>Texto completo</h3>
@@ -896,13 +898,13 @@ export default async function ProductionDashboard({
                 </div>
                 {selectedScript.reviewNotes?.length ? (
                   <div className="ops-review-history">
-                    <h3>Hist����rico de observa��������es</h3>
+                    <h3>Histórico de observações</h3>
                     <ul>{selectedScript.reviewNotes.map((note, index) => <li key={`${note}-${index}`}>{note}</li>)}</ul>
                     {selectedScript.pendingReviewNotes?.length ? (
                       <div>
-                        <strong>Observa��������es ainda n����o aplicadas</strong>
+                        <strong>Observações ainda não aplicadas</strong>
                         <ul>{selectedScript.pendingReviewNotes.map((note, index) => <li key={`${note}-pending-${index}`}>{note}</li>)}</ul>
-                        <p>O texto acima n����o foi alterado para estas observa��������es. A aprova��������o e o envio ao HeyGen ficam bloqueados at���� resolver os pedidos pendentes.</p>
+                        <p>O texto acima não foi alterado para estas observações. A aprovação e o envio ao HeyGen ficam bloqueados até resolver os pedidos pendentes.</p>
                       </div>
                     ) : null}
                   </div>
@@ -923,7 +925,7 @@ export default async function ProductionDashboard({
                   <div className={`ops-action-bar ${formatoSemApresentador ? "" : "ops-action-success"}`}>
                     <strong>
                       {formatoSemApresentador
-                        ? "Formato sem apresentadora: a pe����a ���� montada com os assets do Agnes."
+                        ? "Formato sem apresentadora: a peça é montada com os assets do Agnes."
                         : renderJob
                           ? `Renderizacao HeyGen: ${renderJob.status}.`
                           : renderPreflight
@@ -945,7 +947,7 @@ export default async function ProductionDashboard({
                     {formatoSemApresentador ? (
                       <div>
                         <p>
-                          O port����o de modo recusa enviar este item ao HeyGen, porque o HeyGen renderiza a
+                          O portão de modo recusa enviar este item ao HeyGen, porque o HeyGen renderiza a
                           apresentadora falando. Alcance sai sem apresentadora: siga pela etapa Assets Agnes.
                         </p>
                         <a className="ops-next-link" href="#agnes">Ir para os assets Agnes</a>
@@ -971,18 +973,18 @@ export default async function ProductionDashboard({
                         <input type="hidden" name="itemId" value={selected.id} />
                         <div>
                           <label>Editar roteiro manualmente</label>
-                          <p className="ops-review-help">A aprova��������o est���� bloqueada. Ajuste as cenas abaixo; ao salvar, uma nova revis����o ser���� criada e as observa��������es pendentes ser����o marcadas como resolvidas.</p>
+                          <p className="ops-review-help">A aprovação está bloqueada. Ajuste as cenas abaixo; ao salvar, uma nova revisão será criada e as observações pendentes serão marcadas como resolvidas.</p>
                         </div>
                         {selectedScript.scenes.map((scene) => (
                           <fieldset key={`edit-${scene.order}`} className="ops-scene-editor">
                             <legend>Cena {scene.order} - {scene.purpose}</legend>
                             <label htmlFor={`scene-text-${scene.order}`}>Texto falado</label>
                             <textarea id={`scene-text-${scene.order}`} name={`sceneText-${scene.order}`} rows={4} defaultValue={scene.text} required />
-                            <label htmlFor={`scene-direction-${scene.order}`}>Dire��������o</label>
+                            <label htmlFor={`scene-direction-${scene.order}`}>Direção</label>
                             <textarea id={`scene-direction-${scene.order}`} name={`sceneDirection-${scene.order}`} rows={2} defaultValue={scene.direction} required />
                           </fieldset>
                         ))}
-                        <button className="ops-button" type="submit">Salvar nova revis����o e resolver pend����ncias</button>
+                        <button className="ops-button" type="submit">Salvar nova revisão e resolver pendências</button>
                       </form>
                     ) : (
                       <form action={approveScript} className="ops-action-bar">
@@ -995,10 +997,10 @@ export default async function ProductionDashboard({
                       <input type="hidden" name="itemId" value={selected.id} />
                       <div>
                         <label htmlFor="script-note">Solicitar ajustes</label>
-                        <p className="ops-review-help">O Forja System aplica corre��������es de acentua��������o e inclus����o de contexto quando reconhecidas. Outras observa��������es ficam pendentes e n����o alteram o roteiro automaticamente.</p>
+                        <p className="ops-review-help">O Forja System aplica correções de acentuação e inclusão de contexto quando reconhecidas. Outras observações ficam pendentes e não alteram o roteiro automaticamente.</p>
                       </div>
-                      <textarea id="script-note" name="note" rows={3} placeholder="Ex.: incluir melhor a apresenta��������o profissional e explicar por que essa observa��������o importa para quem chegou ao perfil." required />
-                      <button className="ops-button ops-button-secondary" type="submit">Enviar ajustes para nova vers����o</button>
+                      <textarea id="script-note" name="note" rows={3} placeholder="Ex.: incluir melhor a apresentação profissional e explicar por que essa observação importa para quem chegou ao perfil." required />
+                      <button className="ops-button ops-button-secondary" type="submit">Enviar ajustes para nova versão</button>
                     </form>
                   </>
                 )}
@@ -1006,7 +1008,7 @@ export default async function ProductionDashboard({
             ) : null}
 
             <details className="ops-card ops-config">
-              <summary>Configura��������o do render (HeyGen e Agnes) <span className="ops-stage-state">{rotuloDe(etapaDoRender, etapaDoRoteiro && !etapaDoRender)}</span></summary>
+              <summary>Configuração do render (HeyGen e Agnes) <span className="ops-stage-state">{rotuloDe(etapaDoRender, etapaDoRoteiro && !etapaDoRender)}</span></summary>
 <div className="ops-card" id="heygen">
               <div className="ops-section-head">
                 <h2>{renderStageLabel(selectedMode)}</h2>
@@ -1017,7 +1019,7 @@ export default async function ProductionDashboard({
                 <div><dt>Voz</dt><dd>{maskIdentifier(heygenConfig.voiceId)}</dd></div>
                 <div><dt>Template</dt><dd>{maskIdentifier(heygenConfig.templateId)}</dd></div>
                 <div><dt>API</dt><dd>{missingHeyGen.length ? missingHeyGen.join(", ") : "preflight sem render pago"}</dd></div>
-                <div><dt>Wallet API</dt><dd>{renderPreflight ? `${renderPreflight.walletRemainingUsd ?? "?"} USD` : "n����o consultada"}</dd></div>
+                <div><dt>Wallet API</dt><dd>{renderPreflight ? `${renderPreflight.walletRemainingUsd ?? "?"} USD` : "não consultada"}</dd></div>
               </dl>
             </div>
 
@@ -1029,8 +1031,8 @@ export default async function ProductionDashboard({
               </div>
               <dl className="ops-definition">
                 <div><dt>Modelo</dt><dd>{agnesConfig.model}</dd></div>
-                <div><dt>API</dt><dd>{missingAgnes.length ? missingAgnes.join(", ") : completedAgnesAssets ? "assets j���� gerados" : "pronta para gerar assets"}</dd></div>
-                <div><dt>Manifesto</dt><dd>{agnesJob ? `producao/assets/${selected.id}.json` : "aguardando gera��������o"}</dd></div>
+                <div><dt>API</dt><dd>{missingAgnes.length ? missingAgnes.join(", ") : completedAgnesAssets ? "assets já gerados" : "pronta para gerar assets"}</dd></div>
+                <div><dt>Manifesto</dt><dd>{agnesJob ? `producao/assets/${selected.id}.json` : "aguardando geração"}</dd></div>
               </dl>
               {selectedScript?.status === "approved" && (selectedMode === "agnes_video" || selectedMode === "agnes_animation") ? (
                 <form action={generateAgnesAssets} className="ops-action-bar">
@@ -1042,12 +1044,12 @@ export default async function ProductionDashboard({
                     {missingAgnes.length
                       ? "configure AGNES_API_KEY"
                       : completedAgnesAssets
-                        ? `conclu����do: ${agnesJob?.assets.length ?? 0} assets`
+                        ? `concluído: ${agnesJob?.assets.length ?? 0} assets`
                         : `cenas: ${selectedScript.scenes.length}`}
                   </code>
                 </form>
               ) : (
-                <p>Agnes s���� deve ser chamada depois que o roteiro estiver aprovado.</p>
+                <p>Agnes só deve ser chamada depois que o roteiro estiver aprovado.</p>
               )}
               {agnesJob?.assets.length ? (<div className="ops-asset-review">
                 <strong>Revisao visual humana</strong>
@@ -1068,16 +1070,16 @@ export default async function ProductionDashboard({
               <div className="ops-section-head">
                 <h2>Enviar para Social Content AI</h2>
                 <span className="ops-stage-state">{rotuloDe(etapaDaPublicacao, Boolean(approvedPilot) && !etapaDaPublicacao)}</span>
-                <span>somente ap����s aprova��������o final</span>
+                <span>somente após aprovação final</span>
               </div>
               {approvedPilot ? (
                 <div className="ops-export">
-                  <p>Pacote aprovado pronto para envio ao Social Content AI. A data vem preenchida pelo calend����rio editorial e pode ser alterada antes do envio.</p>
+                  <p>Pacote aprovado pronto para envio ao Social Content AI. A data vem preenchida pelo calendário editorial e pode ser alterada antes do envio.</p>
                   <code>{brand.paths.productionRoot}/aprovados/manifest.json</code>
                   <ul>
                     <li>Item: {approvedPilot.title}</li>
                     <li>Imagem: {approvedPilot.selectedImage}</li>
-                    <li>V����deo: {approvedPilot.video}</li>
+                    <li>Vídeo: {approvedPilot.video}</li>
                     <li>Status: {publicationReceipt ? `${publicationReceipt.status} via ${publicationReceipt.provider}` : "aguardando envio"}</li>
                   </ul>
                   {publicationReceipt ? (
@@ -1091,7 +1093,7 @@ export default async function ProductionDashboard({
                     <input type="hidden" name="itemId" value={selected.id} />
                     <div>
                       <label htmlFor="publication-scheduled-at">Data de envio</label>
-                      <p className="ops-review-help">Ajuste a data se necess����rio; o seletor de calend����rio continua dispon����vel para edi��������o manual.</p>
+                      <p className="ops-review-help">Ajuste a data se necessário; o seletor de calendário continua disponível para edição manual.</p>
                     </div>
                     <input id="publication-scheduled-at" name="scheduledAt" type="datetime-local" defaultValue={defaultPublicationScheduleLocalValue(selected)} required />
                     <label htmlFor="publication-timezone">Fuso horario</label>\n                    <input id="publication-timezone" name="timezone" defaultValue="America/Sao_Paulo" aria-describedby="publication-timezone-help" />\n                    <small id="publication-timezone-help" className="ops-review-help">Use o identificador IANA do fuso, por exemplo America/Sao_Paulo.</small>
@@ -1102,20 +1104,20 @@ export default async function ProductionDashboard({
                       <label><input type="checkbox" name="platforms" value="tiktok" /> TikTok</label>
                       <label><input type="checkbox" name="platforms" value="linkedin" /> LinkedIn</label>
                     </div>
-                    <textarea name="caption" rows={4} defaultValue={publicationCaptionFor(selectedScript?.caption, approvedPilot)} placeholder="Legenda aprovada para publica��������o" />
+                    <textarea name="caption" rows={4} defaultValue={publicationCaptionFor(selectedScript?.caption, approvedPilot)} placeholder="Legenda aprovada para publicação" />
                     <button className="ops-button" type="submit">Enviar para Social Content AI</button>
                   </form>
                 </div>
               ) : (
-                <p>Nenhum pacote aprovado encontrado para exporta��������o.</p>
+                <p>Nenhum pacote aprovado encontrado para exportação.</p>
               )}
             </PublicationCard>
 
           </section>
         ) : (
           <section className="ops-card">
-            <h2>Nenhum item de calend����rio encontrado</h2>
-            <p>Confira o arquivo JSON do calend����rio editorial.</p>
+            <h2>Nenhum item de calendário encontrado</h2>
+            <p>Confira o arquivo JSON do calendário editorial.</p>
           </section>
         )}
       </section>
