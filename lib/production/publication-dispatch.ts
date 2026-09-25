@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+﻿import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { CalendarItem } from "./context-pack";
@@ -95,12 +95,28 @@ export function defaultPublicationCaption(item: Pick<PublicationManifestItem, "t
  * @param item item do manifesto aprovado
  * @returns a legenda a mostrar no formulario
  */
+const HASHTAGS_BY_EDITORIAL_TYPE: Record<PublicationManifestItem["type"], string[]> = {
+  alc: ["#Metodo3R", "#RespiracaoConsciente", "#Autopercepcao"],
+  aut: ["#Metodo3R", "#EducacaoEmSaude", "#Respiracao"],
+  pro: ["#Metodo3R", "#RespiracaoConsciente", "#AvaliacaoRespiratoria"],
+};
+
+export function editorialHashtags(type?: PublicationManifestItem["type"]): string[] {
+  return type ? [...HASHTAGS_BY_EDITORIAL_TYPE[type]] : [];
+}
+
+function appendEditorialHashtags(caption: string, type?: PublicationManifestItem["type"]): string {
+  const hashtags = editorialHashtags(type);
+  if (hashtags.every((hashtag) => caption.includes(hashtag))) return caption;
+  return `${caption.trim()}${caption.trim() ? "\n\n" : ""}${hashtags.join(" ")}`;
+}
+
 export function publicationCaptionFor(
   scriptCaption: string | null | undefined,
-  item: Pick<PublicationManifestItem, "title"> & { qaNotes?: string[] },
+  item: Pick<PublicationManifestItem, "title"> & { qaNotes?: string[]; type?: PublicationManifestItem["type"] },
 ): string {
   const doRoteiro = (scriptCaption ?? "").trim();
-  return doRoteiro || defaultPublicationCaption(item);
+  return appendEditorialHashtags(doRoteiro || defaultPublicationCaption(item), item.type);
 }
 
 function padDatePart(value: number): string {
@@ -356,3 +372,6 @@ export async function dispatchApprovedPublication(request: PublicationDispatchRe
   await writeFile(path.join(receiptsRoot(), `${request.itemId}.json`), JSON.stringify(receipt, null, 2) + "\n", "utf8");
   return receipt;
 }
+
+
+

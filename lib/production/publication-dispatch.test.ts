@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultPublicationCaption, defaultPublicationScheduleLocalValue, publicationCaptionFor, publicationDispatchIdempotencyKey, publicationDispatchPayload, publicationPostsBase, publicationScheduledAtUtc, readSchedulerResponse, type PublicationDispatchRequest } from "./publication-dispatch";
 import { REQUIRED_HUMAN_GATE, SATISFIED_HUMAN_GATE, validatePublicationManifest, type PublicationManifest, type PublicationManifestItem } from "./publication-contract";
@@ -120,15 +120,16 @@ test("the dispatched payload carries the UTC instant, not the local wall clock",
 });
 
 test("the publish form prefers the caption written in the script", () => {
-  const doRoteiro = "Eu sou Cássia Saito, especialista em Iôga e Breathwork.";
+  const doRoteiro = "Eu sou CÃ¡ssia Saito, especialista em IÃ´ga e Breathwork.";
 
-  assert.equal(publicationCaptionFor(doRoteiro, item), doRoteiro);
-  assert.equal(publicationCaptionFor("   ", item), defaultPublicationCaption(item));
-  assert.equal(publicationCaptionFor(null, item), defaultPublicationCaption(item));
+  const hashtags = "\n\n#Metodo3R #RespiracaoConsciente #Autopercepcao";
+  assert.equal(publicationCaptionFor(doRoteiro, item), doRoteiro + hashtags);
+  assert.equal(publicationCaptionFor("   ", item), defaultPublicationCaption(item) + hashtags);
+  assert.equal(publicationCaptionFor(null, item), defaultPublicationCaption(item) + hashtags);
 });
 
 test("the manifest label is internal: publishing it would leak a slug and a review note", () => {
-  const rotulo = { title: "tecnica-generica-aut", qaNotes: ["Vídeo assistido integralmente e aprovado para agendamento."] };
+  const rotulo = { title: "tecnica-generica-aut", qaNotes: ["VÃ­deo assistido integralmente e aprovado para agendamento."] };
 
   assert.match(defaultPublicationCaption(rotulo), /tecnica-generica-aut/);
   assert.equal(publicationCaptionFor("Legenda aprovada", rotulo), "Legenda aprovada");
@@ -152,3 +153,5 @@ test("rounds the fractional render duration the bridge refuses", () => {
   assert.equal(enviado, 31);
   assert.equal(Number.isInteger(enviado), true);
 });
+
+

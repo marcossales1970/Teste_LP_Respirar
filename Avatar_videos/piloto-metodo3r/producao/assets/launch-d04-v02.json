@@ -1,0 +1,45 @@
+{
+  "itemId": "launch-d04-v02",
+  "revision": 1,
+  "scriptPath": "producao/roteiros/launch-d04-v02.json",
+  "status": "completed",
+  "generatedAt": "2026-09-25T11:20:03.178Z",
+  "assets": [
+    {
+      "sceneOrder": 1,
+      "purpose": "desenvolvimento",
+      "prompt": "Editorial documentary health photograph for Método 3R, scene purpose: desenvolvimento. Show a close, concrete detail of daily life where breathing shows up: desk, stairs, conversation or movement, without demonstrating a technique. Scene direction for tone only: Visual Agnes: a close, concrete detail of daily life where breathing shows up: desk, stairs, conversation or movement, without demonstrating a technique. Nenhuma pessoa fala para a camera. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: movimento-exercicio-alc. Video type: alc.",
+      "imagePath": "../../../public/images/metodo3r-production/launch-d04-v02/scene-01.png",
+      "publicPath": "/images/metodo3r-production/launch-d04-v02/scene-01.png",
+      "model": "agnes-image-2.1-flash",
+      "aspectRatio": "16:9"
+    },
+    {
+      "sceneOrder": 2,
+      "purpose": "gancho",
+      "prompt": "Editorial documentary health photograph for Método 3R, scene purpose: gancho. Show an everyday moment that interrupts the scroll: a real environment, natural gesture, no one addressing the camera. Scene direction for tone only: Visual Agnes: an everyday moment that interrupts the scroll: a real environment, natural gesture, no one addressing the camera. Nenhuma pessoa fala para a camera. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: movimento-exercicio-alc. Video type: alc.",
+      "imagePath": "../../../public/images/metodo3r-production/launch-d04-v02/scene-02.png",
+      "publicPath": "/images/metodo3r-production/launch-d04-v02/scene-02.png",
+      "model": "agnes-image-2.1-flash",
+      "aspectRatio": "16:9"
+    },
+    {
+      "sceneOrder": 3,
+      "purpose": "contexto",
+      "prompt": "Editorial documentary health photograph for Método 3R, scene purpose: contexto. Show a wider environmental frame showing routine and context, the person small in the frame, calm and grounded. Scene direction for tone only: Visual Agnes: a wider environmental frame showing routine and context, the person small in the frame, calm and grounded. Nenhuma pessoa fala para a camera. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: movimento-exercicio-alc. Video type: alc.",
+      "imagePath": "../../../public/images/metodo3r-production/launch-d04-v02/scene-03.png",
+      "publicPath": "/images/metodo3r-production/launch-d04-v02/scene-03.png",
+      "model": "agnes-image-2.1-flash",
+      "aspectRatio": "16:9"
+    },
+    {
+      "sceneOrder": 4,
+      "purpose": "fechamento",
+      "prompt": "Editorial documentary health photograph for Método 3R, scene purpose: fechamento. Show a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective. Scene direction for tone only: Visual Agnes: a calm reflective frame with open negative space, person grounded and relaxed, suggesting context and perspective. Nenhuma pessoa fala para a camera. Do not render any spoken words, captions, titles, labels, letters, UI, signage, or readable marks inside the image. Do not show hands covering the mouth or nose. Do not show a breathing exercise, therapy session, diagnosis, or technique demonstration. Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette. Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays. Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims. Target: movimento-exercicio-alc. Video type: alc.",
+      "imagePath": "../../../public/images/metodo3r-production/launch-d04-v02/scene-04.png",
+      "publicPath": "/images/metodo3r-production/launch-d04-v02/scene-04.png",
+      "model": "agnes-image-2.1-flash",
+      "aspectRatio": "16:9"
+    }
+  ]
+}
