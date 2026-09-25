@@ -1089,7 +1089,7 @@ export default async function ProductionDashboard({
             <PublicationCard>
               <div className="ops-section-head">
                 <h2>Enviar para Social Content AI</h2>
-                <span className="ops-stage-state">{rotuloDe(etapaDaPublicacao, Boolean(approvedPilot) && !etapaDaPublicacao)}</span>
+                <span className="ops-stage-state">{approvedPilot ? rotuloDe(etapaDaPublicacao, !etapaDaPublicacao) : completedAgnesAssets && assetReviewComplete ? "Aguardando vídeo" : "Pacote pendente"}</span>
                 <span>somente após aprovação final</span>
               </div>
               {approvedPilot ? (
@@ -1129,7 +1129,7 @@ export default async function ProductionDashboard({
                   </form>
                 </div>
               ) : (
-                <p>Nenhum pacote aprovado encontrado para exportação.</p>
+                <div className="ops-action-bar ops-action-danger"><strong>{completedAgnesAssets && assetReviewComplete ? "Assets Agnes aprovados; aguardando montagem do vídeo e criação do pacote final." : assetReviewComplete ? "Checklist aprovado; aguardando a mídia final entrar no pacote de publicação." : "Aguardando aprovação dos assets antes de liberar a publicação."}</strong><small>Depois disso, o manifesto aprovado habilitará o envio ao Social Content AI.</small></div>
               )}
             </PublicationCard>
 
@@ -1144,6 +1144,7 @@ export default async function ProductionDashboard({
     </main>
   );
 }
+
 
 
 
