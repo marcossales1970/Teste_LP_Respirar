@@ -493,6 +493,13 @@ export default async function ProductionDashboard({
   const filtroTipo = params?.tipo ?? "todos";
   const filtroAcao = params?.acao === "requerida" ? "requerida" : "todas";
   const fila = calendar.items.filter((item) => (filtroTipo === "todos" || item.type === filtroTipo) && (filtroAcao === "todas" || requiresManualAction(item)));
+  const filaFilterHref = (tipo: string, acao: "todas" | "requerida") => {
+    const query = new URLSearchParams();
+    if (tipo !== "todos") query.set("tipo", tipo);
+    if (acao === "requerida") query.set("acao", acao);
+    const search = query.toString();
+    return `/producao${search ? `?${search}` : ""}`;
+  };
   const selected = fila.find((item) => item.id === params?.item) ?? fila[0] ?? calendar.items[0];
   const panorama = [
     { rotulo: "Planejadas", valor: calendar.items.filter((item) => item.status === "planned").length },
@@ -731,10 +738,10 @@ export default async function ProductionDashboard({
             <span>{fila.length}</span>
           </div>
           <nav className="ops-filters" aria-label="Filtrar a fila">
-            <Link href={filtroTipo === "todos" ? "/producao?acao=requerida" : `/producao?tipo=${filtroTipo}&acao=requerida`} className={filtroAcao === "requerida" ? "is-active ops-filter-attention" : "ops-filter-attention"}>Requer ação</Link>
-            <Link href="/producao" className={filtroTipo === "todos" && filtroAcao === "todas" ? "is-active" : ""}>Todos</Link>
+            <Link href={filaFilterHref(filtroTipo, filtroAcao === "requerida" ? "todas" : "requerida")} className={filtroAcao === "requerida" ? "is-active ops-filter-attention" : "ops-filter-attention"}>Requer ação</Link>
+            <Link href={filaFilterHref("todos", "todas")} className={filtroTipo === "todos" && filtroAcao === "todas" ? "is-active" : ""}>Todos</Link>
             {(["alc", "aut", "pro"] as const).map((tipo) => (
-              <Link key={tipo} href={`/producao?tipo=${tipo}`} className={filtroTipo === tipo && filtroAcao === "todas" ? "is-active" : ""}>
+              <Link key={tipo} href={filaFilterHref(filtroTipo === tipo ? "todos" : tipo, filtroAcao)} className={filtroTipo === tipo ? "is-active" : ""}>
                 {typeName(tipo)}
               </Link>
             ))}
@@ -1137,6 +1144,7 @@ export default async function ProductionDashboard({
     </main>
   );
 }
+
 
 
 
