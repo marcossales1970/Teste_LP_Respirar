@@ -1094,7 +1094,7 @@ export default async function ProductionDashboard({
                       <p className="ops-review-help">Ajuste a data se necess����rio; o seletor de calend����rio continua dispon����vel para edi��������o manual.</p>
                     </div>
                     <input id="publication-scheduled-at" name="scheduledAt" type="datetime-local" defaultValue={defaultPublicationScheduleLocalValue(selected)} required />
-                    <label htmlFor="publication-timezone">Fuso horҡrio</label>`r`n                    <input id="publication-timezone" name="timezone" defaultValue="America/Sao_Paulo" aria-describedby="publication-timezone-help" />`r`n                    <small id="publication-timezone-help" className="ops-review-help">Use o identificador IANA do fuso, por exemplo America/Sao_Paulo.</small>
+                    <label htmlFor="publication-timezone">Fuso horario</label>\n                    <input id="publication-timezone" name="timezone" defaultValue="America/Sao_Paulo" aria-describedby="publication-timezone-help" />\n                    <small id="publication-timezone-help" className="ops-review-help">Use o identificador IANA do fuso, por exemplo America/Sao_Paulo.</small>
                     <div className="ops-platforms" aria-label="Plataformas">
                       <label><input type="checkbox" name="platforms" value="instagram" defaultChecked /> Instagram</label>
                       <label><input type="checkbox" name="platforms" value="facebook" /> Facebook</label>
