@@ -97,6 +97,10 @@ function typeName(type: CalendarItem["type"]) {
   return names[type];
 }
 
+function requiresManualAction(item: CalendarItem) {
+  return !["render_submitted", "render_processing", "scheduled", "published"].includes(item.status);
+}
+
 function nextGate(item: CalendarItem) {
   const script = item ? readScriptStatus(item.id) : null;
   if (script?.status === "approved") return approvedRenderStepLabel(effectiveProductionMode(item));
@@ -466,7 +470,7 @@ export const metadata = { title: "Forja - Central de Produção" };
 export default async function ProductionDashboard({
   searchParams,
 }: {
-  searchParams?: Promise<{ item?: string; tipo?: string; sync?: string; publicacao?: string; mes?: string }>;
+  searchParams?: Promise<{ item?: string; tipo?: string; acao?: string; sync?: string; publicacao?: string; mes?: string }>;
 }) {
   const params = await searchParams;
   // O botao de sincronizar volta por parametro: sem isso o operador nao sabe se rodou.
@@ -487,8 +491,9 @@ export default async function ProductionDashboard({
   });
   const approved = readJson<ApprovedManifest>(path.join(productionRoot(), "aprovados", "manifest.json"), {});
   const filtroTipo = params?.tipo ?? "todos";
-  const fila = calendar.items.filter((item) => filtroTipo === "todos" || item.type === filtroTipo);
-  const selected = calendar.items.find((item) => item.id === params?.item) ?? fila[0] ?? calendar.items[0];
+  const filtroAcao = params?.acao === "requerida" ? "requerida" : "todas";
+  const fila = calendar.items.filter((item) => (filtroTipo === "todos" || item.type === filtroTipo) && (filtroAcao === "todas" || requiresManualAction(item)));
+  const selected = fila.find((item) => item.id === params?.item) ?? fila[0] ?? calendar.items[0];
   const panorama = [
     { rotulo: "Planejadas", valor: calendar.items.filter((item) => item.status === "planned").length },
     { rotulo: "Com Context Pack", valor: calendar.items.filter((item) => item.status === "context_ready").length },
@@ -725,10 +730,11 @@ export default async function ProductionDashboard({
             <div><h2>Fila editorial</h2><p>{filtroTipo === "todos" ? "Todos os itens" : `Somente ${typeName(filtroTipo as CalendarItem["type"])}`}</p></div>
             <span>{fila.length}</span>
           </div>
-          <nav className="ops-filters" aria-label="Filtrar a fila por função editorial">
-            <Link href="/producao" className={filtroTipo === "todos" ? "is-active" : ""}>Todos</Link>
+          <nav className="ops-filters" aria-label="Filtrar a fila">
+            <Link href={filtroTipo === "todos" ? "/producao?acao=requerida" : `/producao?tipo=${filtroTipo}&acao=requerida`} className={filtroAcao === "requerida" ? "is-active ops-filter-attention" : "ops-filter-attention"}>Requer ação</Link>
+            <Link href="/producao" className={filtroTipo === "todos" && filtroAcao === "todas" ? "is-active" : ""}>Todos</Link>
             {(["alc", "aut", "pro"] as const).map((tipo) => (
-              <Link key={tipo} href={`/producao?tipo=${tipo}`} className={filtroTipo === tipo ? "is-active" : ""}>
+              <Link key={tipo} href={`/producao?tipo=${tipo}`} className={filtroTipo === tipo && filtroAcao === "todas" ? "is-active" : ""}>
                 {typeName(tipo)}
               </Link>
             ))}
@@ -1131,6 +1137,10 @@ export default async function ProductionDashboard({
     </main>
   );
 }
+
+
+
+
 
 
 
