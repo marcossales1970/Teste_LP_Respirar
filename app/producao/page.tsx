@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
@@ -280,12 +280,13 @@ async function generateAgnesAssets(formData: FormData) {
 
   const script = readJson<ScriptPack>(scriptPath, {} as ScriptPack);
   const existingJob = await readAgnesAssetJob(itemId);
-  if (hasCompletedAgnesAssets(script, existingJob)) {
+  const review = await readAssetReview(itemId);
+  if (hasCompletedAgnesAssets(script, existingJob) && review?.status !== "changes_requested") {
     revalidatePath("/producao");
     redirect(`/producao?item=${itemId}&agnes=already-generated`);
   }
 
-  await generateAgnesAssetsForScript(scriptPath);
+  await generateAgnesAssetsForScript(scriptPath, review?.status === "changes_requested" ? review.notes : "");
   revalidatePath("/producao");
   redirect(`/producao?item=${itemId}&agnes=generated`);
 }
@@ -308,6 +309,24 @@ async function undoCalendarMove(formData: FormData) {
   redirect(`/producao?item=${itemId}&calendar=undo`);
 }
 
+async function requestAssetRegeneration(formData: FormData) {
+  "use server";
+  const itemId = String(formData.get("itemId") ?? "");
+  const reviewer = String(formData.get("reviewer") ?? "").trim();
+  const notes = String(formData.get("notes") ?? "").trim();
+  if (!itemId || !reviewer || !notes) throw new Error("Informe seu nome e o feedback para a nova geração.");
+  const current = await readAssetReview(itemId);
+  await writeAssetReview({
+    itemId,
+    reviewer,
+    reviewedAt: new Date().toISOString(),
+    checks: current?.checks ?? { allScenesReviewed: false, noTextArtifacts: false, visualContinuity: false, scriptAlignment: false, claimsSafe: false },
+    notes,
+    status: "changes_requested",
+  });
+  revalidatePath("/producao");
+  redirect(`/producao?item=${itemId}&review=changes-requested`);
+}
 async function saveAssetReview(formData: FormData) {
   "use server";
   const itemId = String(formData.get("itemId") ?? "");
@@ -1085,7 +1104,7 @@ export default async function ProductionDashboard({
             </div>
             </details>
 
-            <AssetReviewChecklist itemId={selected.id} review={assetReview} complete={assetReviewComplete} action={saveAssetReview} />
+            <AssetReviewChecklist itemId={selected.id} review={assetReview} complete={assetReviewComplete} action={saveAssetReview} regenerationAction={requestAssetRegeneration} />
             <PublicationCard>
               <div className="ops-section-head">
                 <h2>Enviar para Social Content AI</h2>
@@ -1144,6 +1163,8 @@ export default async function ProductionDashboard({
     </main>
   );
 }
+
+
 
 
 

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+﻿import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { generateAgnesImage } from "../agnes";
@@ -63,7 +63,7 @@ export function missingAgnesConfig(config = getAgnesConfig()): string[] {
   return config.apiKey ? [] : ["AGNES_API_KEY"];
 }
 
-export function buildSceneVisualPrompt(script: ScriptPack, scene: ScriptPack["scenes"][number]): string {
+export function buildSceneVisualPrompt(script: ScriptPack, scene: ScriptPack["scenes"][number], feedback = ""): string {
   return [
     `${getBrandCatalog().profile.visual.promptPrefix}, scene purpose: ${scene.purpose}.`,
     `Show ${sceneVisualBrief(scene)}.`,
@@ -73,11 +73,12 @@ export function buildSceneVisualPrompt(script: ScriptPack, scene: ScriptPack["sc
     "Natural light, contemporary wellness, humanized science, muted sage green and warm neutral palette.",
     "Horizontal 16:9 composition for HeyGen/reel source, with safe negative space for later overlays.",
     "Avoid: text, letters, logos, watermark, anatomy diagrams, hospital drama, spiritual symbols, exaggerated distress, clinical claims.",
-    `Target: ${script.target}. Video type: ${script.type}.`,
+    `Target: ${script.target}. Video type: ${script.type}.`, 
+    feedback.trim() ? `Human review feedback to correct in this new generation: ${feedback.trim()}` : "",
   ].join(" ");
 }
 
-export async function generateAgnesAssetsForScript(scriptPath: string): Promise<AgnesAssetJob> {
+export async function generateAgnesAssetsForScript(scriptPath: string, feedback = ""): Promise<AgnesAssetJob> {
   const script = JSON.parse(await readFile(scriptPath, "utf8")) as ScriptPack;
   if (script.status !== "approved") {
     throw new Error("Agnes exige roteiro aprovado antes de gerar assets.");
@@ -88,7 +89,7 @@ export async function generateAgnesAssetsForScript(scriptPath: string): Promise<
 
   try {
     for (const scene of script.scenes) {
-      const prompt = buildSceneVisualPrompt(script, scene);
+      const prompt = buildSceneVisualPrompt(script, scene, feedback);
       const image = await generateAgnesImage({
         prompt,
         aspectRatio: "16:9",
@@ -148,3 +149,5 @@ async function writeAgnesAssetJob(job: AgnesAssetJob): Promise<string> {
   await writeFile(destination, JSON.stringify(job, null, 2) + "\n", "utf8");
   return destination;
 }
+
+
