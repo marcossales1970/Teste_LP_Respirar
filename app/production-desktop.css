@@ -6,7 +6,9 @@
   --ops-ink: #17231f;
   --ops-muted: #68736e;
   --ops-line: #d8ddd7;
-  --ops-accent: #315d49;`n  --ops-accent-hover: #264b3a;`n  --ops-focus: #8eb89a;
+  --ops-accent: #315d49;
+  --ops-accent-hover: #264b3a;
+  --ops-focus: #8eb89a;
   min-height: 100vh;
   padding-left: var(--ops-rail);
   background: var(--ops-bg);
@@ -328,7 +330,7 @@
 
 /*
  * Modo barra inferior: o rail some, mas o seletor de projeto continuava dentro da barra e
- * colidia com a navegacao. Aqui a barra ganha duas linhas Ã¢â‚¬â€ projeto em cima, etapas embaixo.
+ * colidia com a navegacao. Aqui a barra ganha duas linhas ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â projeto em cima, etapas embaixo.
  */
 @media (max-width: 780px) {
   .ops-shell {
